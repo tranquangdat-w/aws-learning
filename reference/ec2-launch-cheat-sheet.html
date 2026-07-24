@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EC2 Launch Cheat Sheet</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>EC2 Launch Cheat Sheet</h1>
+    <p class="muted">Quick reference for launching EC2 instances</p>
+
+    <h2>Launch Checklist</h2>
+    <ol>
+      <li>Go to EC2 Console → Launch Instance</li>
+      <li>Name the instance</li>
+      <li>Choose AMI (e.g., Amazon Linux)</li>
+      <li>Select instance type (e.g., t2.micro for Free Tier)</li>
+      <li>Pick or create a key pair</li>
+      <li>Configure network (allow HTTP/HTTPS/SSH as needed)</li>
+      <li>Set storage size and type (e.g., 8 GB gp3)</li>
+      <li>Add User Data script (optional but powerful)</li>
+      <li>Launch and verify via Public IP</li>
+    </ol>
+
+    <h2>Key Terms</h2>
+    <table>
+      <thead>
+        <tr><th>Term</th><th>Meaning</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>AMI</td><td>Amazon Machine Image — OS + app template</td></tr>
+        <tr><td>Instance Type</td><td>Hardware config (CPU, memory, networking)</td></tr>
+        <tr><td>Key Pair</td><td>Public + private keys for SSH access</td></tr>
+        <tr><td>EBS</td><td>Elastic Block Store — persistent disk</td></tr>
+        <tr><td>User Data</td><td>Bootstrap script run at first launch</td></tr>
+        <tr><td>Security Group</td><td>Firewall rules for instance traffic</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Common User Data Example</h2>
+    <pre><code>#!/bin/bash
+yum update -y
+yum install -y nginx
+systemctl start nginx
+systemctl enable nginx</code></pre>
+
+    <h2>Free Tier Reminder</h2>
+    <div class="callout">
+      t2.micro is Free Tier eligible. Always check instance type before launching to avoid unexpected charges.
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AWS Interaction Methods — Cheat Sheet</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>AWS Interaction Methods</h1>
+    <p class="muted">Quick reference — print and keep handy</p>
+
+    <h2>The Three Methods</h2>
+    <table>
+      <thead>
+        <tr><th>Method</th><th>Type</th><th>Best For</th><th>Key Risk</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Management Console</td><td>Browser, GUI</td><td>Learning, one-offs, billing, monitoring</td><td>Human error, not repeatable</td></tr>
+        <tr><td>CLI</td><td>Terminal commands</td><td>Scripting, automation, CloudShell</td><td>Syntax errors in scripts</td></tr>
+        <tr><td>SDK</td><td>Code libraries</td><td>App integration, custom tools</td><td>Code complexity</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Common CLI Examples</h2>
+    <pre><code># Launch EC2 instance
+aws ec2 run-instances \
+  --image-id ami-12345678 \
+  --instance-type t2.micro \
+  --key-name MyKey
+
+# List Availability Zones
+aws ec2 describe-availability-zones
+
+# List S3 buckets
+aws s3 ls</code></pre>
+
+    <h2>Key Terms</h2>
+    <ul>
+      <li><strong>API</strong> — Application Programming Interface; defines how you interact with services</li>
+      <li><strong>CLI</strong> — Command Line Interface; text-based tool for AWS operations</li>
+      <li><strong>SDK</strong> — Software Development Kit; language-specific libraries for AWS</li>
+      <li><strong>CloudShell</strong> — Browser-based terminal with AWS CLI pre-installed</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Golden rule:</strong> Console for learning, CLI for automation, SDK for applications.
+    </div>
+  </div>
+</body>
+</html>

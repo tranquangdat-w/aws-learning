@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scaling Out vs Scaling Up — Lesson 5</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Scaling Out vs Scaling Up</h1>
+    <p class="muted">Lesson 5 — Horizontal and vertical scaling with Auto Scaling</p>
+
+    <div class="callout">
+      <strong>Core idea:</strong> When demand grows, you can add more machines (scale out) or make existing machines bigger (scale up). Scale out gives parallelism. Scale up gives raw power. Most AWS architectures prefer scale out.
+    </div>
+
+    <h2>Two Ways to Scale</h2>
+
+    <div class="card">
+      <h3>Scale Out — Horizontal Scaling</h3>
+      <p>Add <strong>more instances</strong> to the pool so work happens in parallel.</p>
+      <ul>
+        <li>More machines doing the same job</li>
+        <li>Fault tolerant — losing one instance does not stop the system</li>
+        <li>AWS preferred pattern for most workloads</li>
+      </ul>
+      <p><strong>Coffee shop:</strong> More cashiers at the counter. Each handles one customer. Total throughput rises.</p>
+    </div>
+
+    <div class="card">
+      <h3>Scale Up — Vertical Scaling</h3>
+      <p>Add <strong>more power</strong> (CPU, RAM) to an existing machine.</p>
+      <ul>
+        <li>One bigger machine doing the same job</li>
+        <li>Single point of failure remains</li>
+        <li>Helpful when an application cannot run across multiple machines</li>
+      </ul>
+      <p><strong>Coffee shop:</strong> A bigger, stronger cashier. But they still take one order at a time. Speed per customer does not change.</p>
+    </div>
+
+    <h2>The Coffee Shop Metaphor</h2>
+    <p>A rush hits the coffee shop.</p>
+    <ul>
+      <li><strong>Front counter:</strong> Customers decide slowly. A bigger cashier cannot speed that up. Solution: <strong>more cashiers</strong> (scale out).</li>
+      <li><strong>Back kitchen:</strong> Orders pile up. Drinks are not getting made. Solution: <strong>more baristas</strong> (scale out).</li>
+    </ul>
+    <p>Notice the front counter and back kitchen scale <strong>independently</strong>. If orders are not backing up, there is no reason to add baristas.</p>
+
+    <div class="callout">
+      <strong>Key insight:</strong> Scale each tier independently. Do not over-provision one layer to solve a bottleneck in another.
+    </div>
+
+    <h2>EC2 Auto Scaling</h2>
+    <p>Amazon EC2 Auto Scaling automates horizontal scaling:</p>
+    <ul>
+      <li><strong>Adds</strong> instances when demand rises</li>
+      <li><strong>Removes</strong> instances when demand falls</li>
+      <li>Keeps the <strong>desired number</strong> of instances available at all times</li>
+    </ul>
+
+    <h3>How It Works</h3>
+    <ol>
+      <li>Amazon CloudWatch collects performance metrics (CPU, latency, custom metrics)</li>
+      <li>Auto Scaling evaluates the data against thresholds you define</li>
+      <li>If a threshold is breached, Auto Scaling launches or terminates instances</li>
+      <li>Scaling happens automatically, in real time</li>
+    </ol>
+
+    <h2>Comparison</h2>
+    <table>
+      <thead>
+        <tr><th>Factor</th><th>Scale Out (Horizontal)</th><th>Scale Up (Vertical)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Method</td><td>Add more instances</td><td>Bigger instance type</td></tr>
+        <tr><td>Fault tolerance</td><td>High — no single point</td><td>Low — one big machine</td></tr>
+        <tr><td>Limit</td><td>Near unlimited</td><td>Hardware ceiling</td></tr>
+        <tr><td>AWS fit</td><td>Native, preferred</td><td>Possible but less common</td></tr>
+        <tr><td>Downtime</td><td>No downtime to add</td><td>Usually requires restart</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Golden rule:</strong> Design for scale out. It is cheaper, more resilient, and aligns with how AWS is built.
+    </div>
+
+    <hr>
+
+    <h2>Quick Check</h2>
+
+    <!-- Q1 -->
+    <div class="quiz-question" id="q1">
+      <p>1. What is another name for scaling out?</p>
+      <div class="quiz-options">
+        <label><input type="radio" name="q1" value="a"> Vertical scaling</label>
+        <label><input type="radio" name="q1" value="b"> Horizontal scaling</label>
+        <label><input type="radio" name="q1" value="c"> Diagonal scaling</label>
+        <label><input type="radio" name="q1" value="d"> Parallel scaling</label>
+      </div>
+      <div class="quiz-feedback" id="f1"></div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="quiz-question" id="q2">
+      <p>2. Which scaling method adds more CPU and RAM to a single machine?</p>
+      <div class="quiz-options">
+        <label><input type="radio" name="q2" value="a"> Scaling out</label>
+        <label><input type="radio" name="q2" value="b"> Scaling up</label>
+        <label><input type="radio" name="q2" value="c"> Scaling down</label>
+        <label><input type="radio" name="q2" value="d"> Scaling wide</label>
+      </div>
+      <div class="quiz-feedback" id="f2"></div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="quiz-question" id="q3">
+      <p>3. In the coffee shop, why is scaling up a cashier not effective?</p>
+      <div class="quiz-options">
+        <label><input type="radio" name="q3" value="a"> Cashiers are too expensive</label>
+        <label><input type="radio" name="q3" value="b"> A bigger cashier cannot speed up a customer's decision</label>
+        <label><input type="radio" name="q3" value="c"> The register breaks with more power</label>
+        <label><input type="radio" name="q3" value="d"> Customers prefer smaller cashiers</label>
+      </div>
+      <div class="quiz-feedback" id="f3"></div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="quiz-question" id="q4">
+      <p>4. Which AWS service collects metrics to trigger Auto Scaling?</p>
+      <div class="quiz-options">
+        <label><input type="radio" name="q4" value="a"> AWS IAM</label>
+        <label><input type="radio" name="q4" value="b"> Amazon CloudWatch</label>
+        <label><input type="radio" name="q4" value="c"> AWS Lambda</label>
+        <label><input type="radio" name="q4" value="d"> Amazon S3</label>
+      </div>
+      <div class="quiz-feedback" id="f4"></div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="quiz-question" id="q5">
+      <p>5. Why should different tiers of an application scale independently?</p>
+      <div class="quiz-options">
+        <label><input type="radio" name="q5" value="a"> To make architecture diagrams look better</label>
+        <label><input type="radio" name="q5" value="b"> To avoid over-provisioning one layer when another is the bottleneck</label>
+        <label><input type="radio" name="q5" value="c"> Because AWS requires it by policy</label>
+        <label><input type="radio" name="q5" value="d"> To reduce the number of security groups</label>
+      </div>
+      <div class="quiz-feedback" id="f5"></div>
+    </div>
+
+    <div class="callout">
+      <strong>Ask follow-up questions!</strong> Stuck on a concept? Want deeper examples? Ask your teacher.
+    </div>
+
+    <p><small>Primary source: <a href="https://explore.skillbuilder.aws/" target="_blank">AWS Skill Builder</a></small></p>
+    <p><small>Previous lesson: <a href="0004-scalability-elasticity.html">Lesson 4: Scalability and Elasticity</a></small></p>
+    <p><small>Reference: <a href="../reference/scaling-cheat-sheet.html">Scaling Cheat Sheet</a></small></p>
+  </div>
+
+  <script>
+    const answers = {
+      q1: { correct: 'b', text: 'Correct! Scaling out is also called horizontal scaling.' },
+      q2: { correct: 'b', text: 'Correct! Scaling up means adding power to a single machine.' },
+      q3: { correct: 'b', text: 'Correct! A bigger cashier cannot make a customer decide faster.' },
+      q4: { correct: 'b', text: 'Correct! CloudWatch collects metrics that trigger Auto Scaling.' },
+      q5: { correct: 'b', text: 'Correct! Independent scaling prevents over-provisioning layers that are not the bottleneck.' }
+    };
+
+    Object.keys(answers).forEach(key => {
+      const opts = document.querySelectorAll(`input[name="${key}"]`);
+      opts.forEach(opt => {
+        opt.addEventListener('change', () => {
+          const fb = document.getElementById('f' + key.slice(1));
+          const ans = answers[key];
+          if (opt.value === ans.correct) {
+            fb.className = 'quiz-feedback correct';
+            fb.textContent = ans.text;
+          } else {
+            fb.className = 'quiz-feedback incorrect';
+            fb.textContent = 'Not quite. Review the lesson and try again.';
+          }
+          fb.style.display = 'block';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
