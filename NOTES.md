@@ -2,7 +2,7 @@
 
 ## User Preferences
 
-<!-- Record teaching preferences here as they emerge -->
+- Larger font size (18px base) for readability
 
 ## Working Notes
 
