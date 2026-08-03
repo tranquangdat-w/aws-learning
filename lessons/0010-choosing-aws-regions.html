@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choosing AWS Regions — Lesson 10</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Choosing AWS Regions</h1>
+    <p class="muted">Lesson 10 — The four factors: compliance, proximity, feature availability, pricing</p>
+
+    <div class="callout">
+      <strong>Core idea:</strong> You can deploy resources in many Regions, but the choice is a business decision. Keep four factors in mind: <strong>compliance</strong>, <strong>proximity</strong>, <strong>feature availability</strong>, and <strong>pricing</strong>.
+    </div>
+
+    <h2>Region Isolation — A Security Foundation</h2>
+    <p>Each AWS Region is <strong>isolated</strong> from every other Region. No data goes in or out of your environment in a Region without you explicitly granting permission for it to be moved.</p>
+    <ul>
+      <li>Your resources in one Region cannot be seen from another Region unless you allow it</li>
+      <li>Data stored in a Region is subject to the <strong>local laws and statutes</strong> of the country where that Region lives</li>
+      <li>This isolation is what makes compliance possible</li>
+    </ul>
+    <div class="callout">
+      <strong>Key insight:</strong> Region isolation is a security feature. It means a Region failure or a regulatory boundary does not automatically leak into your other environments.
+    </div>
+
+    <h2>The Four Factors</h2>
+
+    <div class="card">
+      <h3>1. Compliance — Consider This First</h3>
+      <p>Before anything else, check your compliance requirements. Some regulations force data to stay in a specific country or geographical area.</p>
+      <ul>
+        <li>Financial data in Frankfurt may not be allowed to leave Germany</li>
+        <li>Data that must stay in UK boundaries → choose the <strong>London</strong> Region</li>
+        <li>Operations inside Chinese borders → choose a China Region</li>
+        <li>If compliance decides your Region, none of the other factors matter</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>2. Proximity</h3>
+      <p>How close you are to your customer base matters. Distance means <strong>latency</strong> — the time it takes data to travel.</p>
+      <ul>
+        <li>Most customers in Singapore → consider the <strong>Singapore</strong> Region</li>
+        <li>You could run out of Virginia, but latency between the US and Singapore is always a factor</li>
+        <li>Closer Regions → lower latency → faster response for users</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>3. Feature Availability</h3>
+      <p>AWS rolls out new features and services to Regions <strong>over time</strong>, not all at once.</p>
+      <ul>
+        <li>The closest Region might not yet have the feature you want</li>
+        <li>AWS innovates constantly, but new services land in some Regions before others</li>
+        <li>Check service availability per Region before committing</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>4. Pricing</h3>
+      <p>Even when services are identical, some Regions are more cost effective to operate in than others.</p>
+      <ul>
+        <li>Local <strong>tax structure</strong> and <strong>energy costs</strong> factor into the equation</li>
+        <li>AWS pricing is transparent and granular</li>
+        <li>Each Region has different pricing numbers</li>
+      </ul>
+    </div>
+
+    <h2>Decision Order</h2>
+    <ol>
+      <li>Do compliance regulations dictate a Region? If yes, stop — that's your answer.</li>
+      <li>Otherwise, weigh proximity (latency) for your users.</li>
+      <li>Confirm the features you need exist in the candidate Region.</li>
+      <li>Compare pricing between your viable options.</li>
+    </ol>
+
+    <div class="callout">
+      <strong>Remember the four factors:</strong> compliance, proximity, feature availability, and pricing.
+    </div>
+
+    <hr>
+
+    <h2>Quick Check</h2>
+
+    <!-- Q1 -->
+    <div class="quiz-question" id="q1">
+      <p>1. Which factor should you consider FIRST when choosing an AWS Region?</p>
+      <div class="quiz-options">
+        <label><input type="radio" name="q1" value="a"> Pricing</label>
+        <label><input type="radio" name="q1" value="b"> Compliance</label>
+        <label><input type="radio" name="q1" value="c"> Proximity</label>
+        <label><input type="radio" name="q1" value="d"> Feature availability</label>
+      </div>
+      <div class="quiz-feedback" id="f1"></div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="quiz-question" id="q2">
+      <p>2. What does it mean that each AWS Region is isolated from the others?</p>
+      <div class="quiz-options">
+        <label><input type="radio" name="q2" value="a"> Regions cannot communicate with each other at all</label>
+        <label><input type="radio" name="q2" value="b"> No data moves between Regions without your explicit permission</label>
+        <label><input type="radio" name="q2" value="c"> Each Region has its own separate AWS account</label>
+        <label><input type="radio" name="q2" value="d"> You can only use one Region per application</label>
+      </div>
+      <div class="quiz-feedback" id="f2"></div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="quiz-question" id="q3">
+      <p>3. Most of your customers live in Singapore. Which factor makes running in the Singapore Region attractive?</p>
+      <div class="quiz-options">
+        <label><input type="radio" name="q3" value="a"> Lower latency due to proximity</label>
+        <label><input type="radio" name="q3" value="b"> Strict compliance laws</label>
+        <label><input type="radio" name="q3" value="c"> More features than other Regions</label>
+        <label><input type="radio" name="q3" value="d"> Mandatory data residency</label>
+      </div>
+      <div class="quiz-feedback" id="f3"></div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="quiz-question" id="q4">
+      <p>4. The closest Region to you does not have the AWS feature you need. Which factor explains this?</p>
+      <div class="quiz-options">
+        <label><input type="radio" name="q4" value="a"> Proximity</label>
+        <label><input type="radio" name="q4" value="b"> Compliance</label>
+        <label><input type="radio" name="q4" value="c"> Feature availability</label>
+        <label><input type="radio" name="q4" value="d"> Pricing</label>
+      </div>
+      <div class="quiz-feedback" id="f4"></div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="quiz-question" id="q5">
+      <p>5. Which of the following can cause pricing to differ between AWS Regions?</p>
+      <div class="quiz-options">
+        <label><input type="radio" name="q5" value="a"> Local tax structure</label>
+        <label><input type="radio" name="q5" value="b"> Energy costs</label>
+        <label><input type="radio" name="q5" value="c"> Both of the above</label>
+        <label><input type="radio" name="q5" value="d"> Neither — pricing is identical everywhere</label>
+      </div>
+      <div class="quiz-feedback" id="f5"></div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="quiz-question" id="q6">
+      <p>6. Your financial data must legally stay within UK boundaries. Which Region should you choose?</p>
+      <div class="quiz-options">
+        <label><input type="radio" name="q6" value="a"> The Singapore Region</label>
+        <label><input type="radio" name="q6" value="b"> The London Region</label>
+        <label><input type="radio" name="q6" value="c"> The Virginia Region</label>
+        <label><input type="radio" name="q6" value="d"> The Frankfurt Region</label>
+      </div>
+      <div class="quiz-feedback" id="f6"></div>
+    </div>
+
+    <div class="callout">
+      <strong>Ask follow-up questions!</strong> Stuck on a concept? Want deeper examples? Ask your teacher.
+    </div>
+
+    <p><small>Primary source: <a href="https://explore.skillbuilder.aws/" target="_blank">AWS Skill Builder</a></small></p>
+    <p><small>Previous lesson: <a href="0009-aws-global-infrastructure.html">Lesson 9: AWS Global Infrastructure</a></small></p>
+    <p><small>Next lesson: <a href="0011-availability-zones.html">Lesson 11: Availability Zones</a></small></p>
+    <p><small>Reference: <a href="../reference/choosing-aws-regions-cheat-sheet.html">Choosing AWS Regions Cheat Sheet</a></small></p>
+  </div>
+
+  <script>
+    const answers = {
+      q1: { correct: 'b', text: 'Correct! Compliance comes first — regulations may dictate the Region before any other factor.' },
+      q2: { correct: 'b', text: 'Correct! Data does not move between Regions unless you explicitly grant permission.' },
+      q3: { correct: 'a', text: 'Correct! Running close to customers reduces latency.' },
+      q4: { correct: 'c', text: 'Correct! Features roll out to Regions over time, so availability varies.' },
+      q5: { correct: 'c', text: 'Correct! Tax structure and energy costs both make pricing differ by Region.' },
+      q6: { correct: 'b', text: 'Correct! London is the UK Region, satisfying the data residency requirement.' }
+    };
+
+    Object.keys(answers).forEach(key => {
+      const opts = document.querySelectorAll(`input[name="${key}"]`);
+      opts.forEach(opt => {
+        opt.addEventListener('change', () => {
+          const fb = document.getElementById('f' + key.slice(1));
+          const ans = answers[key];
+          if (opt.value === ans.correct) {
+            fb.className = 'quiz-feedback correct';
+            fb.textContent = ans.text;
+          } else {
+            fb.className = 'quiz-feedback incorrect';
+            fb.textContent = 'Not quite. Review the lesson and try again.';
+          }
+          fb.style.display = 'block';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

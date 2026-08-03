@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AWS Global Infrastructure — Lesson 9</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>AWS Global Infrastructure</h1>
+    <p class="muted">Lesson 9 — Regions, edge locations, and infrastructure as code</p>
+
+    <div class="callout">
+      <strong>Core idea:</strong> The coffee shop is going international. Choosing where to open shops is like choosing AWS Regions. Coffee carts at farmers markets and airports are like edge locations. And standardized recipes with programmable machines are like infrastructure as code with CloudFormation.
+    </div>
+
+    <h2>1. Choosing AWS Regions</h2>
+    <p>The shop needs to decide where to open new locations. Same for AWS: where you run your resources matters. Key factors:</p>
+    <ul>
+      <li><strong>Local demand and latency</strong> — run close to your customers so response times are low</li>
+      <li><strong>Regulations and compliance</strong> — some countries require data to stay inside their borders</li>
+      <li><strong>Cost</strong> — prices differ between Regions</li>
+      <li><strong>Service availability</strong> — not every service is available in every Region</li>
+    </ul>
+    <div class="card">
+      <h3>Coffee Shop Mapping</h3>
+      <p>Opening a shop in Stockholm vs Seattle is not the same decision: different customers, different laws, different rent. Pick each location based on who you serve there.</p>
+    </div>
+
+    <h2>2. Edge Locations</h2>
+    <p>Coffee carts are small, lightweight shops that serve only the most popular items, quickly and efficiently, wherever people gather — farmers markets, airports, event venues.</p>
+    <p>In AWS, <strong>edge locations</strong> do the same job:</p>
+    <ul>
+      <li>Fast, localized delivery of the most frequently accessed content</li>
+      <li>Cache images, videos, and other assets close to users</li>
+      <li>Users get content quickly, without waiting for it to travel from a central location</li>
+      <li>Managed by <strong>Amazon CloudFront</strong>, AWS's content delivery network (CDN)</li>
+    </ul>
+    <div class="callout">
+      <strong>Key insight:</strong> A coffee cart does not serve the full menu — it caches the popular items. An edge location does not host your whole application — it caches the frequently accessed content.
+    </div>
+
+    <h2>3. Infrastructure as Code (IaC)</h2>
+    <p>For consistent customer satisfaction everywhere, the shop standardizes: the same recipes, the same training, smart coffee machines programmed remotely and replicated to every location. A cappuccino in Stockholm tastes just like one in Seattle.</p>
+    <p>AWS does the same with <strong>infrastructure as code</strong>:</p>
+    <ul>
+      <li>Define your infrastructure in a <strong>template file</strong>, just like a recipe</li>
+      <li><strong>AWS CloudFormation</strong> deploys and manages the resources defined in that template</li>
+      <li>The same template produces the <strong>same environment everywhere</strong> — no manual clicks, no drift between locations</li>
+      <li>Consistent, repeatable deployments across environments and Regions</li>
+    </ul>
+    <div class="card">
+      <h3>Coffee Shop Mapping</h3>
+      <ul>
+        <li>Recipe book + remote programming = <strong>CloudFormation template</strong></li>
+        <li>Smart machines deploying the same settings = <strong>CloudFormation</strong> provisioning resources</li>
+        <li>Same cappuccino in Stockholm and Seattle = <strong>consistent, identical deployments</strong></li>
+      </ul>
+    </div>
+
+    <h2>Section Map</h2>
+    <table>
+      <thead>
+        <tr><th>AWS</th><th>Coffee Shop</th><th>Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Region</td><td>Full shop location</td><td>Where your infrastructure runs</td></tr>
+        <tr><td>Edge location (CloudFront)</td><td>Coffee cart</td><td>Fast delivery of popular content</td></tr>
+        <tr><td>CloudFormation (IaC)</td><td>Standard recipes + smart machines</td><td>Consistent deployments everywhere</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>What's next:</strong> This section digs into what goes into choosing a Region, how edge locations work, and how CloudFormation keeps deployments consistent.
+    </div>
+
+    <hr>
+
+    <h2>Quick Check</h2>
+
+    <!-- Q1 -->
+    <div class="quiz-question" id="q1">
+      <p>1. Which of the following is a factor when choosing an AWS Region?</p>
+      <div class="quiz-options">
+        <label><input type="radio" name="q1" value="a"> Compliance with data regulations</label>
+        <label><input type="radio" name="q1" value="b"> Cost of services</label>
+        <label><input type="radio" name="q1" value="c"> Latency to your customers</label>
+        <label><input type="radio" name="q1" value="d"> All of the above</label>
+      </div>
+      <div class="quiz-feedback" id="f1"></div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="quiz-question" id="q2">
+      <p>2. What do AWS edge locations do?</p>
+      <div class="quiz-options">
+        <label><input type="radio" name="q2" value="a"> Host the full application like a Region</label>
+        <label><input type="radio" name="q2" value="b"> Cache frequently accessed content for fast, localized delivery</label>
+        <label><input type="radio" name="q2" value="c"> Store backups of the entire database</label>
+        <label><input type="radio" name="q2" value="d"> Manage user authentication</label>
+      </div>
+      <div class="quiz-feedback" id="f2"></div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="quiz-question" id="q3">
+      <p>3. Which AWS service operates edge locations?</p>
+      <div class="quiz-options">
+        <label><input type="radio" name="q3" value="a"> Amazon CloudFront</label>
+        <label><input type="radio" name="q3" value="b"> Amazon EC2</label>
+        <label><input type="radio" name="q3" value="c"> AWS IAM</label>
+        <label><input type="radio" name="q3" value="d"> Amazon S3</label>
+      </div>
+      <div class="quiz-feedback" id="f3"></div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="quiz-question" id="q4">
+      <p>4. In the coffee shop story, the coffee cart best represents which AWS concept?</p>
+      <div class="quiz-options">
+        <label><input type="radio" name="q4" value="a"> An AWS Region</label>
+        <label><input type="radio" name="q4" value="b"> An edge location</label>
+        <label><input type="radio" name="q4" value="c"> A CloudFormation template</label>
+        <label><input type="radio" name="q4" value="d"> An Availability Zone</label>
+      </div>
+      <div class="quiz-feedback" id="f4"></div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="quiz-question" id="q5">
+      <p>5. What is the main benefit of infrastructure as code with CloudFormation?</p>
+      <div class="quiz-options">
+        <label><input type="radio" name="q5" value="a"> It removes the need for any AWS Regions</label>
+        <label><input type="radio" name="q5" value="b"> It lets you deploy consistent, repeatable infrastructure everywhere</label>
+        <label><input type="radio" name="q5" value="c"> It automatically caches content at edge locations</label>
+        <label><input type="radio" name="q5" value="d"> It replaces the need for code in your application</label>
+      </div>
+      <div class="quiz-feedback" id="f5"></div>
+    </div>
+
+    <div class="callout">
+      <strong>Ask follow-up questions!</strong> Stuck on a concept? Want deeper examples? Ask your teacher.
+    </div>
+
+    <p><small>Primary source: <a href="https://explore.skillbuilder.aws/" target="_blank">AWS Skill Builder</a></small></p>
+    <p><small>Previous lesson: <a href="0008-messaging-and-queuing.html">Lesson 8: Messaging and Queuing</a></small></p>
+    <p><small>Next lesson: <a href="0010-choosing-aws-regions.html">Lesson 10: Choosing AWS Regions</a></small></p>
+    <p><small>Reference: <a href="../reference/global-infrastructure-cheat-sheet.html">Global Infrastructure Cheat Sheet</a></small></p>
+  </div>
+
+  <script>
+    const answers = {
+      q1: { correct: 'd', text: 'Correct! Demand, regulations, cost, and service availability all factor into choosing a Region.' },
+      q2: { correct: 'b', text: 'Correct! Edge locations cache frequently accessed content for fast, localized delivery.' },
+      q3: { correct: 'a', text: 'Correct! Amazon CloudFront is the CDN that runs on edge locations.' },
+      q4: { correct: 'b', text: 'Correct! A coffee cart serves popular items fast — exactly what an edge location does.' },
+      q5: { correct: 'b', text: 'Correct! IaC makes deployments consistent, repeatable, and identical everywhere.' }
+    };
+
+    Object.keys(answers).forEach(key => {
+      const opts = document.querySelectorAll(`input[name="${key}"]`);
+      opts.forEach(opt => {
+        opt.addEventListener('change', () => {
+          const fb = document.getElementById('f' + key.slice(1));
+          const ans = answers[key];
+          if (opt.value === ans.correct) {
+            fb.className = 'quiz-feedback correct';
+            fb.textContent = ans.text;
+          } else {
+            fb.className = 'quiz-feedback incorrect';
+            fb.textContent = 'Not quite. Review the lesson and try again.';
+          }
+          fb.style.display = 'block';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
