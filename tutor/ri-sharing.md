@@ -1,6 +1,6 @@
 # Socratic Tutor State — RI sharing in AWS Organizations
 
-Last saved: 2026-12-03
+Last saved: 2026-12-03 (updated after NAT session review)
 
 ```
 SOCRATIC-TUTOR STATE
@@ -35,6 +35,9 @@ misconceptions fixed (re-test without hints):
 - thought sharing turned off still lets the account receive discounts
 - thought an account loses its RIs when it leaves the Org
 - unsure what buying an RI gives you (it's a discount, not an instance)
+- (NAT final review) thought the RI ends / stops costing when its instances are shut down.
+  Corrected: the commitment runs to the end of the term (No/Partial Upfront still bills
+  monthly). Only answered right after being told -> RE-TEST WITHOUT HINTS.
 
 pending: exam-style question on consolidated billing (one invoice + volume tiers,
 options: A move to one account / B Organization + consolidated billing /
