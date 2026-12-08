@@ -34,6 +34,9 @@ weak spots / misconceptions:
   allows individual accounts; the flaw is IAM policy vs SCP. RE-TEST.
 - (recurring) Described cross-account access as "connecting services between accounts".
   Corrected to role assumption; restated correctly once. RE-TEST without hints.
+- (new, 2026-12-08) Deny-list review: answered EC2 blocked / DynamoDB allowed correctly, but
+  justified DynamoDB only from the IAM side (AdministratorAccess); did not name FullAWSAccess
+  as the SCP-side allow, nor what happens if it is removed (implicit deny). RE-TEST.
 - First said federation "doesn't authorize" — it does (via role); real reason is root
   bypasses roles.
 
