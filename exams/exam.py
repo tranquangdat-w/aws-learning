@@ -1,7 +1,7 @@
 import json, sys, re, html, subprocess, os, base64, time
 D=os.path.dirname(os.path.abspath(__file__))
 EXAM='100069'; RID='0803f7c5-62a3-4f5b-ae23-6d995cb7d3d8'
-NAME='SAP-C02-de-thi-thu-1-JBS'; JS=f'{D}/{NAME}.json'; MD=f'{D}/{NAME}.md'
+NAME='SAP-C02-practice-exam-1-JBS'; JS=f'{D}/{NAME}.json'; MD=f'{D}/{NAME}.md'
 API=f'https://dccfapi.onigix.com/api/exams/{EXAM}/results/{RID}'
 L='ABCDEFGH'
 
@@ -41,7 +41,7 @@ def text(h):
     def alt(m):
         name=re.sub(r'\.[a-zA-Z]+$','',m.group(1).rsplit('/',1)[-1])
         name=re.sub(r'^(sap|saa|soa|dva)[_-]','',name,flags=re.I)
-        return f'\n![Hình: {re.sub(r"[_-]+"," ",name)}]({m.group(1)})\n'
+        return f'\n![Image: {re.sub(r"[_-]+"," ",name)}]({m.group(1)})\n'
     h=re.sub(r'(<img[^>]*src="[^"]+"[^>]*>)(\s*</?p>\s*)*\1',r'\1',h)
     h=re.sub(r'<img[^>]*src="([^"]+)"[^>]*>',alt,h)
     h=re.sub(r'</?(strong|b)>','**',h)
@@ -56,7 +56,7 @@ def letters(q, sel):
 def load(): return json.load(open(JS))
 def save(qs):
     json.dump(qs, open(JS,'w'), ensure_ascii=False, indent=1)
-    out=[f'# SAP-C02 – Đề thi thử 1 (JBS) [{sum(1 for q in qs if q.get("mySelection"))}/{len(qs)}]\n']
+    out=[f'# SAP-C02 – Practice Exam 1 (JBS) [{sum(1 for q in qs if q.get("mySelection"))}/{len(qs)}]\n']
     for q in qs:
         n=q['questionIndex']+1
         icon=(' ✅' if q.get('isCorrect') else ' ❌') if q.get('mySelection') else ''
@@ -75,9 +75,9 @@ def save(qs):
                 elif L[i] in mine: mark='❌ '
             out.append(f'- [{box}] {mark}**{L[i]}.** {text(a["answer"])}\n')
         if mine:
-            if q.get('officialExplanation'): out.append('\n**Giải thích:**\n\n'+text(q['officialExplanation'])+'\n')
-            elif q.get('myExplanation'): out.append('\n**Giải thích:**\n\n'+q['myExplanation']+'\n')
-            if q.get('references'): out.append('\n**Tài liệu:**\n\n'+'\n'.join('- '+r for r in q['references'])+'\n')
+            if q.get('officialExplanation'): out.append('\n**Explanation:**\n\n'+text(q['officialExplanation'])+'\n')
+            elif q.get('myExplanation'): out.append('\n**Explanation:**\n\n'+q['myExplanation']+'\n')
+            if q.get('references'): out.append('\n**References:**\n\n'+'\n'.join('- '+r for r in q['references'])+'\n')
 
     open(MD,'w').write('\n'.join(out))
 cmd=sys.argv[1]

@@ -15,7 +15,7 @@ topic: Print media company, on-prem web app: global users search back catalog + 
        Correct = A (user already knew the answer; goal is the reasoning).
 language: Vietnamese
 target: 4/5 on every subskill
-status: PAUSED by user after transfer pick ("thấy đủ rồi"); question not formally done
+status: PAUSED by user after transfer pick ("that's enough"); question not formally done
 
 skill map:
 1. S3 + CloudFront to store/serve images globally            4/5

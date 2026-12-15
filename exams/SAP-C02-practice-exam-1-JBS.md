@@ -1,4 +1,4 @@
-# SAP-C02 – Đề thi thử 1 (JBS) [34/75]
+# SAP-C02 – Practice Exam 1 (JBS) [34/75]
 
 
 ---
@@ -17,12 +17,12 @@ Which of the following options is the most suitable solution for this scenario?
 - [ ] **D.** Remove the AWS account of the Baby products business unit out of the AWS Organization.
 
 
-**Giải thích:**
+**Explanation:**
 
 For billing purposes, the consolidated billing feature of **AWS Organizations** treats all the accounts in the organization as one account. This means that all accounts in the organization can receive the hourly cost-benefit of Reserved Instances that are purchased by any other account. In the payer account, you can turn off Reserved Instance discount sharing on the Preferences page on the Billing and Cost Management console.
 The master account of an organization can turn off Reserved Instance (RI) sharing for member accounts in that organization. This means that Reserved Instances are not shared between that member account and other member accounts. You can change this preference multiple times. Each estimated bill is computed using the last set of preferences. However, take note that turning off Reserved Instance sharing can result in a higher monthly bill.
 
-![Hình: consolidated billing ri](https://media.tutorialsdojo.com/sap_consolidated_billing_ri.png)
+![Image: consolidated billing ri](https://media.tutorialsdojo.com/sap_consolidated_billing_ri.png)
 
 Hence, the correct answer is: **Turn off the Reserved Instance (RI) sharing on the master account for all of the member accounts in the Baby products business unit.**
 The option that says: **Set the Reserved Instance (RI) sharing to private on the AWS account of the Baby products business unit** is incorrect because there is no "private" option in the RI and Savings Plan discount sharing settings in the Billing Management Console. By default, the member account doesn't have the capability to turn off RI sharing on their account.
@@ -37,7 +37,7 @@ https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-turn-off-process
 https://tutorialsdojo.com/aws-billing-and-cost-management/
 
 
-**Tài liệu:**
+**References:**
 
 - https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-turn-off.html
 - https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-turn-off-process.html
@@ -60,14 +60,14 @@ Which of the following options are the MOST likely reason for this failure and t
 - [ ] **D.** The error is caused by a failure in one of their availability zones in the VPC of the third-party provider. Contact the third-party provider support hotline and request for them to fix it.
 
 
-**Giải thích:**
+**Explanation:**
 
 You can use a NAT device to enable instances in a private subnet to connect to the Internet (for example, for software updates) or other AWS services, but prevent the Internet from initiating connections with the instances. A NAT device forwards traffic from the instances in the private subnet to the Internet or other AWS services, and then sends the response back to the instances. When traffic goes to the Internet, the source IPv4 address is replaced with the NAT device’s address, and similarly, when the response traffic goes to those instances, the NAT device translates the address back to those instances’ private IPv4 addresses.
 You can either use a managed NAT device offered by AWS called a NAT gateway, or you can create your own NAT device in an EC2 instance, referred to here as a **NAT instance**. The bandwidth of NAT instances depends on the instance size – higher instances size will have high bandwidth capacity. NAT instances are managed by the customer so if the instance goes down, there could be a potential impact on the availability of your application. You have to manually check and fix the NAT instances.
 AWS recommends **NAT gateways** because they provide better availability and bandwidth over NAT instances. The NAT gateway service is also a managed service that does not require your administration efforts. NAT Gateways are highly available. In each Availability Zone, they are implemented with redundancy. It is managed by AWS so you do not have to perform maintenance or monitoring if it is UP. NAT gateways automatically scale in bandwidth so you don’t have to choose instance types.
 Check out the full comparison in the table below:
 
-![Hình: Natcomparison 25AUG2023](https://media.tutorialsdojo.com/public/Natcomparison_25AUG2023.jpg)
+![Image: Natcomparison 25AUG2023](https://media.tutorialsdojo.com/public/Natcomparison_25AUG2023.jpg)
 
 The correct answer is: **This error is caused by failed NAT instance in one of the public subnets. Use NAT Gateways instead of EC2 NAT instances to ensure availability and scalability. **This is very likely as we have two subnets in the scenario and NAT instances reside in only one AZ. With a failure rate of 50%, one of the NAT instances must have been down. AWS does not automatically recover the failed NAT instances. AWS recommends using NAT gateways because they provide better availability and bandwidth. Even if NAT gateway is deployed on a single AZ, AWS implements redundancy to ensure that it is always available on that AZ.
 The option that says: **One of the subnets in the VPC has a misconfigured Network ACL that blocks outbound traffic to the third-party provider. Update the network ACL to allow this connection and configure IAM permissions to restrict these changes in the future** is incorrect. Network ACLs affect all the subnets associated with it. If there is a misconfigured rule, the other subnets will be affected too, which could result in a 100% failure of requests to the third-party provider.
@@ -83,7 +83,7 @@ https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html
 https://tutorialsdojo.com/amazon-vpc/
 
 
-**Tài liệu:**
+**References:**
 
 - https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-comparison.html
 - https://docs.aws.amazon.com/vpc/latest/userguide/VPC_NAT_Instance.html
@@ -107,13 +107,13 @@ Which of the following actions will satisfy the migration requirements of the co
 - [x] ❌ **D.** Create an AWS Snowball Edge job using the AWS Snowball console. Export all data from the Oracle data warehouse to the Snowball Edge device. Once the Snowball device is returned to Amazon and data is imported to an S3 bucket, create an Oracle RDS instance to import the data. Create an AWS Schema Conversion Tool (SCT) project with AWS DMS task to migrate the Oracle database to Amazon Redshift. Copy the missing daily updates from Oracle in the data center to the RDS for Oracle database over the Internet. Monitor and verify if the data migration is complete before the cut-over.
 
 
-**Giải thích:**
+**Explanation:**
 
 You can use an **AWS SCT** agent to extract data from your on-premises data warehouse and migrate it to Amazon Redshift. The agent extracts your data and uploads the data to either Amazon S3 or, for large-scale migrations, an AWS Snowball Edge device. You can then use AWS SCT to copy the data to Amazon Redshift.
 Large-scale data migrations can include many terabytes of information and can be slowed by network performance and by the sheer amount of data that has to be moved. AWS Snowball Edge is an AWS service you can use to transfer data to the cloud at faster-than-network speeds using an AWS-owned appliance. An AWS Snowball Edge device can hold up to 100 TB of data. It uses 256-bit encryption and an industry-standard Trusted Platform Module (TPM) to ensure both security and full chain-of-custody for your data. AWS SCT works with AWS Snowball Edge devices.
 When you use AWS SCT and an AWS Snowball Edge device, you migrate your data in two stages. First, you use the AWS SCT to process the data locally and then move that data to the AWS Snowball Edge device. You then send the device to AWS using the AWS Snowball Edge process, and then AWS automatically loads the data into an Amazon S3 bucket. Next, when the data is available on Amazon S3, you use AWS SCT to migrate the data to Amazon Redshift. Data extraction agents can work in the background while AWS SCT is closed. You manage your extraction agents by using AWS SCT. The extraction agents act as listeners. When they receive instructions from AWS SCT, they extract data from your data warehouse.
 
-![Hình: aws sct](https://media.tutorialsdojo.com/sap_aws_sct.jpg)
+![Image: aws sct](https://media.tutorialsdojo.com/sap_aws_sct.jpg)
 
 Therefore, the correct answer is: **Create an AWS Snowball import job to request for a Snowball Edge device. Use the AWS Schema Conversion Tool (SCT) to process the on-premises data warehouse and load it to the Snowball Edge device. Install the extraction agent on a separate on-premises server and register it with AWS SCT. Once the Snowball Edge imports data to the S3 bucket, use AWS SCT to migrate the data to Amazon Redshift. Configure a local task and AWS DMS task to replicate the ongoing updates to the data warehouse. Monitor and verify that the data migration is complete.**
 The option that says: **Create a new Oracle Database on Amazon RDS. Configure Site-to-Site VPN connection from the on-premises data center to the Amazon VPC. Configure replication from the on-premises database to Amazon RDS. Once replication is complete, create an AWS Schema Conversion Tool (SCT) project with AWS DMS task to migrate the Oracle database to Amazon Redshift. Monitor and verify if the data migration is complete before the cut-over** is incorrect. Replicating 60 TB worth of data over the public Internet will take several days over the 30-day migration window. It is also stated in the scenario that the company can only allocate 50 Mbps of Internet connection for the migration activity. Sending the data over the Internet could potentially affect business operations.
@@ -129,7 +129,7 @@ https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/agents.html
 https://tutorialsdojo.com/aws-certified-solutions-architect-professional/
 
 
-**Tài liệu:**
+**References:**
 
 - https://aws.amazon.com/getting-started/hands-on/migrate-oracle-to-amazon-redshift/
 - https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/agents.dw.html
@@ -157,7 +157,7 @@ Which of the following options is the recommended solution for this issue? (Sele
 - [x] ❌ **E.** Create a VPC peering between the Account A VPC and Account B VPC. Configure the Amazon EC2 instances on Account B to use the DNS resolver IPs in Account A to resolve the Amazon RDS endpoint.
 
 
-**Giải thích:**
+**Explanation:**
 
 You can use the **Amazon Route 53** console to associate more VPCs with a private hosted zone if you created the hosted zone and the VPCs by using the same AWS account. Additionally, you can associate a VPC from one account with a private hosted zone in a different account.
 If you want to associate VPCs that you created by using one account with a private hosted zone that you created by using a different account, you first must authorize the association. In addition, you can't use the AWS console either to authorize the association or associate the VPCs with the hosted zone.
@@ -175,7 +175,7 @@ Note the following:
 
 - Optional but recommended – Delete the authorization to associate the VPC with the hosted zone. Deleting the authorization does not affect the association, it just prevents you from reassociating the VPC with the hosted zone in the future. If you want to reassociate the VPC with the hosted zone, you'll need to repeat steps 1 and 2 of this procedure.
 
-![Hình: route53 private zone share](https://media.tutorialsdojo.com/sap_route53_private_zone_share.png)
+![Image: route53 private zone share](https://media.tutorialsdojo.com/sap_route53_private_zone_share.png)
 
 Therefore, the correct answers are:
 **-On Account A, create an authorization to associate its private hosted zone to the new VPC in Account B.**
@@ -193,7 +193,7 @@ https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-as
 https://tutorialsdojo.com/amazon-route-53/
 
 
-**Tài liệu:**
+**References:**
 
 - https://aws.amazon.com/premiumsupport/knowledge-center/private-hosted-zone-different-account/
 - https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-associate-vpcs.html
@@ -217,11 +217,11 @@ Which of the following is the most suitable method to satisfy the above requirem
 - [ ] **D.** Deny access from the IP Address block by adding a specific rule to all of the Security Groups. Use a combination of AWS WAF and AWS Config to protect your cloud resources against common web attacks.
 
 
-**Giải thích:**
+**Explanation:**
 
 **AWS Shield** is a managed Distributed Denial of Service (DDoS) protection service that safeguards applications running on AWS. AWS Shield provides always-on detection and automatic inline mitigations that minimize application downtime and latency, so there is no need to engage AWS Support to benefit from DDoS protection. There are two tiers of AWS Shield - Standard and Advanced.
 
-![Hình: aws shield](https://media.tutorialsdojo.com/sap_aws_shield.png)
+![Image: aws shield](https://media.tutorialsdojo.com/sap_aws_shield.png)
 
 All AWS customers benefit from the automatic protections of AWS Shield Standard, at no additional charge. AWS Shield Standard defends against most common, frequently occurring network and transport layer DDoS attacks that target your web site or applications. When you use AWS Shield Standard with Amazon CloudFront and Amazon Route 53, you receive comprehensive availability protection against all known infrastructure (Layer 3 and 4) attacks.
 A network access control list (ACL) is an optional layer of security for your VPC that acts as a firewall for controlling traffic in and out of one or more subnets. You might set up network ACLs with rules similar to your security groups in order to add an additional layer of security to your VPC. A network ACL has separate inbound and outbound rules, and each rule can either allow or deny traffic. Network ACLs are stateless; responses to allowed inbound traffic are subject to the rules for outbound traffic (and vice versa).
@@ -239,7 +239,7 @@ https://tutorialsdojo.com/aws-waf/
 https://tutorialsdojo.com/aws-shield/
 
 
-**Tài liệu:**
+**References:**
 
 - https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
 - https://aws.amazon.com/shield/
@@ -263,12 +263,12 @@ Which of the following approach should the Architect implement to ensure that al
 - [x] ✅ **D.** In each new AWS Region, request for SSL/TLS certificates using the AWS Certificate Manager for each FQDN. Associate the new certificates to the corresponding Application Load Balancer of the same AWS Region.
 
 
-**Giải thích:**
+**Explanation:**
 
 **AWS Certificate Manager** is a service that lets you easily provision, manage, and deploy public and private Secure Sockets Layer/Transport Layer Security (SSL/TLS) certificates for use with AWS services and your internal connected resources. SSL/TLS certificates are used to secure network communications and establish the identity of websites over the Internet as well as resources on private networks. AWS Certificate Manager removes the time-consuming manual process of purchasing, uploading, and renewing SSL/TLS certificates.
 With AWS Certificate Manager, you can quickly request a certificate, deploy it on ACM-integrated AWS resources, such as Elastic Load Balancers, Amazon CloudFront distributions, and APIs on API Gateway, and let AWS Certificate Manager handle certificate renewals. It also enables you to create private certificates for your internal resources and manage the certificate lifecycle centrally. Public and private certificates provisioned through AWS Certificate Manager for use with ACM-integrated services are free. You pay only for the AWS resources you create to run your application. With AWS Certificate Manager Private Certificate Authority, you pay monthly for the operation of the private CA and for the private certificates you issue.
 
-![Hình: alb https acm](https://media.tutorialsdojo.com/sap_alb_https_acm.png)
+![Image: alb https acm](https://media.tutorialsdojo.com/sap_alb_https_acm.png)
 
 You can use the same SSL certificate from ACM in more than one AWS Region but it depends on whether you’re using Elastic Load Balancing or Amazon CloudFront. To use a certificate with Elastic Load Balancing for the same site (the same fully qualified domain name, or FQDN, or set of FQDNs) in a different Region, you must request a new certificate for each Region in which you plan to use it. To use an ACM certificate with Amazon CloudFront, you must request the certificate in the US East (N. Virginia) region. ACM certificates in this region that are associated with a CloudFront distribution are distributed to all the geographic locations configured for that distribution.
 Hence, the correct answer is the option that says: **In each new AWS Region, request for SSL/TLS certificates using the AWS Certificate Manager for each FQDN. Associate the new certificates to the corresponding Application Load Balancer of the same AWS Region.**
@@ -286,7 +286,7 @@ https://tutorialsdojo.com/aws-certificate-manager/
 https://tutorialsdojo.com/aws-elastic-load-balancing-elb/
 
 
-**Tài liệu:**
+**References:**
 
 - https://aws.amazon.com/certificate-manager/faqs/
 - https://aws.amazon.com/premiumsupport/knowledge-center/associate-acm-certificate-alb-nlb/
@@ -311,11 +311,11 @@ Which is the most suitable way to build, test, and deploy the new architecture i
 - [ ] **D.** Set up a CI/CD pipeline using CodeCommit, CodeBuild, CodeDeploy, and CodePipeline to build the CI/CD pipeline then use AWS Systems Manager Automation to automate the build process and support gradual deployments.
 
 
-**Giải thích:**
+**Explanation:**
 
 The **AWS Serverless Application Model (AWS SAM)** is an open-source framework that you can use to build serverless applications on AWS. It consists of the AWS SAM template specification that you use to define your serverless applications, and the AWS SAM command line interface (AWS SAM CLI) that you use to build, test, and deploy your serverless applications.
 
-![Hình: sam cloudformation](https://media.tutorialsdojo.com/sap_sam_cloudformation.jpg)
+![Image: sam cloudformation](https://media.tutorialsdojo.com/sap_sam_cloudformation.jpg)
 
 Because AWS SAM is an extension of AWS CloudFormation, you get the reliable deployment capabilities of AWS CloudFormation. You can define resources by using AWS CloudFormation in your AWS SAM template. Also, you can use the full suite of resources, intrinsic functions, and other template features that are available in AWS CloudFormation.
 You can use AWS SAM with a suite of AWS tools for building serverless applications. To build a deployment pipeline for your serverless applications, you can use CodeBuild, CodeDeploy, and CodePipeline. You can also use AWS CodeStar to get started with a project structure, code repository, and a CI/CD pipeline that's automatically configured for you. To deploy your serverless application, you can use the Jenkins plugin, and you can use Stackery.io's toolkit to build production-ready applications.
@@ -331,7 +331,7 @@ https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/a
 https://tutorialsdojo.com/aws-serverless-application-model-sam/
 
 
-**Tài liệu:**
+**References:**
 
 - https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html
 - https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/automating-updates-to-serverless-apps.html
@@ -363,11 +363,11 @@ Which of the following is the best architecture that the Solutions Architect sho
 3. Save the results to an Amazon DynamoDB table.
 
 
-**Giải thích:**
+**Explanation:**
 
 **Amazon Kinesis Data Streams** enable you to build custom applications that process or analyze streaming data for specialized needs. Kinesis Data Streams can continuously capture and store terabytes of data per hour from hundreds of thousands of sources such as website clickstreams, financial transactions, social media feeds, IT logs, and location-tracking events. With the Kinesis Client Library (KCL), you can build Kinesis Applications and use streaming data to power real-time dashboards, generate alerts, implement dynamic pricing and advertising, and more. You can also emit data from Kinesis Data Streams to other AWS services such as Amazon Simple Storage Service (Amazon S3), Amazon Redshift, Amazon EMR, and AWS Lambda.
 
-![Hình: kinesis arch](https://media.tutorialsdojo.com/sap_kinesis_arch.JPG)
+![Image: kinesis arch](https://media.tutorialsdojo.com/sap_kinesis_arch.JPG)
 
 **Kinesis Data Streams** can be used to collect log and event data from sources such as servers, desktops, and mobile devices. You can then build Kinesis Applications to continuously process the data, generate metrics, power live dashboards, and emit aggregated data into stores such as Amazon S3.
 You can have your Kinesis Applications run real-time analytics on high frequency event data such as sensor data collected by Kinesis Data Streams, which enables you to gain insights from your data at a frequency of minutes instead of hours or days.
@@ -397,7 +397,7 @@ https://docs.aws.amazon.com/streams/latest/dev/introduction.html
 https://tutorialsdojo.com/amazon-kinesis/
 
 
-**Tài liệu:**
+**References:**
 
 - https://aws.amazon.com/kinesis/data-streams/details/
 - https://docs.aws.amazon.com/streams/latest/dev/introduction.html
@@ -438,7 +438,7 @@ Which of the following solutions should the Solutions Architect implement to red
 4. Configure Auto Scaling on Amazon DynamoDB to automatically adjust the capacity based on user traffic.
 
 
-**Giải thích:**
+**Explanation:**
 
 **Amazon API Gateway** is an AWS service for creating, publishing, maintaining, monitoring, and securing REST, HTTP, and WebSocket APIs at any scale. API developers can create APIs that access AWS or other web services, as well as data stored in the AWS Cloud. As an API Gateway API developer, you can create APIs for use in your own client applications.
 You can enable API caching in Amazon API Gateway to cache your endpoint's responses. With caching, you can reduce the number of calls made to your endpoint and also improve the latency of requests to your API.
@@ -454,7 +454,7 @@ Therefore, the following option is correct:
 **- Configure Auto Scaling on Amazon DynamoDB to automatically adjust the capacity based on user traffic.**
 Migrating the on-premises MySQL server to Amazon RDS provides the best latency for the Lambda functions which will significantly reduce the cost for execution time. API Gateway can cache the API request to reduce the Lambda invocation which can reduce the cost further. Auto Scaling for DynamoDB also reduces the cost by provisioning capacity depending on the current user traffic.
 
-![Hình: apigateway lambda dynamodb](https://media.tutorialsdojo.com/sap_apigateway_lambda_dynamodb.png)
+![Image: apigateway lambda dynamodb](https://media.tutorialsdojo.com/sap_apigateway_lambda_dynamodb.png)
 
 The following option is incorrect:
 **- Provision an AWS Direct Connect connection from the on-premises data center to Amazon VPC instead of a VPN to significantly reduce the network latency to the MySQL server.**
@@ -487,7 +487,7 @@ https://tutorialsdojo.com/amazon-dynamodb/
 https://tutorialsdojo.com/aws-lambda/
 
 
-**Tài liệu:**
+**References:**
 
 - https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html
 - https://aws.amazon.com/api-gateway/faqs/
@@ -514,12 +514,12 @@ Which is the most suitable solution that you should implement with the LEAST amo
 - [ ] **D.** Connect all departments by setting up cross-account access to each of the AWS accounts of the company. Create and attach IAM policies to your resources based on their respective departments to control access.
 
 
-**Giải thích:**
+**Explanation:**
 
 **AWS Organizations** offers policy-based management for multiple AWS accounts. With Organizations, you can create groups of accounts, automate account creation, and apply and manage policies for those groups. Organizations enables you to centrally manage policies across multiple accounts, without requiring custom scripts and manual processes. It allows you to create **Service Control Policies (SCPs)** that centrally control AWS service use across multiple AWS accounts.
 Remember that AWS Organizations **does not** replace associating IAM policies with users, groups, and roles within an AWS account. Hence, you still need to set up appropriate IAM policies for your root and member accounts.
 
-![Hình: aws orgganization nested](https://media.tutorialsdojo.com/sap_aws_orgganization_nested.JPG)
+![Image: aws orgganization nested](https://media.tutorialsdojo.com/sap_aws_orgganization_nested.JPG)
 
 IAM policies let you allow or deny access to AWS services (such as Amazon S3), individual AWS resources (such as a specific S3 bucket), or individual API actions (such as s3:CreateBucket). An IAM policy can be applied only to IAM users, groups, or roles, and it can never restrict the root identity of the AWS account.
 By contrast, AWS Organizations lets you use service control policies (SCPs) to allow or deny access to particular AWS services for individual AWS accounts, or for groups of accounts within an organizational unit (OU). The specified actions from an attached SCP affect all IAM users, groups, and roles for an account, including the root account identity.
@@ -538,7 +538,7 @@ https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.htm
 https://tutorialsdojo.com/aws-organizations/
 
 
-**Tài liệu:**
+**References:**
 
 - https://aws.amazon.com/organizations/
 - https://aws.amazon.com/premiumsupport/knowledge-center/iam-policy-service-control-policy/
@@ -562,11 +562,11 @@ Which of the following actions would you implement to achieve this requirement w
 - [ ] **D.** Increase the Amazon EC2 instance size and spawn more instances to speed up the processing of the data files. Set the Python script cron job schedule to a 1-minute interval to further improve the access time.
 
 
-**Giải thích:**
+**Explanation:**
 
 The **Amazon S3 notification feature** enables you to receive notifications when certain events happen in your bucket. To enable notifications, you must first add a notification configuration that identifies the events you want Amazon S3 to publish and the destinations where you want Amazon S3 to send the notifications. You store this configuration in the notification subresource that is associated with a bucket. Amazon S3 event notifications are designed to be delivered at least once. Typically, event notifications are delivered in seconds but can sometimes take a minute or longer.
 
-![Hình: S3 events notification](https://media.tutorialsdojo.com/S3-events-notification.png)
+![Image: S3 events notification](https://media.tutorialsdojo.com/S3-events-notification.png)
 
 Currently, Amazon S3 can publish notifications for the following events:
 **New object created events** — Amazon S3 supports multiple APIs to create objects. You can request a notification when only a specific API is used (for example, s3:ObjectCreated:Put), or you can use a wildcard (for example, s3:ObjectCreated:*) to request a notification when an object is created regardless of the API used.
@@ -589,7 +589,7 @@ https://docs.aws.amazon.com/AmazonCloudWatch/latest/events/ScheduledEvents.html
 https://tutorialsdojo.com/amazon-s3/
 
 
-**Tài liệu:**
+**References:**
 
 - https://docs.aws.amazon.com/AmazonS3/latest/dev/NotificationHowTo.html
 - https://docs.aws.amazon.com/lambda/latest/dg/with-s3-example.html#with-s3-example-configure-event-source
@@ -613,11 +613,11 @@ How should the Solutions Architect design a highly available, cost-effective, sc
 - [ ] **D.** Create an RDS MySQL instance with multiple read replicas in 2 availability zones to store the user preference data. The mobile application will then query the user preferences from the read replicas. Finally, utilize MySQL's user management and access privilege system to handle the security and access credentials of the users.
 
 
-**Giải thích:**
+**Explanation:**
 
 Take note that the question mentioned the use of social media logins. With web identity federation, you don't need to create custom sign-in code or manage your own user identities. Instead, users of your app can sign in using a well-known identity provider (IdP) —such as Login with Amazon, Facebook, Google, or any other OpenID Connect (OIDC)-compatible IdP, receive an authentication token, and then exchange that token for temporary security credentials in AWS that map to an IAM role with permissions to use the resources in your AWS account. Using an IdP helps you keep your AWS account secure, because you don't have to embed and distribute long-term security credentials with your application.
 
-![Hình: dynamodb items](https://media.tutorialsdojo.com/sap_dynamodb_items.JPG)
+![Image: dynamodb items](https://media.tutorialsdojo.com/sap_dynamodb_items.JPG)
 
 The option that says: **Provision a table in DynamoDB containing an item for each user having the necessary attributes to hold the user preferences. The mobile app will query the user preferences directly from the table. Use STS, Web Identity Federation, and DynamoDB's Fine Grained Access Control for authentication and authorization** is correct because it uses DynamoDB for scalability and cost-efficiency. It uses federated access using Web Identity Provider, and uses fine-grained access privileges for authenticating the access.
 The option that says: **Have the user preference data stored in S3, and set up a DynamoDB table with an item for each user and an item attribute referencing the user's S3 object. The mobile app will retrieve the S3 URL from DynamoDB and then access the S3 object directly utilizing STS, Web identity Federation, and S3 Access Points **is incorrect because it doesn’t use DynamoDB's built-in Fine-Grained Access Control for authentication and authorization feature. Additionally, using Amazon S3 bucket with DynamoDB is recommended for storing large data with the metadata stored on DynamoDB. The user preference data is only 4KB in size which can be stored effectively in a DynamoDB table. The use of S3 Access points is not necessary because these are just unique hostnames that enforce distinct permissions and network controls for any request made through the access point.
@@ -632,7 +632,7 @@ https://developer.amazon.com/blogs/appstore/post/TxZR5F5K6QINFQ/storing-user-pre
 https://tutorialsdojo.com/amazon-dynamodb/
 
 
-**Tài liệu:**
+**References:**
 
 - https://aws.amazon.com/dynamodb/developer-resources
 - https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-use-s3-too.html
@@ -656,11 +656,11 @@ Which of the following is the most suitable and highly available architecture th
 - [ ] **D.** Distribute traffic to a set of web servers using an Elastic Load Balancer. To secure the SSL private key, upload the key to the load balancer and configure the load balancer to offload the SSL traffic. Lastly, write your application logs to an instance store volume that has been encrypted using a randomly generated AES key.
 
 
-**Giải thích:**
+**Explanation:**
 
 **AWS CloudHSM** is a cloud-based hardware security module (HSM) that enables you to easily generate and use your own encryption keys on the AWS Cloud. With CloudHSM, you can manage your own encryption keys and automate time-consuming administrative tasks for you, such as hardware provisioning, software patching, high-availability, and backups.
 
-![Hình: cloudhsm s3 logs](https://media.tutorialsdojo.com/sap_cloudhsm_s3_logs.PNG)
+![Image: cloudhsm s3 logs](https://media.tutorialsdojo.com/sap_cloudhsm_s3_logs.PNG)
 
 The correct answer is the option that says: **Distribute traffic to a set of web servers using an Elastic Load Balancer that performs TCP load balancing. Use CloudHSM deployed to two Availability Zones to perform the SSL transactions and deliver your application logs to a private Amazon S3 bucket using server-side encryption. **It uses CloudHSM for performing the SSL transaction without requiring any additional way of storing or managing the SSL private key. This is the most secure way of ensuring that the key will not be moved outside of the AWS environment. Also, it uses the highly available and durable S3 service for storing the logs. Take note that this option says "server-side encryption" and not "Amazon S3-Managed Encryption Keys", which are two different things.
 The option that says: **Distribute traffic to a set of web servers using an Elastic Load Balancer. Use TCP load balancing for the load balancer and configure your web servers to retrieve the SSL private key from a private Amazon S3 bucket on boot. Use another private Amazon S3 bucket to store your web server logs using Amazon S3 server-side encryption** is incorrect because it does not use a secure way of managing the SSL private key for the SSL transaction.
@@ -680,7 +680,7 @@ https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingServerSideEncryption.html
 https://tutorialsdojo.com/amazon-s3/
 
 
-**Tài liệu:**
+**References:**
 
 - https://aws.amazon.com/cloudhsm/
 - https://docs.aws.amazon.com/cloudhsm/latest/userguide/ssl-offload.html
@@ -705,13 +705,13 @@ Which of the following application migration strategies meet the above requireme
 - [x] ✅ **D.** Re-platform the environment on the AWS Cloud platform by running the Docker containers on Amazon ECS. Test the new OpenJDK Docker containers and upload them on Amazon Elastic Container Registry. Migrate the MySQL database to Amazon RDS using AWS Database Migration Service.
 
 
-**Giải thích:**
+**Explanation:**
 
 The six most common application migration strategies are:
 **Rehosting** — Otherwise known as “lift-and-shift”. Many early cloud projects gravitate toward net new development using cloud-native capabilities, but in a large legacy migration scenario where the organization is looking to scale its migration quickly to meet a business case, applications can be rehosted. Most rehosting can be automated with tools (e.g., CloudEndure Migration, AWS VM Import/Export), although you can do this manually to apply changes on legacy systems to the new cloud platform.
 **Replatforming** — Sometimes, this is called “lift-tinker-and-shift.” Here you might make a few cloud (or other) optimizations in order to achieve some tangible benefit, but you aren’t otherwise changing the core architecture of the application. You may be looking to reduce the amount of time you spend managing database instances by migrating to a database-as-a-service platform like Amazon Relational Database Service (Amazon RDS) or migrating your application to a fully managed platform like Amazon Elastic Beanstalk.
 
-![Hình: replatform](https://media.tutorialsdojo.com/sap_replatform.png)
+![Image: replatform](https://media.tutorialsdojo.com/sap_replatform.png)
 
 **Repurchasing** — Moving to a different product. Repurchasing is a move to a SaaS platform. Moving a CRM to Salesforce.com, an HR system to Workday, a CMS to Drupal, etc.
 **Refactoring / Re-architecting** — Re-imagining how the application is architected and developed, typically using cloud-native features. This is typically driven by a strong business need to add features, scale, or performance that would otherwise be difficult to achieve in the application’s existing environment. For example, migrating from a monolithic architecture to a service-oriented (or server-less) architecture to boost agility.
@@ -731,7 +731,7 @@ https://aws.amazon.com/blogs/enterprise-strategy/considering-a-mass-migration-to
 https://tutorialsdojo.com/aws-migration-strategies-the-6-rs/
 
 
-**Tài liệu:**
+**References:**
 
 - https://aws.amazon.com/blogs/enterprise-strategy/6-strategies-for-migrating-applications-to-the-cloud/
 - https://aws.amazon.com/blogs/enterprise-strategy/214-2/
@@ -755,13 +755,13 @@ Which of the following options is the most secure, highly available, and durable
 - [ ] ✅ **D.** Utilize AWS Direct Connect Gateway for inter-region VPC access. Create a virtual private gateway in each VPC, then create a private virtual interface for each AWS Direct Connect connection to the Direct Connect gateway.
 
 
-**Giải thích:**
+**Explanation:**
 
 **AWS Direct Connect** is a cloud service solution that makes it easy to establish a dedicated network connection from your premises to AWS to achieve higher privacy benefits, additional data transfer bandwidth, and more predictable data transfer performance. Using AWS Direct Connect, you can establish private connectivity between AWS and your datacenter, office, or colocation environment, which in many cases can reduce your network costs, increase bandwidth throughput, and provide a more consistent network experience than Internet-based connections.
 Using industry standard 802.1q VLANs, this dedicated connection can be partitioned into multiple virtual interfaces. Virtual interfaces can be reconfigured at any time to meet your changing needs. You can use an **AWS Direct Connect gateway **to connect your AWS Direct Connect connection over a private virtual interface to one or more VPCs in your account that are located in the same or different Regions. You associate a Direct Connect gateway with the virtual private gateway for the VPC. Then, create a private virtual interface for your AWS Direct Connect connection to the Direct Connect gateway. You can attach multiple private virtual interfaces to your Direct Connect gateway.
 With **Direct Connect Gateway**, you no longer need to establish multiple BGP sessions for each VPC; this reduces your administrative workload as well as the load on your network devices.
 
-![Hình: dc private vif](https://media.tutorialsdojo.com/sap_dc_private_vif.png)
+![Image: dc private vif](https://media.tutorialsdojo.com/sap_dc_private_vif.png)
 
 Therefore, the correct answer is: **Utilize AWS Direct Connect Gateway for inter-region VPC access. Create a virtual private gateway in each VPC, then create a private virtual interface for each AWS Direct Connect connection to the Direct Connect gateway.**
 The option that says: **Create a link aggregation group (LAG) in the central office network to aggregate multiple connections at a single AWS Direct Connect endpoint in order to treat them as a single, managed connection. Use AWS Direct Connect Gateway to achieve inter-region VPC access to all of your AWS resources. Create a virtual private gateway in each VPC and then create a public virtual interface for each AWS Direct Connect connection to the Direct Connect Gateway** is incorrect. You only need to create **private** virtual interfaces to the Direct Connect gateway since you are only connecting to resources inside a VPC. Using a link aggregation group (LAG) is also irrelevant in this scenario because it is just a logical interface that uses the Link Aggregation Control Protocol (LACP) to aggregate multiple connections at a single AWS Direct Connect endpoint, allowing you to treat them as a single, managed connection.
@@ -777,7 +777,7 @@ https://aws.amazon.com/answers/networking/aws-multiple-region-multi-vpc-connecti
 https://tutorialsdojo.com/aws-direct-connect/
 
 
-**Tài liệu:**
+**References:**
 
 - https://aws.amazon.com/blogs/aws/new-aws-direct-connect-gateway-inter-region-vpc-access/
 - https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-gateways.html
@@ -801,13 +801,13 @@ How should the Architect automate the deployment process of the application in t
 - [ ] ✅ **D.** Upload the database credentials with a Secure String data type in AWS Systems Manager Parameter Store. Install the AWS SSM agent on all servers. Set up a new IAM role that enables access and decryption of the database credentials from SSM Parameter Store. Associate this role to the EC2 instances. Create an IAM Service Role that will be associated with the on-premises servers. Deploy the application packages to the EC2 instances and on-premises servers using AWS CodeDeploy.
 
 
-**Giải thích:**
+**Explanation:**
 
 **AWS Systems Manager Parameter Store** provides secure, hierarchical storage for configuration data management and secrets management. You can store data such as passwords, database strings, and license codes as parameter values. You can store values as plain text or encrypted data. You can then reference values by using the unique name that you specified when you created the parameter. Highly scalable, available, and durable, Parameter Store is backed by the AWS Cloud.
 Servers and virtual machines (VMs) in a hybrid environment require an IAM role to communicate with the Systems Manager service. The role grants AssumeRole trust to the Systems Manager service. You only need to create the service role for a hybrid environment once for each AWS account.
 Users in your company or organization who will use Systems Manager on your hybrid machines must be granted permission in IAM to call the SSM API.
 
-![Hình: ssm parameter store](https://media.tutorialsdojo.com/sap_ssm_parameter_store.png)
+![Image: ssm parameter store](https://media.tutorialsdojo.com/sap_ssm_parameter_store.png)
 
 **Service role**: A service role is an AWS Identity and Access Management (IAM) that grants permissions to an AWS service so that the service can access AWS resources. Only a few Systems Manager scenarios require a service role. When you create a service role for Systems Manager, you choose the permissions to grant in order for it to access or interact with other AWS resources.
 **Service-linked role**: A service-linked role is predefined by Systems Manager and includes all the permissions that the service requires to call other AWS services on your behalf.
@@ -827,7 +827,7 @@ https://docs.aws.amazon.com/systems-manager/latest/userguide/setup-service-role.
 https://tutorialsdojo.com/aws-systems-manager/
 
 
-**Tài liệu:**
+**References:**
 
 - https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html
 - https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-service-role.html
@@ -852,7 +852,7 @@ Which is the best option to achieve this requirement?
 - [ ] **D.** Use S3 Intelligent-Tiering storage class to store and serve the scanned files. Migrate the on-premises web application as well as the Optical Character Recognition (OCR) software to an Auto Scaling group of Spot EC2 Instances across multiple Availability Zones with an Application Load Balancer to balance the incoming load. Use Amazon Rekognition to detect and recognize text from the scanned old newspapers.
 
 
-**Giải thích:**
+**Explanation:**
 
 **Amazon CloudSearch** is a managed service in the AWS Cloud that makes it simple and cost-effective to set up, manage, and scale a search solution for your website or application.
 With Amazon CloudSearch, you can quickly add rich search capabilities to your website or application. You don't need to become a search expert or worry about hardware provisioning, setup, and maintenance. With a few clicks in the AWS Management Console, you can create a search domain and upload the data that you want to make searchable, and Amazon CloudSearch will automatically provision the required resources and deploy a highly-tuned search index.
@@ -865,7 +865,7 @@ Amazon Textract makes it easy to add document text detection and analysis to you
 - Process invoices and receipts with the AnalyzeExpense API.
 - Process ID documents such as driver's licenses and passports issued by the U.S. government using the AnalyzeID API.
 
-![Hình: amazon textract](https://media.tutorialsdojo.com/saa_amazon_textract.jpg)
+![Image: amazon textract](https://media.tutorialsdojo.com/saa_amazon_textract.jpg)
 
 Therefore, the correct answer is: **Create a new S3 bucket to store and serve the scanned image files using a CloudFront web distribution. Launch a new Elastic Beanstalk environment to host the website across multiple Availability Zones and set up a CloudSearch for query processing, which the website can use. Use Amazon Textract to detect and recognize text from the scanned old newspapers.** It satisfies the requirement given in the scenario, i.e., it uses S3 to store the images instead of the commercial product, which will be decommissioned soon. More importantly, it uses CloudSearch for query processing, and in addition, it uses Multi-AZ implementation, which provides high availability. It is also correct to use Amazon Textract to detect and recognize text from scanned old newspapers.
 The option that says:** Create a new CloudFormation template which has EBS-backed EC2 instances with an Application Load Balancer in front. Install and run an NGINX web server and an open source search application. Store the images to EBS volumes with Amazon Data Lifecycle Manager configured, and which automatically attach new volumes to the EC2 instances as required** is incorrect. An EBS volume is not a scalable nor a durable solution compared with S3. In addition, it is not as cost-effective compared to S3 since it entails maintenance overhead, unlike the fully managed storage service provided by S3.
@@ -882,7 +882,7 @@ https://tutorialsdojo.com/amazon-cloudsearch/
 https://tutorialsdojo.com/amazon-textract/
 
 
-**Tài liệu:**
+**References:**
 
 - https://aws.amazon.com/cloudsearch/
 - https://docs.aws.amazon.com/textract/latest/dg/what-is.html
@@ -907,11 +907,11 @@ Which of the following is the MOST likely cause of this issue that the Architect
 - [x] ❌ **D.** The site will not work because the URL does not include a file name at the end. This means that you need to use this URL instead: www.tutorialsdojo.com/index.html
 
 
-**Giải thích:**
+**Explanation:**
 
 You can host a static website on **Amazon Simple Storage Service (Amazon S3)**. On a static website, individual webpages include static content. They might also contain client-side scripts. To host a static website, you configure an Amazon S3 bucket for website hosting, and then upload your website content to the bucket. This bucket must have public read access. It is intentional that everyone in the world will have read access to this bucket.
 
-![Hình: route53 s3bucket](https://media.tutorialsdojo.com/sap_route53_s3bucket.png)
+![Image: route53 s3bucket](https://media.tutorialsdojo.com/sap_route53_s3bucket.png)
 
 When you configure an Amazon S3 bucket for website hosting, you must give the bucket the same name as the record that you want to use to route traffic to the bucket. For example, if you want to route traffic for example.com to an S3 bucket that is configured for website hosting, the name of the bucket must be example.com.
 If you want to route traffic to an S3 bucket that is configured for website hosting but the name of the bucket doesn't appear in the **Alias Target** list in the **Amazon Route 53** console, check the following:
@@ -932,7 +932,7 @@ https://docs.aws.amazon.com/AmazonS3/latest/userguide/website-hosting-custom-dom
 https://tutorialsdojo.com/amazon-s3/
 
 
-**Tài liệu:**
+**References:**
 
 - https://docs.aws.amazon.com/AmazonS3/latest/dev/WebsiteHosting.html
 - https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/RoutingToS3Bucket.html
@@ -957,7 +957,7 @@ Which is the MOST operationally efficient solution that the Solutions Architect 
 - [ ] **D.** Launch an AWS Global Accelerator with several endpoint groups that target the ALBs in all the relevant AWS Regions. Create an Amazon Route 53 Resolver Inbound Endpoint that points your custom domain name to the CNAME assigned to your accelerator.
 
 
-**Giải thích:**
+**Explanation:**
 
 AWS Global Accelerator is a service in which you create accelerators to improve the performance of your applications for local and global users. Depending on the type of accelerator you choose, you can gain additional benefits:
 -With a standard accelerator, you can improve the availability of your internet applications that are used by a global audience. With a standard accelerator, Global Accelerator directs traffic over the AWS global network to endpoints in the nearest Region to the client.
@@ -965,7 +965,7 @@ AWS Global Accelerator is a service in which you create accelerators to improve 
 For standard accelerators, Global Accelerator uses the AWS global network to route traffic to the optimal regional endpoint based on health, client location, and policies that you configure, which increases the availability of your applications. Endpoints for standard accelerators can be Network Load Balancers, Application Load Balancers, Amazon EC2 instances, or Elastic IP addresses that are located in one AWS Region or multiple Regions. The service reacts instantly to changes in health or configuration to ensure that internet traffic from clients is always directed to healthy endpoints.
 Custom routing accelerators only support virtual private cloud (VPC) subnet endpoint types and route traffic to private IP addresses in that subnet.
 
-![Hình: aws global accelerator image SAP C02](https://media.tutorialsdojo.com/aws-global-accelerator-image-SAP-C02.png)
+![Image: aws global accelerator image SAP C02](https://media.tutorialsdojo.com/aws-global-accelerator-image-SAP-C02.png)
 
 In most scenarios, you can configure DNS to use your custom domain name (such as www.tutorialsdojo.com) with your accelerator instead of using the assigned static IP addresses or the default DNS name. First, using Amazon Route 53 or another DNS provider, create a domain name, and then add or update DNS records with your Global Accelerator IP addresses. Or you can associate your custom domain name with the DNS name for your accelerator. Complete the DNS configuration and wait for the changes to propagate over the internet. Now when a client makes a request using your custom domain name, the DNS server resolves it to the IP addresses in random order or to the DNS name for your accelerator.
 To use your custom domain name with Global Accelerator when you use Route 53 as your DNS service, you create an alias record that points your custom domain name to the DNS name assigned to your accelerator. An alias record is a Route 53 extension to DNS. It's similar to a CNAME record, but you can create an alias record both for the root domain, such as example.com, and for subdomains, such as www.tutorialsdojo.com.
@@ -983,7 +983,7 @@ https://docs.aws.amazon.com/global-accelerator/latest/dg/dns-addressing-custom-d
 https://tutorialsdojo.com/aws-global-accelerator/
 
 
-**Tài liệu:**
+**References:**
 
 - https://aws.amazon.com/global-accelerator/
 - https://docs.aws.amazon.com/global-accelerator/latest/dg/dns-addressing-custom-domains.mapping-your-custom-domain.html
@@ -1011,14 +1011,14 @@ Which of the following are the best techniques to help mitigate Distributed Deni
 - [x] ✅ **E.** Use an Application Load Balancer (ALB) to reduce the risk of overloading your application by distributing traffic across many backend instances. Integrate AWS WAF and the ALB to protect your web applications from common web exploits that could affect application availability.
 
 
-**Giải thích:**
+**Explanation:**
 
 The following options are the correct answers in this scenario as they can help mitigate the effects of DDoS attacks:
 **- Use an Amazon CloudFront distribution for both static and dynamic content of your web applications. Add CloudWatch alerts to automatically look and notify the Operations team for high ****CPUUtilization**** and ****NetworkIn**** metrics, as well as to trigger Auto Scaling of your EC2 instances**.
 **- Use an Application Load Balancer (ALB) to reduce the risk of overloading your application by distributing traffic across many backend instances. Integrate AWS WAF and the ALB to protect your web applications from common web exploits that could affect application availability**.
 **Amazon CloudFront** is a content delivery network (CDN) service that can be used to deliver your entire website, including static, dynamic, streaming, and interactive content. Persistent TCP connections and variable time-to-live (TTL) can be used to accelerate delivery of content, even if it cannot be cached at an edge location. This allows you to use Amazon CloudFront to protect your web application, even if you are not serving static content. Amazon CloudFront only accepts well-formed connections to prevent many common DDoS attacks like SYN floods and UDP reflection attacks from reaching your origin.
 
-![Hình: cloudfront](https://media.tutorialsdojo.com/sap_cloudfront.png)
+![Image: cloudfront](https://media.tutorialsdojo.com/sap_cloudfront.png)
 
 Larger DDoS attacks can exceed the size of a single Amazon EC2 instance. To mitigate these attacks, you will want to consider options for load balancing excess traffic. With Elastic Load Balancing (ELB), you can reduce the risk of overloading your application by distributing traffic across many backend instances. ELB can scale automatically, allowing you to manage larger volumes of unanticipated traffic, like flash crowds or DDoS attacks.
 Another way to deal with application layer attacks is to operate at scale. In the case of web applications, you can use ELB to distribute traffic to many Amazon EC2 instances that are overprovisioned or configured to auto scale for the purpose of serving surges of traffic, whether it is the result of a flash crowd or an application layer DDoS attack. Amazon CloudWatch alarms are used to initiate Auto Scaling, which automatically scales the size of your Amazon EC2 fleet in response to events that you define. This protects application availability even when dealing with an unexpected volume of requests.
@@ -1038,7 +1038,7 @@ https://tutorialsdojo.com/amazon-cloudfront/
 https://youtu.be/HnoZS5jj7pk
 
 
-**Tài liệu:**
+**References:**
 
 - https://docs.aws.amazon.com/waf/latest/developerguide/shield-chapter.html
 - https://d0.awsstatic.com/whitepapers/DDoS_White_Paper_June2015.pdf
@@ -1062,14 +1062,14 @@ Which of the following solutions should the Solutions Architect implement to mee
 - [ ] **D.** Create the same resources of Auto Scaling group of EC2 instances for web and application tiers on both regions using AWS CloudFormation StackSets. Enable Amazon S3 cross-Region on the S3 bucket to asynchronously replicate the contents to the secondary region. Create an Amazon CloudFront distribution. Set the S3 bucket as the origin for static files and multi-origins for the web and application tiers. For the database tier, create an Amazon DynamoDB table in each region and regularly backup to an Amazon S3 bucket.
 
 
-**Giải thích:**
+**Explanation:**
 
 **AWS CloudFormation** helps AWS customers implement an Infrastructure as Code model. Instead of setting up their environments and applications by hand, they build a template and use it to create all of the necessary resources, collectively known as a CloudFormation stack. This model removes opportunities for manual error, increases efficiency, and ensures consistent configurations over time.
 With **Amazon CloudFormation StackSets** you can define an AWS resource configuration in a CloudFormation template and then roll it out across multiple AWS accounts and/or Regions with a couple of clicks. You can use this to set up a baseline level of AWS functionality that addresses the cross-account and cross-region scenarios. Once you have set this up, you can easily expand coverage to additional accounts and regions.
 Amazon S3 Replication enables automatic, asynchronous copying of objects across Amazon S3 buckets. Buckets that are configured for object replication can be owned by the same AWS account or by different accounts. The objects may be replicated to a single destination bucket or multiple destination buckets. Destination buckets can be in different AWS Regions or within the same Region as the source bucket. **Amazon S3 Cross-Region Replication (CRR)** is used to copy objects across Amazon S3 buckets in different AWS Regions. CRR is helpful if you want to meet compliance requirements such as the need to have a copy of your data on another location.
 **Amazon DynamoDB global tables** provide you with a fully managed, multi-region and multi-active database that delivers fast, local, read and write performance for massively scaled, global applications. Global tables replicate your DynamoDB tables automatically across your choice of AWS Regions. Global tables eliminate the difficult work of replicating data between Regions and resolving update conflicts, enabling you to focus on your application's business logic. In addition, global tables enable your applications to stay highly available even in the unlikely event of isolation or degradation of an entire Region.
 
-![Hình: dynamodb global table](https://media.tutorialsdojo.com/sap_dynamodb_global_table.JPG)
+![Image: dynamodb global table](https://media.tutorialsdojo.com/sap_dynamodb_global_table.JPG)
 
 Therefore, the correct answer is: **Create the same resources of Auto Scaling group of EC2 instances for web and application tiers on both regions using AWS CloudFormation StackSets. Enable Amazon S3 cross-Region on the S3 bucket to asynchronously replicate the contents to the secondary region. Create Amazon Route 53 DNS zone entries with a failover routing policy and set the us-west-1 region as the secondary site. For the database tier, create a DynamoDB global table spanning both regions.**
 The option that says: **Create the same resources of Auto Scaling group of EC2 instances for web and application tiers on both regions using AWS CloudFormation StackSets. Enable Amazon S3 cross-Region on the S3 bucket to asynchronously replicate the contents to the secondary region. Create Amazon Route 53 DNS zone entries with a failover routing policy and set the us-west-1 region as the secondary site. For the database tier, create an Amazon Aurora global database spanning the two regions** is incorrect. The application is designed for a NoSQL database so a DynamoDB global table is recommended for this, not an Amazon Aurora global database.
@@ -1087,7 +1087,7 @@ https://tutorialsdojo.com/amazon-s3/
 https://tutorialsdojo.com/aws-cloudformation-stacksets-and-nested-stacks/
 
 
-**Tài liệu:**
+**References:**
 
 - https://aws.amazon.com/blogs/aws/use-cloudformation-stacksets-to-provision-resources-across-multiple-aws-accounts-and-regions/
 - https://docs.aws.amazon.com/AmazonS3/latest/dev/replication.html
@@ -1113,7 +1113,7 @@ Which of the following options is the MOST suitable solution to fulfill this req
 - [ ] **D.** Set the DeletionPolicy on the S3 bucket to snapshot.
 
 
-**Giải thích:**
+**Explanation:**
 
 With the **DeletionPolicy** attribute you can preserve, and in some cases, backup a resource when its stack is deleted. You specify a DeletionPolicy attribute for each resource that you want to control. If a resource has no DeletionPolicy attribute, AWS CloudFormation deletes the resource by default.
 This capability also applies to stack update operations that lead to resources being deleted from stacks. For example, if you remove the resource from the stack template, and then update the stack with the template. This capability doesn't apply to resources whose physical instance is replaced during stack update operations. For example, if you edit a resource's properties such that CloudFormation replaces that resource during a stack update.
@@ -1124,7 +1124,7 @@ Retain
 Snapshot
 For Delete, CloudFormation deletes the resource and all its contents if applicable during stack deletion. For Retain, CloudFormation keeps the resource without deleting the resource or its contents when its stack is deleted. For Snapshot, CloudFormation creates a snapshot of the resource before deleting it.
 
-![Hình: cloudformation deletionpolicy](https://media.tutorialsdojo.com/sap_cloudformation_deletionpolicy.JPG)
+![Image: cloudformation deletionpolicy](https://media.tutorialsdojo.com/sap_cloudformation_deletionpolicy.JPG)
 
 Therefore the correct answer is: **Set the DeletionPolicy on the RDS resource to ****snapshot**** and set the S3 bucket to ****retain**. It correctly sets the DeletionPolicy of retain on S3 bucket and snapshot on RDS instance.
 The option that says:** Set the DeletionPolicy for the RDS instance to snapshot and then enable S3 bucket replication on the source bucket to a destination bucket to maintain a copy of all the S3 objects** is incorrect. Even if the images are backed up to another bucket, the original bucket would be deleted if the CloudFormation stack is deleted. Although this option is valid, it is certainly not the most suitable solution because you don't need to back up the data to another region in the first place. You simply have to set the DeletionPolicy of the S3 bucket to retain.
@@ -1139,7 +1139,7 @@ https://aws.amazon.com/premiumsupport/knowledge-center/delete-cf-stack-retain-re
 https://tutorialsdojo.com/aws-cloudformation/
 
 
-**Tài liệu:**
+**References:**
 
 - https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-attribute-deletionpolicy.html
 - https://aws.amazon.com/premiumsupport/knowledge-center/delete-cf-stack-retain-resources/
@@ -1162,13 +1162,13 @@ Which of the following provides the MOST secure configuration for the CRM portal
 - [x] ✅ **D.** Use the awsvpc network mode in the task definition in your Amazon ECS Cluster. Attach security groups to the ECS tasks then use IAM roles for tasks to access other resources.
 
 
-**Giải thích:**
+**Explanation:**
 
 **Task definitions** are split into separate parts: the task family, the IAM task role, the network mode, container definitions, volumes, task placement constraints, and launch types. The family and container definitions are required in a task definition, while task role, network mode, volumes, task placement constraints, and launch type are optional.
 You can configure various Docker networking modes that will be used by containers in your ECS task. The valid values are none, bridge, awsvpc, and host. The default Docker network mode is bridge.
 With IAM roles for Amazon ECS tasks, you can specify an IAM role that can be used by the containers in a task. Applications must sign their AWS API requests with AWS credentials, and this feature provides a strategy for managing credentials for your applications to use, similar to the way that Amazon EC2 instance profiles provide credentials to EC2 instances. Instead of creating and distributing your AWS credentials to the containers or using the EC2 instance’s role, you can associate an IAM role with an ECS task definition or RunTask API operation. The applications in the task’s containers can then use the AWS SDK or CLI to make API requests to authorized AWS services.
 
-![Hình: ecs task definition](https://media.tutorialsdojo.com/sap_ecs_task_definition.png)
+![Image: ecs task definition](https://media.tutorialsdojo.com/sap_ecs_task_definition.png)
 
 If the network mode is set to **none**, the task's containers do not have external connectivity, and port mappings can't be specified in the container definition.
 If the network mode is **bridge**, the task utilizes Docker's built-in virtual network which runs inside each container instance.
@@ -1191,7 +1191,7 @@ https://tutorialsdojo.com/amazon-elastic-container-service-amazon-ecs/
 https://youtu.be/5QBgDX7O7pw
 
 
-**Tài liệu:**
+**References:**
 
 - https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-networking.html
 - https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html#network_mode
@@ -1215,7 +1215,7 @@ Which of the following is the most efficient way to collect and analyze logs fro
 - [ ] **D.** Enable the Traffic Mirroring feature and install AWS CDK on each On-Demand EC2 instance. Create a custom daemon script that would collect and push data to CloudWatch Logs periodically. Set up CloudWatch detailed monitoring and use CloudWatch Logs Insights to analyze the log data of all instances.
 
 
-**Giải thích:**
+**Explanation:**
 
 To collect logs from your Amazon EC2 instances and on-premises servers into CloudWatch Logs, AWS offers both a new unified CloudWatch agent, and an older CloudWatch Logs agent. It is recommended to use the unified CloudWatch agent which has the following advantages:
 - You can collect both logs and advanced metrics with the installation and configuration of just one agent.
@@ -1223,7 +1223,7 @@ To collect logs from your Amazon EC2 instances and on-premises servers into Clou
 - If you are using the agent to collect CloudWatch metrics, the unified agent also enables the collection of additional system metrics, for in-guest visibility.
 - The unified agent provides better performance.
 
-![Hình: aws cloudwatch](https://media.tutorialsdojo.com/sap_aws_cloudwatch.png)
+![Image: aws cloudwatch](https://media.tutorialsdojo.com/sap_aws_cloudwatch.png)
 
 **CloudWatch Logs Insights** enables you to interactively search and analyze your log data in Amazon CloudWatch Logs. You can perform queries to help you quickly and effectively respond to operational issues. If an issue occurs, you can use CloudWatch Logs Insights to identify potential causes and validate deployed fixes.
 CloudWatch Logs Insights includes a purpose-built query language with a few simple but powerful commands. CloudWatch Logs Insights provides sample queries, command descriptions, query autocompletion, and log field discovery to help you get started quickly. Sample queries are included for several types of AWS service logs.
@@ -1244,7 +1244,7 @@ https://tutorialsdojo.com/amazon-cloudwatch/
 https://tutorialsdojo.com/cloudwatch-agent-vs-ssm-agent-vs-custom-daemon-scripts/
 
 
-**Tài liệu:**
+**References:**
 
 - https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html
 - https://docs.aws.amazon.com/systems-manager/latest/userguide/monitoring-ssm-agent.html
@@ -1269,11 +1269,11 @@ Which of the following options is the recommended option to achieve high availab
 - [ ] **D.** Use SNS to distribute the tasks to a group of EC2 instances. Use Auto Scaling to dynamically increase or decrease the group of EC2 instances depending on the length of the SQS queue.
 
 
-**Giải thích:**
+**Explanation:**
 
 In this scenario, you need to overhaul the existing immigration service to upgrade its storage and computing capacity. Since EBS Volumes can only provide limited storage capacity and are not scalable, you should use S3 instead. The system goes down at times when there is a surge of requests which indicates that the existing large EC2 instance could not handle the requests any longer. In this case, you should implement a highly-available architecture and a queueing system with SQS and Auto Scaling.
 
-![Hình: disaster recovery](https://media.tutorialsdojo.com/sap_disaster_recovery.png)
+![Image: disaster recovery](https://media.tutorialsdojo.com/sap_disaster_recovery.png)
 
 The option that says: **Upgrade your architecture to use an S3 bucket with cross-region replication (CRR) enabled, as the storage service. Set up an SQS queue to distribute the tasks to a group of EC2 instances with Auto Scaling to dynamically increase or decrease the group of EC2 instances depending on the length of the SQS queue. Use CloudFormation to replicate your architecture to another region** is correct. This option provides high availability and scalable data storage with S3. Auto-scaling of EC2 instances reduces the overall processing time and SQS helps in distributing the tasks to a group of EC2 instances.
 The option that says: **Use EBS with Provisioned IOPS to store files, SNS to distribute tasks to a group of EC2 instances working in parallel, and Auto Scaling to dynamically size the group of EC2 instances depending on the number of SNS notifications. Use CloudFormation to replicate your architecture to another region** is incorrect because EBS is not an easily scalable and durable storage solution compared to Amazon S3. Using SQS is more suitable in distributing the tasks to an Auto Scaling group of EC2 instances and not SNS.
@@ -1288,7 +1288,7 @@ https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html
 https://tutorialsdojo.com/amazon-s3/
 
 
-**Tài liệu:**
+**References:**
 
 - https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html
 - https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html
@@ -1311,7 +1311,7 @@ Which of the following solution will comply with this requirement while maintain
 - [x] ❌ **D.** Using the current Direct Connect connection, create a new private virtual interface and input the network prefixes that you want to advertise. Create a new site-to-site VPN connection to the VPC with the BGP protocol using the DX connection. Configure the company network to route employee traffic to this VPN.
 
 
-**Giải thích:**
+**Explanation:**
 
 To connect to services such as EC2 using just Direct Connect you need to create a private virtual interface. However, if you want to encrypt the traffic flowing through Direct Connect, you will need to use the public virtual interface of DX to create a VPN connection that will allow access to AWS services such as S3, EC2, and other services.
 To connect to AWS resources that are reachable by a public IP address (such as an Amazon Simple Storage Service bucket) or AWS public endpoints, use a **public virtual interface**. With a public virtual interface, you can:
@@ -1319,7 +1319,7 @@ To connect to AWS resources that are reachable by a public IP address (such as a
 - Create public virtual interfaces in any DX location to receive Amazon’s global IP routes.
 - Access publicly routable Amazon services in any AWS Region (except for the AWS China Region).
 
-![Hình: dc public vif](https://media.tutorialsdojo.com/sap_dc_public_vif.png)
+![Image: dc public vif](https://media.tutorialsdojo.com/sap_dc_public_vif.png)
 
 To connect to your resources hosted in an Amazon Virtual Private Cloud (Amazon VPC) using their private IP addresses, use a private virtual interface. With a **private virtual interface**, you can:
 - Connect VPC resources (such as Amazon Elastic Compute Cloud (Amazon EC2) instances or load balancers) on your private IP address or endpoint.
@@ -1341,7 +1341,7 @@ https://aws.amazon.com/premiumsupport/knowledge-center/create-vpn-direct-connect
 https://tutorialsdojo.com/aws-direct-connect/
 
 
-**Tài liệu:**
+**References:**
 
 - https://aws.amazon.com/premiumsupport/knowledge-center/public-private-interface-dx/
 - https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/aws-direct-connect-vpn.html
@@ -1391,11 +1391,11 @@ In this scenario, which of the following solutions would fulfill this requiremen
 5. Distribute the static contents using CloudFront to improve scalability.
 
 
-**Giải thích:**
+**Explanation:**
 
 **Amazon Cognito** scales to millions of users and supports sign-in with social identity providers, such as Facebook, Google, and Amazon, and enterprise identity providers via SAML 2.0. **Amazon S3** provides a scalable object storage solution. **Amazon CloudFront** is a Content Delivery Network that helps your system to handle the millions of user views and finally, **DynamoDB** is a scalable database that can handle millions of records.
 
-![Hình: cognito dynamodb cloudfront](https://media.tutorialsdojo.com/sap_cognito_dynamodb_cloudfront.png)
+![Image: cognito dynamodb cloudfront](https://media.tutorialsdojo.com/sap_cognito_dynamodb_cloudfront.png)
 
 In this scenario, the top priority is scalability to meet the upcoming surge of users of your mobile app. Since all of these services can provide the scalability that your mobile app needs, the best option that you can choose is the following:
 **1. Use Cognito to handle user authentication and management.**
@@ -1431,7 +1431,7 @@ https://tutorialsdojo.com/amazon-cognito/
 https://tutorialsdojo.com/amazon-s3/
 
 
-**Tài liệu:**
+**References:**
 
 - https://aws.amazon.com/cognito/
 - https://aws.amazon.com/blogs/security/protect-public-clients-for-amazon-cognito-by-using-an-amazon-cloudfront-proxy/
@@ -1456,13 +1456,13 @@ Which of the following options should the solutions architect implement to meet 
 - [ ] **D.** Set up a private hosted zone with a domain name of tutorialsdojo.com and specify the VPCs that you want to associate with the hosted zone. Create an A record with a value of database.tutorialsdojo.com which maps to the Elastic IP address of the EC2 instance of your database server. Modify the enableDnsHostNames attribute of your VPC to true and the enableDnsSupport attribute to false
 
 
-**Giải thích:**
+**Explanation:**
 
 In AWS, a hosted zone is a container for records, and records contain information about how you want to route traffic for a specific domain, such as tutorialsdojo.com, and its subdomains (portal.tutorialsdojo.com, database.tutorialsdojo.com). A hosted zone and the corresponding domain have the same name. There are two types of hosted zones:
 - **Public hosted zones** contain records that specify how you want to route traffic on the internet.
 - **Private hosted zones** contain records that specify how you want to route traffic in an Amazon VPC
 
-![Hình: route53 vpc association](https://media.tutorialsdojo.com/sap_route53_vpc_association.png)
+![Image: route53 vpc association](https://media.tutorialsdojo.com/sap_route53_vpc_association.png)
 
 A private hosted zone is a container that holds information about how you want Amazon Route 53 to respond to DNS queries for a domain and its subdomains within one or more VPCs that you create with the Amazon VPC service. Your VPC has attributes that determine whether your EC2 instance receives public DNS hostnames, and whether DNS resolution through the Amazon DNS server is supported.
 **enableDnsHostnames** - Indicates whether the instances launched in the VPC get public DNS hostnames. If this attribute is true, instances in the VPC get public DNS hostnames, but only if the enableDnsSupport attribute is also set to true.
@@ -1483,7 +1483,7 @@ https://tutorialsdojo.com/amazon-vpc/
 https://tutorialsdojo.com/amazon-route-53/
 
 
-**Tài liệu:**
+**References:**
 
 - https://docs.aws.amazon.com/vpc/latest/userguide/vpc-dns.html#vpc-dns-support
 - https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zones-private.html
@@ -1507,13 +1507,13 @@ Which of the following implementations is the most cost-effective solution?
 - [ ] **D.** Deploy the Docker containers using Amazon Elastic Kubernetes Service (EKS)with auto-scaling enabled. Use Amazon EC2 Spot instances for the EKS cluster to further reduce costs. Use On-Demand instances for the Amazon RDS database and its read replicas. Create an encrypted Amazon S3 bucket to store the company documents. Create a bucket lifecycle policy that will move the documents to Amazon S3 Glacier after three months and will delete objects older than five years.
 
 
-**Giải thích:**
+**Explanation:**
 
 A **Spot Instance** is an unused Amazon EC2 instance that is available for less than the On-Demand price. Because Spot Instances enable you to request unused EC2 instances at steep discounts, you can lower your Amazon EC2 costs significantly. The hourly price for a Spot Instance is called a Spot price. The Spot price of each instance type in each Availability Zone is set by Amazon EC2, and adjusted gradually based on the long-term supply of and demand for Spot Instances. You can register Spot Instances to your Amazon ECS clusters. Amazon EC2 terminates, stops, or hibernates your Spot Instance when the Spot price exceeds the maximum price for your request or capacity is no longer available. Amazon EC2 provides a Spot Instance interruption notice, which gives the instance a two-minute warning before it is interrupted. If Amazon ECS Spot Instance draining is enabled on the instance, ECS receives the Spot Instance interruption notice and places the instance in DRAINING status.
 When a container instance is set to DRAINING, Amazon ECS prevents new tasks from being scheduled for placement on the container instance. Service tasks on the draining container instance that are in the PENDING state are stopped immediately. If there are container instances in the cluster that are available, replacement service tasks are started on them. Spot Instance draining is disabled by default and must be manually enabled by adding the line ECS_ENABLE_SPOT_INSTANCE_DRAINING=true on your /etc/ecs/ecs.config file.
 Within the Spot provisioning model, you can provide an allocation strategy of either “Diversified” or “Lowest Price” which will define how the EC2 Spot Instances are provisioned. The recommended best practice is to select the “**Diversified**” strategy, to maximize provisioning choices, while reducing the costs. When this is combined with Spot Instance draining, you can allow your Spot instances to drain connections gracefully while having enough time for the cluster to spawn other Spot instance types to handle the load. When configured correctly, you can significantly reduce downtime of Spot instances or eliminate downtime entirely.
 
-![Hình: asg mixed instances](https://media.tutorialsdojo.com/sap_asg_mixed_instances.png)
+![Image: asg mixed instances](https://media.tutorialsdojo.com/sap_asg_mixed_instances.png)
 
 Therefore, the correct answer is: **Deploy the Docker containers using Amazon Elastic Container Service (ECS) with Amazon EC2 Spot Instances. Ensure that Spot Instance draining is enabled on the ECS agent config. Use Reserved instance for the Amazon RDS database and its read replicas. Create an encrypted Amazon S3 bucket to store the company documents. Create a bucket lifecycle policy that will move the documents to Amazon S3 Glacier after three months and will delete objects older than five years.** With a diversified Spot instance type and Spot instance draining, you can allow your ECS cluster to spawn other EC2 instance types automatically to handle the load at a very low cost. Reserved instances are recommended cost-saving to RDS instances that will be running continuously for years.
 The option that says: **Deploy the Docker containers using Amazon Elastic Container Service (ECS) with Amazon EC2 Spot Instances. Use Spot instances for the Amazon RDS database and its read replicas. Create an encrypted ECS volume on the EC2 hosts that is shared with the containers to store the company documents. Set up a cron job that will delete the files after five years** is incorrect. Storing company documents on the EC2 instances will require more disk space on instances, which is unnecessary and expensive. Using Spot instances for RDS instances is not recommended as this will cause major downtime or data loss in case AWS terminates your spot instance.
@@ -1529,7 +1529,7 @@ https://aws.amazon.com/ec2/spot/getting-started/
 https://tutorialsdojo.com/amazon-elastic-container-service-amazon-ecs/
 
 
-**Tài liệu:**
+**References:**
 
 - https://docs.aws.amazon.com/AmazonECS/latest/developerguide/container-instance-spot.html
 - https://aws.amazon.com/ec2/spot/containers-for-less/get-started/
@@ -1562,14 +1562,14 @@ Which of the following options must the Solutions Architect implement to meet th
 - [x] ✅ **E.** Deploy the application tier on an Auto Scaling group of EC2 instances for each Region in an active-active configuration. Create a cluster of Amazon Aurora global database in both Regions. Configure the application to use the in-Region Aurora database endpoint for the read/write operations. Create snapshots of the application servers regularly. Store the snapshots in Amazon S3 buckets in both regions.
 
 
-**Giải thích:**
+**Explanation:**
 
 **Amazon Aurora Global Database** is designed for globally distributed applications, allowing a single Amazon Aurora database to span multiple AWS regions. It replicates your data with no impact on database performance, enables fast local reads with low latency in each region, and provides disaster recovery from region-wide outages.
 By using an Amazon Aurora global database, you can have a single Aurora database that spans multiple AWS Regions to support your globally distributed applications.
 An Aurora global database consists of one primary AWS Region where your data is mastered, and up to five read-only secondary AWS Regions. You issue write operations directly to the primary DB cluster in the primary AWS Region. Aurora replicates data to the secondary AWS Regions using dedicated infrastructure, with latency typically under a second.
 You can also change the configuration of your Aurora global database while it's running to support various use cases. For example, you might want the read/write capabilities to move from one Region to another, say, in different time zones, to 'follow the sun.' Or, you might need to respond to an outage in one Region. With Aurora global database, you can promote one of the secondary Regions to the primary role to take full read/write workloads in under a minute.
 
-![Hình: aurora architecture](https://media.tutorialsdojo.com/sap_aurora_architecture.png)
+![Image: aurora architecture](https://media.tutorialsdojo.com/sap_aurora_architecture.png)
 
 On **Amazon Route 53**, after you create a hosted zone for your domain, such as tutorialsdojo.com, you can create records to tell the Domain Name System (DNS) how you want traffic to be routed for that domain. You can create a record that points to the DNS name of your Application Load Balancer on AWS.
 When you create a record, you choose a routing policy, which determines how Amazon Route 53 responds to queries:
@@ -1598,7 +1598,7 @@ https://tutorialsdojo.com/amazon-aurora/
 https://tutorialsdojo.com/amazon-route-53/
 
 
-**Tài liệu:**
+**References:**
 
 - https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html
 - https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html#aurora-global-database-overview
@@ -1624,15 +1624,15 @@ Which of the following options will allow the administrators to update the AWS C
 - [ ] ✅ **D.** Remove the SCPs on the organization’s root and apply them to the Production OU instead. Create a temporary Onboarding OU that has an attached SCP allowing changes to AWS Config. Add the new account to this temporary OU and make the required changes before moving it to Production OU.
 
 
-**Giải thích:**
+**Explanation:**
 
 **AWS Organizations** helps you centrally manage and govern your environment as you grow and scale your AWS resources. Using AWS Organizations, you can programmatically create new AWS accounts and allocate resources, group accounts to organize your workflows, apply policies to accounts or groups for governance, and simplify billing by using a single payment method for all of your accounts.
 With AWS Organizations, you can consolidate multiple AWS accounts into an organization that you create and centrally manage. You can create member accounts and invite existing accounts to join your organization. You can organize those accounts into groups and attach policy-based controls.
 **
-![Hình: aws orgganization nested](https://media.tutorialsdojo.com/sap_aws_orgganization_nested.JPG)
+![Image: aws orgganization nested](https://media.tutorialsdojo.com/sap_aws_orgganization_nested.JPG)
 **
 **
-![Hình: aws orgganization nested](https://media.tutorialsdojo.com/sap_aws_orgganization_nested.JPG)
+![Image: aws orgganization nested](https://media.tutorialsdojo.com/sap_aws_orgganization_nested.JPG)
 **
 **Service control policies (SCPs)** are a type of organization policy that you can use to manage permissions in your organization. SCPs offer central control over the maximum available permissions for all accounts in your organization. SCPs help you to ensure your accounts stay within your organization’s access control guidelines. SCPs are available only in an organization that has all features enabled.
 An SCP restricts permissions for IAM users and roles in member accounts, including the member account's root user. Any account has only those permissions allowed by every parent above it. If a permission is blocked at any level above the account, either implicitly (by not being included in an Allow policy statement) or explicitly (by being included in a Deny policy statement), a user or role in the affected account can't use that permission, even if the account administrator attaches the **AdministratorAccess** IAM policy with */* permissions to the user.
@@ -1652,7 +1652,7 @@ https://tutorialsdojo.com/aws-organizations/
 https://tutorialsdojo.com/service-control-policies-scp-vs-iam-policies/
 
 
-**Tài liệu:**
+**References:**
 
 - https://docs.aws.amazon.com/controltower/latest/userguide/organizations.html
 - https://aws.amazon.com/organizations/
@@ -1678,12 +1678,12 @@ Which of the following options should be able to fix this issue?
 - [ ] **D.** This is a limitation of the “awsvpc” network mode. Update the AWS Fargate definition to use the “bridge” network mode instead to allow connections to the Internet.
 
 
-**Giải thích:**
+**Explanation:**
 
 **AWS Fargate** is a serverless compute engine for containers that works with both Amazon Elastic Container Service (ECS) and Amazon Elastic Kubernetes Service (EKS). Fargate removes the need to provision and manage servers, lets you specify and pay for resources per application, and improves security through application isolation by design.
 **Fargate** allocates the right amount of compute resources, eliminating the need to choose instances and scale cluster capacity. You only pay for the resources required to run your containers, so there is no over-provisioning and paying for additional servers. Fargate runs each task or pod in its own kernel providing the tasks and pods their own isolated compute environment.
 
-![Hình: fargate overview](https://media.tutorialsdojo.com/sap_fargate_overview.png)
+![Image: fargate overview](https://media.tutorialsdojo.com/sap_fargate_overview.png)
 
 The **CannotPullContainer error (500)** is caused by the Connection timed out when connecting to Amazon ECR. This indicates that when creating a task, the container image specified could not be retrieved.
 When a Fargate task is launched, its elastic network interface requires a route to the Internet to pull container images. If you receive an error similar to the following when launching a task, it is because a route to the Internet does not exist:
@@ -1705,7 +1705,7 @@ https://docs.aws.amazon.com/vpc/latest/privatelink/vpce-interface.html
 https://tutorialsdojo.com/aws-fargate/
 
 
-**Tài liệu:**
+**References:**
 
 - https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_cannot_pull_image.html
 - https://aws.amazon.com/premiumsupport/knowledge-center/ecs-pull-container-api-error-ecr/
@@ -1729,13 +1729,13 @@ Which option provides the most cost-effective and scalable architecture for this
 - [ ] **D.** Configure the ReactJS client with temporary credentials from the Security Token Service using a Token Vending Machine (TVM) on an EC2 instance. This will provide signed credentials to an IAM user allowing GET and PUT operations in the DynamoDB table and the S3 bucket. You serve your mobile application out of an S3 bucket enabled as a website.
 
 
-**Giải thích:**
+**Explanation:**
 
 **ReactJS** is a modern framework for creating front-ends for your web applications. From the users perspective, this website is dynamic since it asks for users to login and users can upload images to it. But since it is written on ReactJS framework, it is basically just a bunch of static files and the web browser renders the page dynamically.
 We can have full-blown web pages like this and be hosted on Amazon S3 (with enabling static website hosting) with no problems. From Amazon S3's perspective, it is hosting a static website, since all files that are on the bucket are static files only. But ReactJS allows the client’s web browser to interpret these static files and render the webpage dynamically for the user.
 **Amazon Cognito** follows the OIDC specification to authenticate users of web and mobile apps. Users can sign in directly through the Amazon Cognito hosted UI or through a federated identity provider, such as Amazon, Facebook, Apple, or Google. The hosted UI workflows include sign-in and sign-up, password reset, and MFA. Since not all customer workflows are the same, you can customize Amazon Cognito workflows at key points with AWS Lambda functions, allowing you to run code without provisioning or managing servers. After a user authenticates, Amazon Cognito returns standard OIDC tokens. You can use the user profile information in the ID token to grant your users access to your own resources or you can use the tokens to grant access to APIs hosted by Amazon API Gateway. You can also exchange the tokens for temporary AWS credentials to access other AWS services.
 
-![Hình: cognito web token](https://media.tutorialsdojo.com/sap_cognito_web_token.jpg)
+![Image: cognito web token](https://media.tutorialsdojo.com/sap_cognito_web_token.jpg)
 
 If you don't use Amazon Cognito, then you choose to write a custom code or app that interacts with a web IdP (Login with Amazon, Facebook, Google, or any other OIDC-compatible IdP) and then call the AssumeRoleWithWebIdentity API to trade the authentication token you get from those IdPs for AWS temporary security credentials. If you have already used this approach for existing apps, you can continue to use it. You can also deploy your app in the S3 bucket.
 The option that says: **Register the web application with a Web Identity Provider such as Google, Facebook, Amazon, or any other popular social sites and use the ****AssumeRoleWithWebIdentity**** API of STS to generate temporary credentials. Create an IAM role for that web provider and set up permissions for the IAM role to allow GET and PUT operations in Amazon S3 and DynamoDB. Serve your web app out of an S3 bucket enabled as a website** is correct because it authenticates the application via a federated identity provider such as Google, Facebook, Amazon, or other social sites. It sets up proper permission for DynamoDB access and hosts the website in S3. Plus, it also uses STS and AssumeRoleWithWebIdentity API which provides a better authentication.
@@ -1754,7 +1754,7 @@ https://tutorialsdojo.com/amazon-s3/
 https://tutorialsdojo.com/amazon-cognito/
 
 
-**Tài liệu:**
+**References:**
 
 - https://docs.aws.amazon.com/AmazonS3/latest/dev/WebsiteHosting.html
 - https://aws.amazon.com/blogs/security/how-to-add-authentication-single-page-web-application-with-amazon-cognito-oauth2-implementation/
@@ -1784,12 +1784,12 @@ Which of the following options should the Solutions Architect implement to enabl
 - [ ] **E.** Build a custom SAML-compatible solution for user authentication. Leverage AWS IAM Identity Center for authorizing access to AWS resources.
 
 
-**Giải thích:**
+**Explanation:**
 
 AWS supports **identity federation with SAML 2.0** (Security Assertion Markup Language 2.0), an open standard that many identity providers (IdPs) use. This feature enables federated single sign-on (SSO), so users can log in to the AWS Management Console or call the AWS API operations without you having to create an IAM user for everyone in your organization. By using SAML, you can simplify the process of configuring federation with AWS because you can use the IdP's service instead of writing custom identity proxy code.
 You can use a role to configure your SAML 2.0-compliant identity provider (IdP) and AWS to permit your federated users to access the AWS Management Console. The role grants the user permissions to carry out tasks in the console. The following diagram illustrates the flow for SAML-enabled single sign-on.
 
-![Hình: sso ldap](https://media.tutorialsdojo.com/sap_sso_ldap.png)
+![Image: sso ldap](https://media.tutorialsdojo.com/sap_sso_ldap.png)
 
 The diagram illustrates the following steps:
 - The user browses your organization's portal and selects the option to go to the AWS Management Console. In your organization, the portal is typically a function of your IdP that handles the exchange of trust between your organization and AWS.
@@ -1828,7 +1828,7 @@ https://tutorialsdojo.com/amazon-cognito/
 https://tutorialsdojo.com/amazon-cognito-user-pools-and-identity-pools-explained/
 
 
-**Tài liệu:**
+**References:**
 
 - https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-saml.html
 - https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-identity.html

@@ -40,7 +40,7 @@ covered (teaching):
   Asked for docs: showed openssl SANs (s3.us-west-2.amazonaws.com + *.s3.us-west-2...); docs only
   state virtual-hosted+dots limitation (virtual hosting page, bucket naming rules). User: path-style
   host matches exact SAN (right).
-- Subskill 6 skipped by user ("tạm thời chưa cần học").
+- Subskill 6 skipped by user ("no need to learn it for now").
 - Dangling DNS recall: attacker creates same-name bucket in same region (right); S3 picks by Host
   (right) but said names unique "per region" (wrong: globally unique); fix = delete CNAME with
   bucket (right; better: delete DNS record first).

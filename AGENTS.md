@@ -28,7 +28,7 @@ The question is done when the user, unprompted, picks the correct option(s) and 
 Progress lives in one file per topic: `tutor/<kebab-slug>.md`, in the format of the existing files there (a fenced `SOCRATIC-TUTOR STATE` block: topic, language, target, skill map, covered, weak spots / misconceptions, next). This flat layout replaces the folder layout described in `.claude/skills/socratic-tutor`.
 
 - Update the file whenever a level changes or a new misconception shows up.
-- On "save state", "pause", "dừng", or when a topic reaches target, write the file, then commit and push to `master` straight away, with no confirmation step:
+- On "save state", "pause", "dừng" (Vietnamese for "stop"), or when a topic reaches target, write the file, then commit and push to `master` straight away, with no confirmation step:
 
   ```sh
   git add tutor/
@@ -46,12 +46,12 @@ The user takes DevCloudly practice exams in a markdown file and submits through 
 Format of `exams/<exam-name>.md`, which the user relies on:
 
 ```markdown
-# SAP-C02 – Đề thi thử 1 (JBS) [34/75]      <- [answered/total]
+# SAP-C02 – Practice Exam 1 (JBS) [34/75]   <- [answered/total]
 
 ---
 
 ## 20 ✅                                     <- ✅ right / ❌ wrong; nothing if unanswered
-                                             <- no "Câu" before the number
+                                             <- no word ("Question", "Câu") before the number
 *(Select TWO.)*                              <- own line, English, only for multi-answer
 
 <question stem>
@@ -60,11 +60,11 @@ Format of `exams/<exam-name>.md`, which the user relies on:
 - [x] ❌ **B.** ...                          <- ❌ on the user's wrong picks
 - [ ] **C.** ...
 
-**Giải thích:**   official explanation (answered questions only)
-**Tài liệu:**     references as bare URLs
+**Explanation:**  official explanation (answered questions only)
+**References:**   references as bare URLs
 ```
 
-No summary line like "Bạn chọn / Đáp án đúng". Marks go at the start of a line, not the end.
+No summary line like "You chose X / correct answer Y". Marks go at the start of a line, not the end.
 
 When the user says "submit" (often with `@exams/<file>.md#L<n>`):
 

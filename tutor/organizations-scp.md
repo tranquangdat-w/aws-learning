@@ -20,8 +20,8 @@ covered:
 - IAM policies can't restrict an account's root user. SCP (Organizations level) can.
 - SCP = guardrail / max permissions, never grants. Attaches to org root, OU, or a single
   account; inherited downward. Applies to root + all IAM users/roles of member accounts.
-- Effective permission = intersection of SCP and IAM policy (user's words: "giao của SCP
-  và IAM policy"). Transfer: OU SCP allow only ec2/s3 + AdministratorAccess -> no DynamoDB.
+- Effective permission = intersection of SCP and IAM policy (user's words: "the intersection of SCP
+  and IAM policy"). Transfer: OU SCP allow only ec2/s3 + AdministratorAccess -> no DynamoDB.
 - Federation = log in with external IdP (AD, Google...), assume an IAM role -> who gets in
   + role permissions. Cross-account = principal in A assumes a role in B.
   Neither blocks root: root logs in directly, never passes through those roles.
