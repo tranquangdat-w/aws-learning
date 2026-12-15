@@ -38,3 +38,38 @@ Progress lives in one file per topic: `tutor/<kebab-slug>.md`, in the format of 
 
   Stage only `tutor/`; the other untracked files in the repo are the user's own work.
 - To resume a topic, read its `tutor/` file first and open with spaced review of its weak spots.
+
+## Practice exams (`exams/`)
+
+The user takes DevCloudly practice exams in a markdown file and submits through `exams/exam.py`; setup and the cookie live outside the repo, see `exams/README.md`. Edit the format in `save()` of `exam.py`, never by hand in the `.md`: every `submit`/`init` regenerates the whole file from the `.json`.
+
+Format of `exams/<exam-name>.md`, which the user relies on:
+
+```markdown
+# SAP-C02 – Đề thi thử 1 (JBS) [34/75]      <- [answered/total]
+
+---
+
+## 20 ✅                                     <- ✅ right / ❌ wrong; nothing if unanswered
+                                             <- no "Câu" before the number
+*(Select TWO.)*                              <- own line, English, only for multi-answer
+
+<question stem>
+
+- [x] ✅ **A.** ...                          <- the user's tick; ✅ on EVERY correct option
+- [x] ❌ **B.** ...                          <- ❌ on the user's wrong picks
+- [ ] **C.** ...
+
+**Giải thích:**   official explanation (answered questions only)
+**Tài liệu:**     references as bare URLs
+```
+
+No summary line like "Bạn chọn / Đáp án đúng". Marks go at the start of a line, not the end.
+
+When the user says "submit" (often with `@exams/<file>.md#L<n>`):
+
+1. Find the question: last `^## [0-9]` header at or above line n.
+2. `python3 -I exams/exam.py pending` lists ticked-but-unsubmitted questions.
+3. `python3 -I exams/exam.py submit N LETTERS` sends the user's own choice, right or wrong, then `status`.
+4. Report the result and the running score. Run `pending` before `init`: `init` rebuilds the md from the site and drops unsubmitted ticks.
+5. After all questions are answered, `complete` submits the exam.

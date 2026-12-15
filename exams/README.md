@@ -65,7 +65,7 @@ python3 exams/exam.py status    # số câu đã làm, số câu đúng, câu ti
 
 ## Cách làm bài
 
-1. Mở `SAP-C02-de-thi-thu-1-JBS.md`, đọc câu hỏi, rồi đổi `- [ ]` thành `- [x]` ở đáp án bạn chọn. Câu có ghi "(chọn NHIỀU đáp án)" thì tick nhiều ô.
+1. Mở `SAP-C02-de-thi-thu-1-JBS.md`, đọc câu hỏi, rồi đổi `- [ ]` thành `- [x]` ở đáp án bạn chọn. Câu có dòng `*(Select TWO.)*` (hoặc THREE…) thì tick đủ số ô đó.
 2. Xem những câu đã tick mà chưa nộp:
 
    ```sh
@@ -79,6 +79,7 @@ python3 exams/exam.py status    # số câu đã làm, số câu đúng, câu ti
    ```
 
    Lệnh này gửi lựa chọn của bạn lên site (đúng hay sai đều gửi nguyên lựa chọn), đọc lại kết quả, rồi cập nhật file json và md:
+   - tiêu đề câu thành `## 29 ✅` (đúng) hoặc `## 29 ❌` (sai), và số `[x/75]` ở dòng đầu tăng lên
    - `✅` đứng đầu **mọi** đáp án đúng
    - `❌` đứng đầu đáp án bạn chọn sai
    - bên dưới là **Giải thích** và **Tài liệu**

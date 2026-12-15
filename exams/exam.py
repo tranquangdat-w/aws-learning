@@ -56,11 +56,14 @@ def letters(q, sel):
 def load(): return json.load(open(JS))
 def save(qs):
     json.dump(qs, open(JS,'w'), ensure_ascii=False, indent=1)
-    out=[f'# SAP-C02 – Đề thi thử 1 (JBS)\n',
-         f'Đã trả lời: {sum(1 for q in qs if q.get("mySelection"))}/{len(qs)}\n']
+    out=[f'# SAP-C02 – Đề thi thử 1 (JBS) [{sum(1 for q in qs if q.get("mySelection"))}/{len(qs)}]\n']
     for q in qs:
         n=q['questionIndex']+1
-        out.append(f'\n---\n\n## {n}' + (' (chọn NHIỀU đáp án)' if q['multiple'] else '') + '\n')
+        icon=(' ✅' if q.get('isCorrect') else ' ❌') if q.get('mySelection') else ''
+        out.append(f'\n---\n\n## {n}{icon}\n')
+        if q['multiple']:
+            k=len(q['corrects']); w={2:'TWO',3:'THREE',4:'FOUR'}.get(k,str(k))
+            out.append(f'*(Select {w}.)*\n')
         out.append(text(q['question'])+'\n')
         mine=q.get('mySelection') or ''
         corr=''.join(L[i] for i,a in enumerate(q['answers']) if a['id'] in q['corrects'])
