@@ -21,9 +21,9 @@ skill map:
 1. Global Accelerator (anycast static IPs, edge, endpoint groups, failover)   3/5
 2. Transit Gateway purpose (VPC/VPN hub, multicast; no public ingress)        3/5
 3. Apex domain: Alias vs CNAME                                                4/5  (from s3-static-website topic)
-4. Route 53 Resolver inbound/outbound endpoints (hybrid DNS)                  2/5
+4. Route 53 Resolver inbound/outbound endpoints (hybrid DNS)                  3/5
 5. Multi-region traffic options (GA vs Route 53 latency/failover vs CF)       1/5
-6. Reading distractors / "operationally efficient"                            2/5
+6. Reading distractors / "operationally efficient"                            3/5
 
 covered (diagnostic):
 - First pick: A out (TGW connects VPCs, not traffic ingress), B "feels right", C same as A,
@@ -49,6 +49,15 @@ covered (teaching):
   forwards to on-prem; hybrid private DNS only). User: on-prem -> private zone = inbound (right);
   D fails: Internet users can't query inbound endpoint ("?" hesitant) + CNAME at apex (right).
 
+- Session 2 (2026-12-11): user had forgotten inbound/outbound; re-taught (direction of DNS query
+  seen from VPC; outbound needs forwarding rule). User: VPC -> on-prem corp.local = outbound +
+  forwarding rule (right).
+
+- Justified B: apex -> Alias to accelerator DNS (right); multi-region -> endpoint groups -> ALBs
+  (partial, no per-region/failover); op-efficiency first answered as "connects many regions"
+  (wrong), then right: Route 53 latency records need one edit per ALB change; GA = one DNS
+  record, GA handles routing.
+
 weak spots / misconceptions:
 - Resolver inbound vs Internet users: answered with hesitation, re-check.
 - Has not yet justified B beyond "feeling".
@@ -59,7 +68,7 @@ user preferences (this session):
 - Explain concepts generically first, then apply to the question (added to AGENTS.md + memory).
 
 next (resume here):
-1. Spaced review: Resolver inbound/outbound (who can query it), TGW no public ingress.
+1. Spaced review later: Resolver (forgot once), TGW no public ingress.
 2. Pending question: justify B against 3 requirements (multi-region US+EU -> GA endpoint groups;
    apex -> Route 53 Alias to accelerator DNS; MOST operationally efficient -> managed, no TGW/VPN/
    Resolver plumbing). Devil's advocate: "network team manages public DNS internally" -> GA static
