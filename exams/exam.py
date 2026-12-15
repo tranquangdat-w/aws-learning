@@ -1,6 +1,5 @@
 import json, sys, re, html, subprocess, os, base64, time
-S='/tmp/claude-875811120/s/539913307767/scratchpad'
-D='/home/dat.tran5/Projects/aws-learning/exams'
+D=os.path.dirname(os.path.abspath(__file__))
 EXAM='100069'; RID='0803f7c5-62a3-4f5b-ae23-6d995cb7d3d8'
 NAME='SAP-C02-de-thi-thu-1-JBS'; JS=f'{D}/{NAME}.json'; MD=f'{D}/{NAME}.md'
 API=f'https://dccfapi.onigix.com/api/exams/{EXAM}/results/{RID}'
@@ -8,17 +7,17 @@ L='ABCDEFGH'
 
 CK=os.path.expanduser('~/.config/devcloudly/cookie.txt')
 SB=os.path.expanduser('~/.config/devcloudly/supabase.json')
-NAME='sb-scefprmirbvshsarxgrt-auth-token'
+CKNAME='sb-scefprmirbvshsarxgrt-auth-token'
 def read_session():
     c=open(CK).read().strip()
     parts=dict(p.split('=',1) for p in c.split('; '))
-    raw=''.join(parts[f'{NAME}.{i}'] for i in range(10) if f'{NAME}.{i}' in parts)
+    raw=''.join(parts[f'{CKNAME}.{i}'] for i in range(10) if f'{CKNAME}.{i}' in parts)
     raw=raw[len('base64-'):]
     return json.loads(base64.urlsafe_b64decode(raw+'='*(-len(raw)%4)))
 def write_session(sess):
     enc='base64-'+base64.urlsafe_b64encode(json.dumps(sess,separators=(',',':')).encode()).decode().rstrip('=')
     chunks=[enc[i:i+3180] for i in range(0,len(enc),3180)]
-    c='; '.join(['locale=vi']+[f'{NAME}.{i}={ch}' for i,ch in enumerate(chunks)])
+    c='; '.join(['locale=vi']+[f'{CKNAME}.{i}={ch}' for i,ch in enumerate(chunks)])
     tmp=CK+'.tmp'; open(tmp,'w').write(c); os.chmod(tmp,0o600); os.replace(tmp,CK)
 def ensure_fresh():
     sess=read_session()
