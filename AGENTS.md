@@ -34,15 +34,17 @@ The question is done when the user, unprompted, picks the correct option(s) and 
 Progress lives in one file per topic: `tutor/<kebab-slug>.md`, in the format of the existing files there (a fenced `SOCRATIC-TUTOR STATE` block: topic, language, target, skill map, covered, weak spots / misconceptions, next). This flat layout replaces the folder layout described in `.claude/skills/socratic-tutor`.
 
 - Update the file whenever a level changes or a new misconception shows up.
-- On "save state", "pause", "dừng" (Vietnamese for "stop"), or when a topic reaches target, write the file, then commit and push to `master` straight away, with no confirmation step:
+- **Mandatory, near real-time sync.** The user wants GitHub to mirror their progress at all times. Commit and push to `master` straight away, with no confirmation step and without being asked:
+  - after **every exam submit** (once `status` has run), and after any other change to `exams/` (`init`, stem refresh, `complete`);
+  - after **every review/tutoring step** that changes a `tutor/` file (level change, new misconception, option walked), and when a session ends: "save state", "pause", "dừng" (Vietnamese for "stop"), "đủ rồi", or the topic reaches target.
 
   ```sh
-  git add tutor/
-  git commit -m "Save socratic-tutor progress for <topic>"
-  git push origin master
+  git add tutor/ exams/*.md exams/*.json
+  git commit -m "Save progress: <exam N/75 | tutor topic>"
+  git pull --rebase -q origin master && git push -q origin master
   ```
 
-  Stage only `tutor/`; the other untracked files in the repo are the user's own work.
+  Stage only `tutor/` and the exam `.md`/`.json`; the other untracked files in the repo are the user's own work, and the cookie never goes in the repo. If the push fails, say so in the reply.
 - To resume a topic, read its `tutor/` file first and open with spaced review of its weak spots.
 
 ## Practice exams (`exams/`)
@@ -77,5 +79,5 @@ When the user says "submit" (often with `@exams/<file>.md#L<n>`):
 1. Find the question: last `^## [0-9]` header at or above line n.
 2. `python3 -I exams/exam.py pending` lists ticked-but-unsubmitted questions.
 3. `python3 -I exams/exam.py submit N LETTERS` sends the user's own choice, right or wrong, then `status`.
-4. Report the result and the running score. Run `pending` before `init`: `init` rebuilds the md from the site and drops unsubmitted ticks.
+4. Report the result and the running score, then commit and push (see Saving state). Run `pending` before `init`: `init` rebuilds the md from the site and drops unsubmitted ticks.
 5. After all questions are answered, `complete` submits the exam.
