@@ -3,7 +3,7 @@ SOCRATIC-TUTOR STATE
 topic: Private VPC-to-VPC connectivity (peering vs DX vs IPsec VPN vs transit VPC) + VPC Flow Logs for rejected traffic (exam 100069 Q44)
 language: Vietnamese
 target: 4/5
-status: B, C, D walked; asking why A meets every requirement
+status: A walked (right). Devil's advocate on peering non-transitive asked, NOT yet answered. 5 Anki cards created.
 
 skill map:
 1. VPC peering: traffic path (AWS backbone, not Internet), non-transitive   2/5
@@ -44,6 +44,10 @@ weak spots / misconceptions:
   (Config = config history, CloudTrail = API calls) -> accepted. Still owes
   one unprompted check that denied requests are network-level (Flow Logs
   REJECT), not API-level.
+- Option A: mapped peering -> no Internet, Flow Logs -> rejected + source IP,
+  CloudWatch -> Security team (right, unprompted).
+- Anki: 5 cards (peering path, DX endpoints, IPsec path, Flow Logs REJECT,
+  peering non-transitive).
 
 next (resume here):
 - Teach 2 (DX: on-prem <-> AWS; VPC <-> VPC is peering/TGW), then 3 (IPsec
