@@ -1,4 +1,4 @@
-# SAP-C02 – Practice Exam 1 (JBS) [45/75]
+# SAP-C02 – Practice Exam 1 (JBS) [46/75]
 
 
 ---
@@ -2421,18 +2421,49 @@ https://tutorialsdojo.com/aws-identity-and-access-management-iam/
 
 ---
 
-## 46
+## 46 ❌
 
 A fintech startup has developed a cloud-based payment processing system that accepts credit card payments as well as cryptocurrencies such as Bitcoin, Ripple, and the likes. The system is deployed in AWS which uses EC2, DynamoDB, S3, and CloudFront to process the payments. Since they are accepting credit card information from the users, they are required to be compliant with the Payment Card Industry Data Security Standard (PCI DSS). On the recent 3rd-party audit, it was found that the credit card numbers are not properly encrypted and hence, their system failed the PCI DSS compliance test. You were hired by the fintech startup to solve this issue so they can release the product in the market as soon as possible. In addition, you also have to improve performance by increasing the proportion of your viewer requests that are served from CloudFront edge caches instead of going to your origin servers for content.
 In this scenario, what is the best option to protect and encrypt the sensitive credit card information of the users and to improve the cache hit ratio of your CloudFront distribution?
 
-- [ ] **A.** Add a custom SSL in the CloudFront distribution. Configure your origin to add User-Agent and Host headers to your objects to increase your cache hit ratio.
+- [x] ❌ **A.** Add a custom SSL in the CloudFront distribution. Configure your origin to add User-Agent and Host headers to your objects to increase your cache hit ratio.
 
 - [ ] **B.** Create an origin access control (OAC) and add it to the CloudFront distribution. Configure your origin to add User-Agent and Host headers to your objects to increase your cache hit ratio.
 
 - [ ] **C.** Configure the CloudFront distribution to use Signed URLs. Configure your origin to add a Cache-Control max-age directive to your objects, and specify the longest practical value for max-age to increase your cache hit ratio.
 
-- [ ] **D.** Configure the CloudFront distribution to enforce secure end-to-end connections to origin servers by using HTTPS and field-level encryption. Configure your origin to add a Cache-Control max-age directive to your objects, and specify the longest practical value for max-age to increase your cache hit ratio.
+- [ ] ✅ **D.** Configure the CloudFront distribution to enforce secure end-to-end connections to origin servers by using HTTPS and field-level encryption. Configure your origin to add a Cache-Control max-age directive to your objects, and specify the longest practical value for max-age to increase your cache hit ratio.
+
+
+**Explanation:**
+
+**Field-level encryption** adds an additional layer of security, along with HTTPS, that lets you protect specific data throughout system processing so that only certain applications can see it. Field-level encryption allows you to securely upload user-submitted sensitive information to your web servers. The sensitive information provided by your clients is encrypted at the edge closer to the user and remains encrypted throughout your entire application stack, ensuring that only applications that need the data—and have the credentials to decrypt it—are able to do so.
+
+![Image: cloudfront encryption](https://media.tutorialsdojo.com/sap_cloudfront_encryption.png)
+
+To use field-level encryption, you configure your CloudFront distribution to specify the set of fields in POST requests that you want to be encrypted, and the public key to use to encrypt them. You can encrypt up to 10 data fields in a request. Hence, the correct answer for this scenario is the option that says: **Configure the CloudFront distribution to enforce secure end-to-end connections to origin servers by using HTTPS and field-level encryption. Configure your origin to add a ****Cache-Control max-age**** directive to your objects, and specify the longest practical value for ****max-age**** to increase your cache hit ratio.**
+You can improve performance by increasing the proportion of your viewer requests that are served from CloudFront edge caches instead of going to your origin servers for content; that is, by improving the cache hit ratio for your distribution. To increase your cache hit ratio, you can configure your origin to add a Cache-Control max-age directive to your objects, and specify the longest practical value for max-age. The shorter the cache duration, the more frequently CloudFront forwards another request to your origin to determine whether the object has changed and, if so, to get the latest version.
+The option that says: **Add a custom SSL in the CloudFront distribution. Configure your origin to add ****User-Agent**** and ****Host**** headers to your objects to increase your cache hit ratio** is incorrect. Although it provides secure end-to-end connections to origin servers, it is better to add field-level encryption to protect the credit card information.
+The option that says: **Configure the CloudFront distribution to use Signed URLs. Configure your origin to add a ****Cache-Control max-age**** directive to your objects, and specify the longest practical value for ****max-age**** to increase your cache hit ratio** is incorrect because a Signed URL provides a way to distribute private content but it doesn't encrypt the sensitive credit card information.
+The option that says: **Create an Origin Access Control (OAC) and add it to the CloudFront distribution. Configure your origin to add ****User-Agent**** and ****Host**** headers to your objects to increase your cache hit ratio** is incorrect because OAC is mainly used to restrict access to objects in S3 bucket, but not provide encryption to specific fields.
+
+**References:**
+https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/field-level-encryption.html#field-level-encryption-setting-up
+https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cache-hit-ratio.html
+
+**Check out this Amazon CloudFront Cheat Sheet:**
+https://tutorialsdojo.com/amazon-cloudfront/
+
+**Tutorials Dojo's AWS Certified Solutions Architect Professional Exam Study Guide:**
+https://tutorialsdojo.com/aws-certified-solutions-architect-professional/
+
+
+**References:**
+
+- https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/field-level-encryption.html#field-level-encryption-setting-up
+- https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cache-hit-ratio.html
+- https://tutorialsdojo.com/amazon-cloudfront/?src=udemy
+- https://tutorialsdojo.com/aws-certified-solutions-architect-professional/?src=udemy
 
 
 ---
