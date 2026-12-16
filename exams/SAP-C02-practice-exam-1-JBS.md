@@ -1,4 +1,4 @@
-# SAP-C02 – Practice Exam 1 (JBS) [46/75]
+# SAP-C02 – Practice Exam 1 (JBS) [47/75]
 
 
 ---
@@ -2468,19 +2468,52 @@ https://tutorialsdojo.com/aws-certified-solutions-architect-professional/
 
 ---
 
-## 47
+## 47 ✅
 
 An enterprise runs its CMS application on an Auto Scaling group of Amazon EC2 instances behind an Application Load Balancer. The instances are placed on private subnets while the ALB is placed on public subnets. As part of best practices, the AWS Systems Manager Agent is installed on the instances and the AWS Systems Manager Session Manager is used to login into the instances. The EC2 instances send application logs to Amazon CloudWatch Logs.
 Upon the deployment of the new application version, the new instances are being marked as unhealthy by the ALB and are being replaced by the Auto Scaling group. For troubleshooting, the solutions architect tries to log in on the unhealthy instances but the instances are getting terminated. The collected logs on CloudWatch Logs do not show definitive errors in the application.
 Which of the following options is the quickest way for the solutions architect to troubleshoot the problem?
 
-- [ ] **A.** Go to the Auto Scaling Groups section in the AWS console and suspend the “Terminate” process for the ASG. Log in to one of the unhealthy instances using AWS Systems Manager Session Manager.
+- [x] ✅ **A.** Go to the Auto Scaling Groups section in the AWS console and suspend the “Terminate” process for the ASG. Log in to one of the unhealthy instances using AWS Systems Manager Session Manager.
 
 - [ ] **B.** Create a temporary Amazon EC2 instance and deploy the new application version. Login to the EC2 instance using the SSH key. Add the instance to the Application Load Balancer to inspect application logs in real-time.
 
 - [ ] **C.** Update the application log setting to have more verbose logging to capture more application logs. Ensure that the Amazon CloudWatch agent is installed and running on the instances.
 
 - [ ] **D.** Select one of the new Amazon EC2 instances and enable EC2 instance termination protection. Gain access to the unhealthy instance using the AWS Systems Manager Session Manager.
+
+
+**Explanation:**
+
+An **Auto Scaling group** contains a collection of EC2 instances that are treated as a logical grouping for the purposes of automatic scaling and management. An Auto Scaling group also lets you use Amazon EC2 Auto Scaling features such as health check replacements and scaling policies. Both maintaining the number of instances in an Auto Scaling group and automatic scaling are the core functionality of the Amazon EC2 Auto Scaling service.
+An Auto Scaling group starts by launching enough instances to meet its desired capacity. It maintains this number of instances by performing periodic health checks on the instances in the group. The Auto Scaling group continues to maintain a fixed number of instances even if an instance becomes unhealthy.
+You can suspend and then resume one or more of the processes for your **Auto Scaling group**. You might want to do this, for example, so that you can investigate a configuration issue that is causing the process to fail or to prevent Amazon EC2 Auto Scaling from marking instances unhealthy and replacing them while you are making changes to your Auto Scaling group.
+
+![Image: asg suspend process](https://media.tutorialsdojo.com/sap_asg_suspend_process.png)
+
+**Session Manager** is a fully managed **AWS Systems Manager** capability. With Session Manager, you can manage your Amazon Elastic Compute Cloud (Amazon EC2) instances, edge devices, and on-premises servers and virtual machines (VMs). You can use either an interactive one-click browser-based shell or the AWS Command Line Interface (AWS CLI). Session Manager provides secure and auditable node management without the need to open inbound ports, maintain bastion hosts, or manage SSH keys.
+Therefore, the correct answer is: **Go to the Auto Scaling Groups section in the AWS console and suspend the “Terminate” process for the ASG. Log in to one of the unhealthy instances using AWS Systems Manager Session Manager.** This will stop the Auto Scaling group from terminating the EC2 instances, thus, giving you enough time to log in and troubleshoot the issue.
+The option that says: **Update the application log setting to have more verbose logging to capture more application logs. Ensure that the Amazon CloudWatch agent is installed and running on the instances** is incorrect. This is possible however, this will not solve the problem of terminating EC2 instances. It is possible that the EC2 instances are terminated even before they start sending logs to CloudWatch logs.
+The option that says: **Select one of the new Amazon EC2 instances and enable EC2 instance termination protection. Gain access to the unhealthy instance using the AWS Systems Manager Session Manager** is incorrect. Even if the EC2 instance protection is enabled, the ASG has the ability to terminate an EC2 instance that it has created. You should suspend the "Terminate" process of the ASG instead.
+The option that says: **Create a temporary Amazon EC2 instance and deploy the new application version. Login to the EC2 instance using the SSH key. Add the instance to the Application Load Balancer to inspect application logs in real-time** is incorrect. This is possible, but it takes a log of steps and is not the quickest solution.
+
+**References:**
+https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-suspend-resume-processes.html
+https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-groups.html
+https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html
+
+**Check out these AWS Systems Manager and AWS Auto Scaling Cheat Sheets:**
+https://tutorialsdojo.com/aws-systems-manager/
+https://tutorialsdojo.com/aws-auto-scaling/
+
+
+**References:**
+
+- https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-suspend-resume-processes.html
+- https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-groups.html
+- https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html
+- https://tutorialsdojo.com/aws-systems-manager/?src=udemy
+- https://tutorialsdojo.com/aws-auto-scaling/?src=udemy
 
 
 ---
