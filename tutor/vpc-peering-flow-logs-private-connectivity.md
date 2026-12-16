@@ -3,12 +3,12 @@ SOCRATIC-TUTOR STATE
 topic: Private VPC-to-VPC connectivity (peering vs DX vs IPsec VPN vs transit VPC) + VPC Flow Logs for rejected traffic (exam 100069 Q44)
 language: Vietnamese
 target: 4/5
-status: diagnostic done; teaching subskill 2 (Direct Connect)
+status: teaching subskill 3 (IPsec over Internet)
 
 skill map:
 1. VPC peering: traffic path (AWS backbone, not Internet), non-transitive   2/5
-2. Direct Connect: on-prem <-> AWS, not VPC <-> VPC                          2/5
-3. IPsec / Site-to-Site VPN / transit VPC appliances: over the Internet      1/5
+2. Direct Connect: on-prem <-> AWS, not VPC <-> VPC                          3/5
+3. IPsec / Site-to-Site VPN / transit VPC appliances: over the Internet      2/5
 4. VPC Flow Logs (REJECT + source IP) vs AWS Config vs CloudTrail            2/5
 5. Reading "denied requests": network-level vs API-level                    1/5
 6. Ruling out Q44 options B, C, D (+ SAP-C03: Transit Gateway/PrivateLink)  1/5
@@ -32,6 +32,11 @@ weak spots / misconceptions:
 - Diag Q3: Config = config change history, CloudTrail = who did what API
   call (right). Flow Logs vague ("logs into the VPC"); didn't say it records
   IP traffic metadata with ACCEPT/REJECT + source IP.
+- Teach 2: said DX not needed "because VPCs are already connected" (imprecise);
+  on probe: VPCs isolated by default, need peering/TGW (right). D ruled out.
+- Teach 3: C violates "no public Internet" (right) but phrased as "C can't
+  connect them" (imprecise: it connects, just over Internet). Devil's advocate
+  on "encrypted = OK?" pending.
 
 next (resume here):
 - Teach 2 (DX: on-prem <-> AWS; VPC <-> VPC is peering/TGW), then 3 (IPsec
