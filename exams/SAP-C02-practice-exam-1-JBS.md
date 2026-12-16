@@ -1,4 +1,4 @@
-# SAP-C02 – Practice Exam 1 (JBS) [50/75]
+# SAP-C02 – Practice Exam 1 (JBS) [51/75]
 
 
 ---
@@ -2673,7 +2673,7 @@ https://tutorialsdojo.com/aws-direct-connect/
 
 ---
 
-## 51
+## 51 ❌
 
 *(Select TWO.)*
 
@@ -2682,13 +2682,48 @@ Which of the following should the solutions architect implement to protect and m
 
 - [ ] **A.** Create an IAM policy that will restrict the developers from launching EC2 instances with an unapproved AMI.
 
-- [ ] **B.** Set up a patch baseline that defines which patches are approved for installation on your instances using AWS Systems Manager Patch Manager.
+- [x] ✅ **B.** Set up a patch baseline that defines which patches are approved for installation on your instances using AWS Systems Manager Patch Manager.
 
-- [ ] **C.** Set up Amazon GuardDuty that continuously monitors your instances if the latest security patches are installed and if there is an instance that is using an unapproved AMI. Use CloudWatch Alarms to notify you if there are any non-compliant instances running in your VPC.
+- [x] ❌ **C.** Set up Amazon GuardDuty that continuously monitors your instances if the latest security patches are installed and if there is an instance that is using an unapproved AMI. Use CloudWatch Alarms to notify you if there are any non-compliant instances running in your VPC.
 
-- [ ] **D.** Use the AWS Config Managed Rule which automatically checks whether your running EC2 instances are using approved AMIs. Set up CloudWatch Alarms to notify you if there are any non-compliant instances running in your VPC.
+- [ ] ✅ **D.** Use the AWS Config Managed Rule which automatically checks whether your running EC2 instances are using approved AMIs. Set up CloudWatch Alarms to notify you if there are any non-compliant instances running in your VPC.
 
 - [ ] **E.** Use AWS Shield Advanced to automatically patch all of your EC2 instances and detect uncompliant EC2 instances which do not use approved AMIs.
+
+
+**Explanation:**
+
+**AWS Systems Manager Patch Manager** automates the process of patching managed instances with security-related updates. For Linux-based instances, you can also install patches for non-security updates. You can patch fleets of Amazon EC2 instances or your on-premises servers and virtual machines (VMs) by operating system type. This includes supported versions of Windows Server, Ubuntu Server, Red Hat Enterprise Linux (RHEL), SUSE Linux Enterprise Server (SLES), CentOS, Amazon Linux, and Amazon Linux 2. You can scan instances to see only a report of missing patches, or you can scan and automatically install all missing patches.
+
+![Image: ssm maintenance window](https://media.tutorialsdojo.com/sap_ssm_maintenance_window.png)
+
+Patch Manager uses **patch baselines**, which include rules for auto-approving patches within days of their release, as well as a list of approved and rejected patches. You can install patches on a regular basis by scheduling patching to run as a Systems Manager Maintenance Window task. You can also install patches individually or to large groups of instances by using Amazon EC2 tags. You can add tags to your patch baselines themselves when you create or update them.
+AWS Config provides **AWS managed rules**, which are predefined, customizable rules that AWS Config uses to evaluate whether your AWS resources comply with common best practices. For example, you could use a managed rule to quickly start assessing whether your Amazon Elastic Block Store (Amazon EBS) volumes are encrypted or whether specific tags are applied to your resources. You can set up and activate these rules without writing the code to create an AWS Lambda function, which is required if you want to create custom rules. The AWS Config console guides you through the process of configuring and activating a managed rule. You can also use the AWS Command Line Interface or AWS Config API to pass the JSON code that defines your configuration of a managed rule.
+In this scenario, you can use a combination of AWS Config Managed Rules and AWS Systems Manager Patch Manager to meet the requirements.
+Therefore, the correct answers are:
+**- Set up a patch baseline that defines which patches are approved for installation on your instances using AWS Systems Manager Patch Manager.**
+**- Use the AWS Config Managed Rule which automatically checks whether your running EC2 instances are using approved AMIs. Set up CloudWatch Alarms to notify you if there are any non-compliant instances running in your VPC**.
+The option that says: **Creating an IAM policy that will restrict the developers from launching EC2 instances with an unapproved AMI **is incorrect. Although you can use an IAM policy to prohibit your developers from launching unapproved AMIs, this will impede their work which violates what the scenario requires. Remember, as per the scenario, the system that you will implement should not impede developers from launching instances using an unapproved AMI.
+The option that says: **Set up Amazon GuardDuty that continuously monitors your instances if the latest security patches are installed and if there is an instance that is using an unapproved AMI. Use CloudWatch Alarms to notify you if there are any non-compliant instances running in your VPC** is incorrect. Amazon GuardDuty is primarily used as a threat detection service that continuously monitors for malicious or unauthorized behavior to help you protect your AWS accounts and workloads. It monitors for activity such as unusual API calls or potentially unauthorized deployments that indicate a possible account compromise however, it does not check if your EC2 instances are using an approved AMI or not.
+**Using AWS Shield Advanced to automatically patch all of your EC2 instances and detecting uncompliant EC2 instances which do not use approved AMIs **is incorrect. The AWS Shield Advanced service is most suitable to prevent DDoS attacks in your AWS resources. It cannot check the specific AMIs that your EC2 instances are using.
+
+**References:**
+https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-patch.html
+https://docs.aws.amazon.com/config/latest/developerguide/evaluate-config_use-managed-rules.html
+https://docs.aws.amazon.com/config/latest/developerguide/approved-amis-by-id.html
+
+**Check out these cheat sheets on AWS Config and AWS Systems Manager:**
+https://tutorialsdojo.com/aws-config/
+https://tutorialsdojo.com/aws-systems-manager/
+
+
+**References:**
+
+- https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-patch.html
+- https://docs.aws.amazon.com/config/latest/developerguide/evaluate-config_use-managed-rules.html
+- https://docs.aws.amazon.com/config/latest/developerguide/approved-amis-by-id.html
+- https://tutorialsdojo.com/aws-config/?src=udemy
+- https://tutorialsdojo.com/aws-systems-manager/?src=udemy
 
 
 ---
