@@ -3,15 +3,15 @@ SOCRATIC-TUTOR STATE
 topic: Private VPC-to-VPC connectivity (peering vs DX vs IPsec VPN vs transit VPC) + VPC Flow Logs for rejected traffic (exam 100069 Q44)
 language: Vietnamese
 target: 4/5
-status: teaching subskill 3 (IPsec over Internet)
+status: B, C, D walked; asking why A meets every requirement
 
 skill map:
 1. VPC peering: traffic path (AWS backbone, not Internet), non-transitive   2/5
 2. Direct Connect: on-prem <-> AWS, not VPC <-> VPC                          3/5
 3. IPsec / Site-to-Site VPN / transit VPC appliances: over the Internet      2/5
-4. VPC Flow Logs (REJECT + source IP) vs AWS Config vs CloudTrail            2/5
+4. VPC Flow Logs (REJECT + source IP) vs AWS Config vs CloudTrail            3/5
 5. Reading "denied requests": network-level vs API-level                    1/5
-6. Ruling out Q44 options B, C, D (+ SAP-C03: Transit Gateway/PrivateLink)  1/5
+6. Ruling out Q44 options B, C, D (+ SAP-C03: Transit Gateway/PrivateLink)  3/5
 
 covered:
 - User answered Q44 wrong on the exam (picked D: Direct Connect; correct A).
@@ -37,6 +37,13 @@ weak spots / misconceptions:
 - Teach 3: C violates "no public Internet" (right) but phrased as "C can't
   connect them" (imprecise: it connects, just over Internet). Devil's advocate
   on "encrypted = OK?" pending.
+- Devil's advocate passed: encryption protects content if stolen, not the
+  exposure; requirement is about the path.
+- Logging: first said "all 4 options log the same" (missed B uses Config).
+  On probe: B wrong because Config; pointed back to own earlier answer
+  (Config = config history, CloudTrail = API calls) -> accepted. Still owes
+  one unprompted check that denied requests are network-level (Flow Logs
+  REJECT), not API-level.
 
 next (resume here):
 - Teach 2 (DX: on-prem <-> AWS; VPC <-> VPC is peering/TGW), then 3 (IPsec
