@@ -1,4 +1,4 @@
-# SAP-C02 – Practice Exam 1 (JBS) [51/75]
+# SAP-C02 – Practice Exam 1 (JBS) [52/75]
 
 
 ---
@@ -2728,18 +2728,49 @@ https://tutorialsdojo.com/aws-systems-manager/
 
 ---
 
-## 52
+## 52 ❌
 
 A company is using AWS Organizations to manage their multi-account and multi-region AWS infrastructure. They are currently doing large-scale automation for their key daily processes to save costs. One of these key processes is sharing specified AWS resources, which an organizational account owns, with other AWS accounts of the company using AWS RAM. There is already an existing service which was previously managed by a separate organization account moderator, who also maintained the specific configuration details. 
 In this scenario, what could be a simple and effective solution that would allow the service to perform its tasks on the organization accounts on the moderator's behalf?
 
-- [ ] **A.** Enable cross-account access with AWS Organizations in the Resource Access Manager Console. Mirror the configuration changes that was performed by the account that previously managed this service.
+- [x] ❌ **A.** Enable cross-account access with AWS Organizations in the Resource Access Manager Console. Mirror the configuration changes that was performed by the account that previously managed this service.
 
 - [ ] **B.** Configure a service-linked role for AWS RAM and modify the permissions policy to specify what the role can and cannot do. Lastly, modify the trust policy of the role so that other processes can utilize AWS RAM.
 
 - [ ] **C.** Attach an IAM role on the service detailing all the allowed actions that it will be able to perform. Install an SSM agent in each of the worker VMs. Use AWS Systems Manager to build automation workflows that involve the daily key processes.
 
-- [ ] **D.** Use trusted access by running the enable-sharing-with-aws-organization command in the AWS RAM CLI. Mirror the configuration changes that was performed by the account that previously managed this service.
+- [ ] ✅ **D.** Use trusted access by running the enable-sharing-with-aws-organization command in the AWS RAM CLI. Mirror the configuration changes that was performed by the account that previously managed this service.
+
+
+**Explanation:**
+
+**AWS Resource Access Manager** (AWS RAM) enables you to share specified AWS resources that you own with other AWS accounts. To enable trusted access with AWS Organizations:
+From the AWS RAM CLI, use the enable-sharing-with-aws-organizations command.
+Name of the IAM service-linked role that can be created in accounts when trusted access is enabled: AWSResourceAccessManagerServiceRolePolicy.
+You can use **trusted access** to enable an AWS service that you specify, called the trusted service, to perform tasks in your organization and its accounts on your behalf. This involves granting permissions to the trusted service but does not otherwise affect the permissions for IAM users or roles. When you enable access, the trusted service can create an IAM role called a service-linked role in every account in your organization. That role has a permissions policy that allows the trusted service to do the tasks that are described in that service's documentation. This enables you to specify settings and configuration details that you would like the trusted service to maintain in your organization's accounts on your behalf.
+
+![Image: resources access manager](https://media.tutorialsdojo.com/sap_resources_access_manager.jpg)
+
+Therefore the correct answer is: **Use trusted access by running the ****enable-sharing-with-aws-organization**** command in the AWS RAM CLI. Mirror the configuration changes that was performed by the account that previously managed this service.**
+The option that says: **Attach an IAM role on the service detailing all the allowed actions that it will be able to perform. Install an SSM agent in each of the worker VMs. Use AWS Systems Manager to build automation workflows that involve the daily key processes** is incorrect because this is not the simplest way to automate the interaction of AWS RAM with AWS Organizations. AWS Systems Manager is a tool that helps with the automation of EC2 instances, on-premises servers, and other virtual machines. It might not support all the services being used by the key processes.
+The option that says: **Configure a service-linked role for AWS RAM and modify the permissions policy to specify what the role can and cannot do. Lastly, modify the trust policy of the role so that other processes can utilize AWS RAM** is incorrect. This is not the simplest solution for integrating AWS RAM and AWS Organizations since using AWS Organization's trusted access will create the service-linked role for you. Also, the trust policy of a service-linked role cannot be modified. Only the linked AWS service can assume a service-linked role, which is why you cannot modify the trust policy of a service-linked role.
+The option that says: **Enable cross-account access with AWS Organizations in the Resources Access Manager Console. Mirror the configuration changes that was performed by the account that previously managed this service** is incorrect because you should enable trusted access to AWS RAM, not cross-account access.
+
+**References:**
+https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html
+https://docs.aws.amazon.com/organizations/latest/userguide/services-that-can-integrate-ram.html
+https://aws.amazon.com/blogs/security/introducing-an-easier-way-to-delegate-permissions-to-aws-services-service-linked-roles/
+
+**Check out this AWS Resource Access Manager Cheat Sheet:**
+https://tutorialsdojo.com/aws-resource-access-manager/
+
+
+**References:**
+
+- https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html
+- https://docs.aws.amazon.com/organizations/latest/userguide/services-that-can-integrate-ram.html
+- https://aws.amazon.com/blogs/security/introducing-an-easier-way-to-delegate-permissions-to-aws-services-service-linked-roles/
+- https://tutorialsdojo.com/aws-resource-access-manager/?src=udemy
 
 
 ---
