@@ -1,4 +1,4 @@
-# SAP-C02 – Practice Exam 1 (JBS) [65/75]
+# SAP-C02 – Practice Exam 1 (JBS) [66/75]
 
 
 ---
@@ -3458,18 +3458,46 @@ https://tutorialsdojo.com/aws-systems-manager/
 
 ---
 
-## 66
+## 66 ❌
 
 A media company hosts its entire infrastructure on the AWS cloud. There is a requirement to copy information to or from the shared resources from another AWS account. The solutions architect has to provide the other account access to several AWS resources such as Amazon S3, AWS KMS, and Amazon ES in the form of a list of AWS account ID numbers. In addition, the user in the other account should still work in the trusted account and there is no need to give up his or her user permissions in place of the role permissions. The solutions architect must also set up a solution that continuously assesses, audits, and monitors the policy configurations.
 Which of the following is the MOST suitable type of policy that you should use in this scenario?
 
-- [ ] **A.** Set up a service-linked role with an identity-based policy. Use AWS Systems Manager rules to periodically audit changes to the IAM policy and monitor the compliance of the configuration.
+- [x] ❌ **A.** Set up a service-linked role with an identity-based policy. Use AWS Systems Manager rules to periodically audit changes to the IAM policy and monitor the compliance of the configuration.
 
-- [ ] **B.** Set up cross-account access with a resource-based Policy. Use AWS Config rules to periodically audit changes to the IAM policy and monitor the compliance of the configuration.
+- [ ] ✅ **B.** Set up cross-account access with a resource-based Policy. Use AWS Config rules to periodically audit changes to the IAM policy and monitor the compliance of the configuration.
 
 - [ ] **C.** Set up a service-linked role with a service control policy. Use AWS Systems Manager rules to periodically audit changes to the IAM policy and monitor the compliance of the configuration.
 
 - [ ] **D.** Set up cross-account access with a user-based policy configuration. Use AWS Config rules to periodically audit changes to the IAM policy and monitor the compliance of the configuration.
+
+
+**Explanation:**
+
+For some AWS services, you can grant cross-account access to your resources. To do this, you attach a policy directly to the resource that you want to share, instead of using a role as a proxy. The resource that you want to share must support resource-based policies. Unlike a user-based policy, a resource-based policy specifies who (in the form of a list of AWS account ID numbers) can access that resource.
+Cross-account access with a resource-based policy has some advantages over a role. With a resource that is accessed through a resource-based policy, the user still works in the trusted account and does not have to give up his or her user permissions in place of the role permissions. In other words, the user continues to have access to resources in the trusted account at the same time as he or she has access to the resource in the trusting account. This is useful for tasks such as copying information to or from the shared resource in the other account.
+
+![Image: aws config timeline](https://media.tutorialsdojo.com/sap_aws_config_timeline.png)
+
+AWS Config is a service that enables you to assess, audit, and evaluate the configurations of your AWS resources. Config continuously monitors and records your AWS resource configurations and allows you to automate the evaluation of recorded configurations against desired configurations.
+Hence, the option that says: **Set up cross-account access with a resource-based Policy. Use AWS Config rules to periodically audit changes to the IAM policy and monitor the compliance of the configuration** is correct.
+The option that says: **Set up cross-account access with a user-based policy. configuration. Use AWS Config rules to periodically audit changes to the IAM policy and monitor the compliance of the configuration** is incorrect because a user-based policy maps the access to a certain IAM user and not to a certain AWS resource.
+The option that says: **Set up a service-linked role with an identity-based policy. Use AWS Systems Manager rules to periodically audit changes to the IAM policy and monitor the compliance of the configuration** is incorrect because a service-linked role is just a unique type of IAM role that is linked directly to an AWS service. In addition, it is the AWS Config service, and not the AWS Systems Manager, that enables you to assess, audit, and evaluate the configurations of your AWS resources.
+The option that says: **Set up a service-linked role with a service control policy. Use AWS Systems Manager rules to periodically audit changes to the IAM policy and monitor the compliance of the configuration** is incorrect because a service control policy is primarily used in AWS Organizations and not for cross-account access. Service-linked roles are predefined by the service and include all the permissions that the service requires to call other AWS services on your behalf. This is not suitable for providing access to your resources to other AWS accounts, unlike cross-account access. You should also use AWS Config, and not AWS Systems Manager, to periodically audit changes to the IAM policy.
+
+**References:**
+https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_compare-resource-policies.html
+https://aws.amazon.com/config/
+
+**Check out this AWS Config Cheat Sheet:**
+https://tutorialsdojo.com/aws-config/
+
+
+**References:**
+
+- https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_compare-resource-policies.html
+- https://aws.amazon.com/config/
+- https://tutorialsdojo.com/aws-config/?src=udemy
 
 
 ---
