@@ -51,12 +51,16 @@ weak spots / misconceptions:
 - Thought PITR "restore to any second" meant RPO = 1 s; then reasoned RPO ~5 min
   (right, self-corrected). Taught RPO ladder: backup+logs ~5 min; cross-region
   read replica seconds; Aurora Global DB ~1 s; Multi-AZ ~0 (infra only).
+- PITR target check: chose 09:59 because 10:15 already has the DELETE (right).
+  Devil's advocate asked: orders written 10:00-10:20 lost if app cuts over
+  to restored instance? (expect: copy deleted table back / merge instead).
 - Unanswered checks: log every 30 min -> RPO 15 still met?; bank ledger
   08:00/08:30 shipping, crash 08:25 -> restore to ~08:00; RTO 24 h -> C OK?;
   7-year monthly compliance backup -> Glacier Deep Archive.
 
 next (resume here):
-- Pending question: restore to latest restorable time or 09:59? (expect 09:59,
+- Pending question (devil's advocate): new orders 10:00-10:20 lost on cutover?
+  (was: restore to latest or 09:59 -> answered 09:59,
   restores to a NEW instance; within ~5 min of now)
 - Then: unanswered checks above, recap (unprompted), transfer.
 ```
