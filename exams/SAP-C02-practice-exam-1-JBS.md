@@ -1,4 +1,4 @@
-# SAP-C02 – Practice Exam 1 (JBS) [60/75]
+# SAP-C02 – Practice Exam 1 (JBS) [61/75]
 
 
 ---
@@ -3178,18 +3178,18 @@ https://tutorialsdojo.com/aws-migration-strategies-the-6-rs/
 
 ---
 
-## 61
+## 61 ❌
 
 A data analytics startup has been chosen to develop a data analytics system that will track all statistics in the Fédération Internationale de Football Association (FIFA) World Cup, which will also be used by other 3rd-party analytics sites. The system will record, store and provide statistical data reports about the top scorers, goal scores for each team, average goals, average passes, average yellow/red cards per match, and many other details. FIFA fans all over the world will frequently access the statistics reports every day and thus, it should be durably stored, highly available, and highly scalable. In addition, the data analytics system will allow the users to vote for the best male and female FIFA player as well as the best male and female coach. Due to the popularity of the FIFA World Cup event, it is projected that there will be over 10 million queries on game day and could spike to 30 million queries over the course of time.
 Which of the following is the most cost-effective solution that will meet these requirements?
 
-- [ ] **A.** 1. Launch a MySQL database in Multi-AZ RDS deployments configuration with Read Replicas.
+- [x] ❌ **A.** 1. Launch a MySQL database in Multi-AZ RDS deployments configuration with Read Replicas.
 
 2. Generate the FIFA reports by querying the Read Replica.
 
 3. Configure a daily job that performs a daily table cleanup.
 
-- [ ] **B.** 1. Generate the FIFA reports from MySQL database in Multi-AZ RDS deployments configuration with Read Replicas.
+- [ ] ✅ **B.** 1. Generate the FIFA reports from MySQL database in Multi-AZ RDS deployments configuration with Read Replicas.
 
  2. Set up a batch job that puts reports in an S3 bucket.
 
@@ -3208,6 +3208,58 @@ Which of the following is the most cost-effective solution that will meet these 
 3. Generate reports from DynamoDB table.
 
 4. Delete the old DynamoDB tables every day.
+
+
+**Explanation:**
+
+In this scenario, you are required to have the following:
+A durable storage for the generated reports.
+A database that is highly available and can scale to handle millions of queries.
+A Content Delivery Network that can distribute the report files to users all over the world.
+**Amazon S3** is object storage built to store and retrieve any amount of data from anywhere. It’s a simple storage service that offers industry leading durability, availability, performance, security, and virtually unlimited scalability at very low costs.
+**Amazon RDS** provides high availability and failover support for DB instances using Multi-AZ deployments. In a Multi-AZ deployment, Amazon RDS automatically provisions and maintains a synchronous standby replica in a different Availability Zone. The primary DB instance is synchronously replicated across Availability Zones to a standby replica to provide data redundancy, eliminate I/O freezes, and minimize latency spikes during system backups.
+Amazon RDS uses the MariaDB, Microsoft SQL Server, MySQL, Oracle, and PostgreSQL DB engines' built-in replication functionality to create a special type of DB instance called a **read replica** from a source DB instance. The source DB instance becomes the primary DB instance. Updates made to the primary DB instance are asynchronously copied to the read replica.
+
+![Image: RDSreadreplica async](https://media.tutorialsdojo.com/sap_RDSreadreplica_async.jpg)
+
+**Amazon CloudFront** is a web service that speeds up distribution of your static and dynamic web content, such as .html, .css, .js, and image files, to your users. CloudFront delivers your content through a worldwide network of data centers called edge locations. When a user requests content that you're serving with CloudFront, the request is routed to the edge location that provides the lowest latency (time delay), so that content is delivered with the best possible performance.
+Hence, the following option is the best solution that satisfies all of these requirements:
+**1. Generate the FIFA reports from MySQL database in Multi-AZ RDS deployments configuration with Read Replicas.**
+**2. Set up a batch job that puts reports in an S3 bucket.**
+**3. Launch a CloudFront distribution to cache the content with a TTL set to expire objects daily.**
+In the above, S3 provides durable storage; Multi-AZ RDS with Read Replicas provide a scalable and highly available database and CloudFront provides the CDN.
+The following option is incorrect:
+**1. Launch a MySQL database in Multi-AZ RDS deployments configuration with Read Replicas.**
+**2. Generate the FIFA reports by querying the Read Replica.**
+**3. Configure a daily job that performs a daily table cleanup.**
+Although the database is scalable and highly available, it neither has any durable data storage nor a CDN.
+The following option is incorrect:
+**1. Launch a MySQL database in Multi-AZ RDS deployments configuration.**
+**2. Configure the application to generate reports from ElastiCache to improve the read performance of the system.**
+**3. Utilize the default expire parameter for items in ElastiCache.**
+Although this option handles and provides a better read capability for the system, it is still lacking a durable storage and a CDN.
+The following option is incorrect:
+**1. Launch a Multi-AZ MySQL RDS instance.**
+**2. Query the RDS instance and store the results in a DynamoDB table.**
+**3. Generate reports from DynamoDB table.**
+**4. Delete the old DynamoDB tables every day.**
+The above is not a cost-effective solution to maintain both RDS and a DynamoDB instance.
+
+**References:**
+https://aws.amazon.com/rds/details/multi-az/
+https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html
+https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+
+**Check out this Amazon RDS Cheat Sheet:**
+https://tutorialsdojo.com/amazon-relational-database-service-amazon-rds/
+
+
+**References:**
+
+- https://aws.amazon.com/rds/details/multi-az/
+- https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html
+- https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+- https://tutorialsdojo.com/amazon-relational-database-service-amazon-rds/?src=udemy
 
 
 ---
