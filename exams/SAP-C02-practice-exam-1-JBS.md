@@ -1,4 +1,4 @@
-# SAP-C02 – Practice Exam 1 (JBS) [64/75]
+# SAP-C02 – Practice Exam 1 (JBS) [65/75]
 
 
 ---
@@ -3405,18 +3405,55 @@ https://tutorialsdojo.com/aws-batch/
 
 ---
 
-## 65
+## 65 ✅
 
 A company runs hundreds of Windows-based Amazon EC2 instances on AWS. The Solutions Architect has been assigned to develop a workflow to ensure that the required patches of all Windows EC2 instances are properly identified and applied automatically. To maintain their system uptime requirements, it is of utmost importance to ensure that the EC2 instance reboots do not occur at the same time on all of their Windows instances. This is to avoid any loss of revenue that could be caused by any unavailability issues of their systems.
 Which of the following will meet the above requirements?
 
-- [ ] **A.** Create two Patch Groups with unique tags that you will assign to all of your EC2 Windows Instances. Associate the predefined AWS-DefaultPatchBaseline baseline on both patch groups. Set up two non-overlapping maintenance windows and associate each with a different patch group. Using Patch Group tags, register targets with specific maintenance windows and lastly, assign the AWS-RunPatchBaseline document as a task within each maintenance window which has a different processing start time.
+- [x] ✅ **A.** Create two Patch Groups with unique tags that you will assign to all of your EC2 Windows Instances. Associate the predefined AWS-DefaultPatchBaseline baseline on both patch groups. Set up two non-overlapping maintenance windows and associate each with a different patch group. Using Patch Group tags, register targets with specific maintenance windows and lastly, assign the AWS-RunPatchBaseline document as a task within each maintenance window which has a different processing start time.
 
 - [ ] **B.** Create a Patch Group with unique tags that you will assign to all of your EC2 Windows Instances. Associate the predefined AWS-DefaultPatchBaseline** **baseline on both patch groups. Create a CloudWatch Events rule configured to use a cron expression to automate the execution of patching in a given schedule using the AWS Systems Manager Run command. Set up an AWS Systems Manager State Manager document to define custom commands which will be executed during patch execution.
 
 - [ ] **C.** Create two Patch Groups with unique tags that you will assign to all of your EC2 Windows Instances. Associate the predefined AWS-DefaultPatchBaseline** **baseline on both patch groups. Create two CloudWatch Events rules which are configured to use a cron expression to automate the execution of patching for the two Patch Groups using the AWS Systems Manager Run command. Set up an AWS Systems Manager State Manager document to define custom commands which will be executed during patch execution.
 
 - [ ] **D.** Create a Patch Group with unique tags that you will assign to all of your EC2 Windows Instances. Associate the predefined AWS-DefaultPatchBaseline** **baseline on your patch group. Set up a maintenance window and associate it with your patch group. Assign the AWS-RunPatchBaseline** **document as a task within your maintenance window.
+
+
+**Explanation:**
+
+**AWS Systems Manager Patch Manager** automates the process of patching managed instances with both security-related and other types of updates. You can use Patch Manager to apply patches for both operating systems and applications.
+You can patch fleets of Amazon EC2 instances or your on-premises servers and virtual machines (VMs) by operating system type. This includes supported versions of Windows Server, Ubuntu Server, Red Hat Enterprise Linux (RHEL), SUSE Linux Enterprise Server (SLES), CentOS, Amazon Linux, and Amazon Linux 2. You can scan instances to see only a report of missing patches, or you can scan and automatically install all missing patches.
+
+![Image: ssm maintenance window](https://media.tutorialsdojo.com/sap_ssm_maintenance_window.png)
+
+Patch Manager uses patch baselines, which include rules for auto-approving patches within days of their release, as well as a list of approved and rejected patches. You can install patches on a regular basis by scheduling patching to run as a Systems Manager maintenance window task. You can also install patches individually or to large groups of instances by using Amazon EC2 tags. You can add tags to your patch baselines themselves when you create or update them.
+You can use a patch group to associate instances with a specific patch baseline. Patch groups help ensure that you are deploying the appropriate patches, based on the associated patch baseline rules, to the correct set of instances. Patch groups can also help you avoid deploying patches before they have been adequately tested. For example, you can create patch groups for different environments (such as Development, Test, and Production) and register each patch group to an appropriate patch baseline.
+
+![Image: ssm patch group](https://media.tutorialsdojo.com/sap_ssm_patch_group.png)
+
+When you run AWS-RunPatchBaseline, you can target managed instances using their instance ID or tags. SSM Agent and Patch Manager will then evaluate which patch baseline to use based on the patch group value that you added to the instance.
+You create a patch group by using Amazon EC2 tags. Unlike other tagging scenarios across Systems Manager, a patch group must be defined with the tag key: **Patch Group**. Note that the key is case-sensitive. You can specify any value, for example, "web servers," but the key must be **Patch Group**.
+The AWS-DefaultPatchBaseline baseline is primarily used to approve all Windows Server operating system patches that are classified as "CriticalUpdates" or "SecurityUpdates" and that have an MSRC severity of "Critical" or "Important". Patches are auto-approved seven days after release.
+Hence, the option that says: **Create two Patch Groups with unique tags that you will assign to all of your EC2 Windows Instances. Associate the predefined ****AWS-DefaultPatchBaseline**** baseline on both patch groups. Set up two non-overlapping maintenance windows and associate each with a different patch group. Using Patch Group tags, register targets with specific maintenance windows and lastly, assign the ****AWS-RunPatchBaseline**** document as a task within each maintenance window which has a different processing start time** is the correct answer as it properly uses two Patch Groups, non-overlapping maintenance windows and the AWS-DefaultPatchBaseline baseline to ensure that the EC2 instance reboots do not occur at the same time.
+The option that says: **Create a Patch Group with unique tags that you will assign to all of your EC2 Windows Instances. Associate the predefined ****AWS-DefaultPatchBaseline**** baseline on your patch group. Set up a maintenance window and associate it with your patch group. Assign the ****AWS-RunPatchBaseline**** document as a task within your maintenance window** is incorrect. Although it is correct to use a Patch Group, you must create another Patch Group to avoid any unavailability issues. Having two non-overlapping maintenance windows will ensure that there will be another set of running Windows EC2 instances while the other set is being patched.
+The option that says: **Create two Patch Groups with unique tags that you will assign to all of your EC2 Windows Instances. Associate the predefined ****AWS-DefaultPatchBaseline**** baseline on both patch groups. Create two CloudWatch Events rules which are configured to use a cron expression to automate the execution of patching for the two Patch Groups using the AWS Systems Manager Run command. Set up an AWS Systems Manager State Manager document to define custom commands which will be executed during patch execution** is incorrect. The AWS Systems Manager Run Command is primarily used to remotely manage the configuration of your managed instances while AWS Systems Manager State Manager is just a configuration management service that automates the process of keeping your Amazon EC2 and hybrid infrastructure in a state that you define. These two services, including CloudWatch Events, are not suitable to be used in this scenario. The better solution would be to use AWS Systems Manager Maintenance Windows which lets you define a schedule for when to perform potentially disruptive actions on your instances such as patching an operating system, updating drivers, or installing software or patches.
+The option that says: **Create a Patch Group with unique tags that you will assign to all of your EC2 Windows Instances. Associate the predefined ****AWS-DefaultPatchBaseline**** baseline on both patch groups. Create a CloudWatch Events rule configured to use a cron expression to automate the execution of patching in a given schedule using the AWS Systems Manager Run command. Set up an AWS Systems Manager State Manager document to define custom commands which will be executed during patch execution** is incorrect. Just as what is mentioned in the above, you have to use Maintenance Windows for scheduling the patches and you also need to set up two Patch Groups in this scenario instead of one.
+
+**References:**
+https://aws.amazon.com/blogs/mt/patching-your-windows-ec2-instances-using-aws-systems-manager-patch-manager/
+https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-ssm-documents.html
+https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-patch-scheduletasks.html
+
+**Check out this AWS Systems Manager Cheat Sheet:**
+https://tutorialsdojo.com/aws-systems-manager/
+
+
+**References:**
+
+- https://aws.amazon.com/blogs/mt/patching-your-windows-ec2-instances-using-aws-systems-manager-patch-manager/
+- https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-ssm-documents.html
+- https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-patch-scheduletasks.html
+- https://tutorialsdojo.com/aws-systems-manager/?src=udemy
 
 
 ---
