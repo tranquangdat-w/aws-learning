@@ -6,7 +6,7 @@ target: 4/5
 status: IN PROGRESS (post-exam review, informal; no formal diagnostic)
 
 skill map:
-1. RPO = log shipping interval, not full-backup interval (backup + replay)   2/5
+1. RPO = log shipping interval, not full-backup interval (backup + replay)   3/5
 2. Transaction log / binlog: what it is, can be shipped to S3; RDS PITR      2/5
 3. RTO vs Glacier retrieval tiers (Expedited/Standard/Bulk) + cost          2/5
 4. S3 storage classes for backups: min storage duration, retrieval fees     1/5
@@ -58,12 +58,14 @@ weak spots / misconceptions:
   self-managed, skipping the DELETE; not via RDS PITR), else accept 20-min loss.
   Missed simpler path: keep prod live, copy the deleted table back from the
   restored instance. Told it.
-- Unanswered checks: log every 30 min -> RPO 15 still met?; bank ledger
+- Log-every-30-min check: not met, RPO becomes 30 min (right, unprompted).
+- Unanswered checks: bank ledger
   08:00/08:30 shipping, crash 08:25 -> restore to ~08:00; RTO 24 h -> C OK?;
   7-year monthly compliance backup -> Glacier Deep Archive.
 
 next (resume here):
-- Pending question: logs shipped every 30 min, hourly backup -> RPO 15 met?
+- Pending question: RTO 24 h instead of 3 h -> is C OK? B vs C cost with
+  Glacier Standard retrieval?
   (was: restore to latest or 09:59 -> answered 09:59,
   restores to a NEW instance; within ~5 min of now)
 - Then: unanswered checks above, recap (unprompted), transfer.
