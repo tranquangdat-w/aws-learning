@@ -1,4 +1,4 @@
-# SAP-C02 – Practice Exam 1 (JBS) [61/75]
+# SAP-C02 – Practice Exam 1 (JBS) [62/75]
 
 
 ---
@@ -3264,18 +3264,47 @@ https://tutorialsdojo.com/amazon-relational-database-service-amazon-rds/
 
 ---
 
-## 62
+## 62 ❌
 
 A company hosts its online delivery system on a fleet of EC2 instances deployed in multiple Availability Zones in the ap-southeast-1 region. The instances are behind an Application Load Balancer that evenly distributes the load. The system is using a MySQL RDS instance to store the deliveries and transactions of the system. To ensure business continuity, you are instructed to set up a disaster recovery system in which the RTO must be less than 3 hours and the RPO is 15 minutes when a system outage occurs. A system should also be implemented that can automatically discover, classify, and protect any personally identifiable information (PII) or intellectual property in your data store.
 As the Solutions Architect, which disaster recovery strategy should you use to achieve the required RTO and RPO targets in the most cost-effective manner?
 
 - [ ] **A.** Set up asynchronous replication in the database using a Multi-AZ deployments configuration. Use AWS Shield to automatically discover, classify, and protect any personally identifiable information (PII) or intellectual property from your RDS database.
 
-- [ ] **B.** Schedule a database backup to an S3 bucket every hour and store transaction logs to a separate S3 bucket every 5 minutes. Use Amazon Macie to automatically discover, classify, and protect your sensitive data.
+- [ ] ✅ **B.** Schedule a database backup to an S3 bucket every hour and store transaction logs to a separate S3 bucket every 5 minutes. Use Amazon Macie to automatically discover, classify, and protect your sensitive data.
 
-- [ ] **C.** Schedule 15-minute DB backups to Amazon Glacier. Store the transaction logs to an S3 bucket every 5 minutes. Use Amazon Macie to automatically discover, classify, and protect your sensitive data.
+- [x] ❌ **C.** Schedule 15-minute DB backups to Amazon Glacier. Store the transaction logs to an S3 bucket every 5 minutes. Use Amazon Macie to automatically discover, classify, and protect your sensitive data.
 
 - [ ] **D.** Schedule a database backup to AWS Storage Gateway every hour and store transaction logs to a separate S3 bucket every 5 minutes. Use AWS Shield to automatically discover, classify, and protect any personally identifiable information (PII) or intellectual property on your Storage Gateway.
+
+
+**Explanation:**
+
+**Recovery time objective (RTO)** is the time it takes after a disruption to restore a business process to its service level, as defined by the operational level agreement (OLA). For example, if a disaster occurs at 12:00 PM (noon) and the RTO is eight hours, the DR process should restore the business process to the acceptable service level by 8:00 PM.
+**Recovery point objective (RPO)** is the acceptable amount of data loss measured in time. For example, if a disaster occurs at 12:00 PM (noon) and the RPO is one hour, the system should recover all data that was in the system before 11:00 AM. Data loss will span only one hour, between 11:00 AM and 12:00 PM (noon).
+**Amazon S3** is an ideal destination for backup data that might be needed quickly to perform a restore. Transferring data to and from Amazon S3 is typically done through the network, and is therefore accessible from any location.
+
+![Image: rds mysql backup s3](https://media.tutorialsdojo.com/sap_rds_mysql_backup_s3.png)
+
+**Amazon Macie** is a security service that uses machine learning to automatically discover, classify, and protect sensitive data in AWS. Amazon Macie recognizes sensitive data such as personally identifiable information (PII) or intellectual property, and provides you with dashboards and alerts that give visibility into how this data is being accessed or moved. The fully managed service continuously monitors data access activity for anomalies, and generates detailed alerts when it detects risk of unauthorized access or inadvertent data leaks.
+Hence, the option that says: **Schedule a database backup to an S3 bucket every hour and store transaction logs to a separate S3 bucket every 5 minutes. Use Amazon Macie to automatically discover, classify, and protect your sensitive data** is correct because by using an S3 bucket, it makes data retrievals of the backups quicker. Since the transaction logs are stored in S3 every 5 minutes, this will help to restore the application to a state that is within the required RPO of 15 minutes.
+**Scheduling 15-minute DB Backups to Amazon Glacier and storing the transaction logs to an S3 bucket every 5 minutes, and using Amazon Macie to automatically discover, classify, and protect your sensitive data** is incorrect because retrieving the database backups from Amazon Glacier archives will normally take around 3 - 5 hours using the Standard Retrievals and hence, this will not meet the RTO and RPO. Although you can use expedited retrievals, which can typically retrieve your archive within 1 – 5 minutes, this will entail additional cost and hence, not a cost-effective solution.
+**Setting up asynchronous replication in the database using a Multi-AZ deployments configuration and using AWS Shield to automatically discover, classify, and protect any personally identifiable information (PII) or intellectual property from your RDS database** is incorrect because asynchronous replication is only applicable for Read Replicas and not for Multi-AZ deployments configuration. Although this will improve the availability of the RDS database, it won't provide a better RTO or RPO, especially in the event of a regional outage since you can't export a standby instance to another region. In addition, you have to use AWS Macie to protect your sensitive data in Amazon S3 and not AWS Shield.
+**Scheduling a database backup to AWS Storage Gateway every hour and storing transaction logs to a separate S3 bucket every 5 minutes and using AWS Shield to automatically discover, classify, and protect any personally identifiable information (PII) or intellectual property on your Storage Gateway **is incorrect. AWS Storage Gateway is primarily used for hybrid cloud storage service that connects your existing on-premises environments with the AWS Cloud. Although this can be a valid option, the scenario did not say that their architecture is hybrid or that they are using an on-premises data center. AWS Shield is primarily used to protect your resources from DDoS attacks, and not to automatically discover, classify, and protect any personally identifiable information (PII) or intellectual property.
+
+**References:**
+https://www.slideshare.net/AmazonWebServices/disaster-recovery-options-with-aws
+https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html
+
+**Check out this Amazon Macie Cheat Sheet:**
+https://tutorialsdojo.com/amazon-macie/
+
+
+**References:**
+
+- https://www.slideshare.net/AmazonWebServices/disaster-recovery-options-with-aws
+- https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html
+- https://tutorialsdojo.com/amazon-macie/?src=udemy
 
 
 ---
