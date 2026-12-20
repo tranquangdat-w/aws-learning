@@ -12,7 +12,7 @@ skill map:
 4. S3 storage classes for backups: min storage duration, retrieval fees     1/5
 5. Macie (PII discovery) vs Shield (DDoS)                                    3/5
 6. Storage Gateway = hybrid bridge, not a backup target for cloud-only       3/5
-7. Multi-AZ (sync, same region, HA) vs backup/DR (logical corruption)        1/5
+7. Multi-AZ (sync, same region, HA) vs backup/DR (logical corruption)        2/5
 8. Ruling out Q62 options A, C, D                                            3/5
 
 covered:
@@ -42,11 +42,14 @@ weak spots / misconceptions:
   also uses Shield.
 - A: caught Shield but missed Multi-AZ flaw (Multi-AZ is synchronous, same
   region; replicates bad writes; HA, not backup).
+- Multi-AZ check: said DELETE replicates synchronously to standby, so no
+  recovery from it (right, prompted).
 - Unanswered checks: log every 30 min -> RPO 15 still met?; bank ledger
   08:00/08:30 shipping, crash 08:25 -> restore to ~08:00; RTO 24 h -> C OK?;
   7-year monthly compliance backup -> Glacier Deep Archive.
 
 next (resume here):
-- Pending question: accidental DELETE of all rows -> does Multi-AZ standby help?
+- Pending question: how to recover the 10:00 DELETE? (expect PITR to ~09:59,
+  restores to a NEW instance; within ~5 min of now)
 - Then: unanswered checks above, recap (unprompted), transfer.
 ```
