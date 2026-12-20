@@ -54,12 +54,16 @@ weak spots / misconceptions:
 - PITR target check: chose 09:59 because 10:15 already has the DELETE (right).
   Devil's advocate asked: orders written 10:00-10:20 lost if app cuts over
   to restored instance? (expect: copy deleted table back / merge instead).
+- Devil's advocate answer: replay 10:00-10:20 logs on 09:59 copy (possible
+  self-managed, skipping the DELETE; not via RDS PITR), else accept 20-min loss.
+  Missed simpler path: keep prod live, copy the deleted table back from the
+  restored instance. Told it.
 - Unanswered checks: log every 30 min -> RPO 15 still met?; bank ledger
   08:00/08:30 shipping, crash 08:25 -> restore to ~08:00; RTO 24 h -> C OK?;
   7-year monthly compliance backup -> Glacier Deep Archive.
 
 next (resume here):
-- Pending question (devil's advocate): new orders 10:00-10:20 lost on cutover?
+- Pending question: logs shipped every 30 min, hourly backup -> RPO 15 met?
   (was: restore to latest or 09:59 -> answered 09:59,
   restores to a NEW instance; within ~5 min of now)
 - Then: unanswered checks above, recap (unprompted), transfer.
