@@ -1,4 +1,4 @@
-# SAP-C02 – Practice Exam 1 (JBS) [62/75]
+# SAP-C02 – Practice Exam 1 (JBS) [63/75]
 
 
 ---
@@ -3309,7 +3309,7 @@ https://tutorialsdojo.com/amazon-macie/
 
 ---
 
-## 63
+## 63 ✅
 
 A telecommunications company is planning to host a WordPress website on an Amazon ECS Cluster which uses the Fargate launch type. For security purposes, the database credentials should be provided to the WordPress image by using environment variables. Your manager instructed you to ensure that the credentials are secure when passed to the image and that they cannot be viewed on the cluster itself. The credentials must be kept in a dedicated storage with lifecycle management and key rotation. 
 Which of the following is the most suitable solution in this scenario that you can implement with the least effort?
@@ -3320,7 +3320,40 @@ Which of the following is the most suitable solution in this scenario that you c
 
 - [ ] **C.** Store the database credentials using the AWS Systems Manager Parameter Store and then encrypt them using AWS KMS. Create an IAM Role for your Amazon ECS task execution role and reference it with your task definition, which allows access to both KMS and the Parameter Store. Within your container definition, specify secrets with the name of the environment variable to set in the container and the full ARN of the Systems Manager Parameter Store parameter containing the sensitive data to present to the container.
 
-- [ ] **D.** Store the database credentials using the AWS Secrets Manager and then encrypt them using AWS KMS. Create an IAM Role for your Amazon ECS task execution role and reference it with your task definition which allows access to both KMS and AWS Secrets Manager. Within your container definition, specify secrets with the name of the environment variable to set in the container and the full ARN of the Secrets Manager secret which contains the sensitive data, to present to the container.
+- [x] ✅ **D.** Store the database credentials using the AWS Secrets Manager and then encrypt them using AWS KMS. Create an IAM Role for your Amazon ECS task execution role and reference it with your task definition which allows access to both KMS and AWS Secrets Manager. Within your container definition, specify secrets with the name of the environment variable to set in the container and the full ARN of the Secrets Manager secret which contains the sensitive data, to present to the container.
+
+
+**Explanation:**
+
+**Amazon ECS** enables you to inject sensitive data into your containers by storing your sensitive data in either AWS Secrets Manager secrets or AWS Systems Manager Parameter Store parameters and then referencing them in your container definition. This feature is supported by tasks using both the EC2 and Fargate launch types.
+Within your container definition, specify secrets with the name of the environment variable to set in the container and the full ARN of either the Secrets Manager secret or Systems Manager Parameter Store parameter containing the sensitive data to present to the container. The parameter that you reference can be from a different Region than the container using it, but must be from within the same account.
+
+![Image: aws secrets manager console q2](https://media.tutorialsdojo.com/aws-secrets-manager-console-q2.png)
+
+AWS Secrets Manager is a secrets management service that helps you protect access to your applications, services, and IT resources. This service enables you to easily rotate, manage, and retrieve database credentials, API keys, and other secrets throughout their lifecycle. Using Secrets Manager, you can secure and manage secrets used to access resources in the AWS Cloud, on third-party services, and on-premises.
+If you want a single store for configuration and secrets, you can use Parameter Store. If you want a dedicated secrets store with lifecycle management, use Secrets Manager.
+Hence, the correct answer is the option that says: **Store the database credentials using the AWS Secrets Manager and then encrypt them using AWS KMS. Create an IAM Role for your Amazon ECS task execution role and reference it with your task definition which allows access to both KMS and AWS Secrets Manager. Within your container definition, specify secrets with the name of the environment variable to set in the container and the full ARN of the Secrets Manager secret which contains the sensitive data, to present to the container.**
+The option that says: **Store the database credentials using the AWS Systems Manager Parameter Store and then encrypt them using AWS KMS. Create an IAM Role for your Amazon ECS task execution role and reference it with your task definition, which allows access to both KMS and the Parameter Store. Within your container definition, specify secrets with the name of the environment variable to set in the container and the full ARN of the Systems Manager Parameter Store parameter containing the sensitive data to present to the container** is incorrect. Although the use of Systems Manager Parameter Store in securing sensitive data in ECS is valid, this service doesn't provide dedicated storage with lifecycle management and key rotation, unlike Secrets Manager.
+The option that says: **In the ECS task definition file of the ECS Cluster, store the database credentials and encrypt with KMS. Store the task definition JSON file in a private S3 bucket and ensure that HTTPS is enabled on the bucket to encrypt the data in-flight. Create an IAM role to the ECS task definiton script that allows access to the specific S3 bucket and then pass the ****--cli-input-json**** parameter when calling the ECS register-task-definition. Reference the task definition JSON file in the S3 bucket which contains the database credentials** is incorrect. Although the solution may work, it is not recommended to store sensitive credentials in S3. This entails a lot of overhead and manual configuration steps which can be simplified by using the Secrets Manager or Systems Manager Parameter Store.
+The option that says:** Migrate the container cluster to Amazon Elastic Kubernetes Service (EKS). Create manifest files for deployment and use the Kubernetes Secrets objects to store the database credentials. Reference the secrets on the manifest file using the ****secretKeyRef**** to use them a environment variables. Configure EKS to rotate the secret values automatically **is incorrect. It is possible to use EKS to host the container clusters and use the Secrets object to store secret values. However, this approach will entail more effort for the migration from ECS to EKS. Additionally, Kubernetes doesn't natively support the automatic rotation of secrets.
+
+**References:**
+https://docs.aws.amazon.com/AmazonECS/latest/developerguide/specifying-sensitive-data.html
+https://aws.amazon.com/blogs/mt/the-right-way-to-store-secrets-using-parameter-store/
+
+**Check out this Amazon ECS Cheat Sheet:**
+https://tutorialsdojo.com/amazon-elastic-container-service-amazon-ecs/
+
+**Check out this AWS Secrets Manager Cheat Sheet:**
+https://tutorialsdojo.com/aws-secrets-manager/
+
+
+**References:**
+
+- https://docs.aws.amazon.com/AmazonECS/latest/developerguide/specifying-sensitive-data.html
+- https://aws.amazon.com/blogs/mt/the-right-way-to-store-secrets-using-parameter-store/
+- https://tutorialsdojo.com/amazon-elastic-container-service-amazon-ecs/?src=udemy
+- https://tutorialsdojo.com/aws-secrets-manager/?src=udemy
 
 
 ---
