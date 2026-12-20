@@ -44,12 +44,16 @@ weak spots / misconceptions:
   region; replicates bad writes; HA, not backup).
 - Multi-AZ check: said DELETE replicates synchronously to standby, so no
   recovery from it (right, prompted).
+- Recovery check: forgot the name (PITR); described it as "backup every
+  second" (imprecise: daily automated snapshot + logs ~5 min -> restore to
+  any second). Also offered manual hourly S3 backup + 5-min logs (right idea,
+  with hint).
 - Unanswered checks: log every 30 min -> RPO 15 still met?; bank ledger
   08:00/08:30 shipping, crash 08:25 -> restore to ~08:00; RTO 24 h -> C OK?;
   7-year monthly compliance backup -> Glacier Deep Archive.
 
 next (resume here):
-- Pending question: how to recover the 10:00 DELETE? (expect PITR to ~09:59,
+- Pending question: restore to latest restorable time or 09:59? (expect 09:59,
   restores to a NEW instance; within ~5 min of now)
 - Then: unanswered checks above, recap (unprompted), transfer.
 ```
