@@ -48,6 +48,9 @@ weak spots / misconceptions:
   second" (imprecise: daily automated snapshot + logs ~5 min -> restore to
   any second). Also offered manual hourly S3 backup + 5-min logs (right idea,
   with hint).
+- Thought PITR "restore to any second" meant RPO = 1 s; then reasoned RPO ~5 min
+  (right, self-corrected). Taught RPO ladder: backup+logs ~5 min; cross-region
+  read replica seconds; Aurora Global DB ~1 s; Multi-AZ ~0 (infra only).
 - Unanswered checks: log every 30 min -> RPO 15 still met?; bank ledger
   08:00/08:30 shipping, crash 08:25 -> restore to ~08:00; RTO 24 h -> C OK?;
   7-year monthly compliance backup -> Glacier Deep Archive.
