@@ -59,12 +59,17 @@ weak spots / misconceptions:
   Missed simpler path: keep prod live, copy the deleted table back from the
   restored instance. Told it.
 - Log-every-30-min check: not met, RPO becomes 30 min (right, unprompted).
+- RTO-24h check: answered about RTO 3 h instead ("Instant Retrieval meets it,
+  but 90-day min storage costs"). Cost point right (unprompted). Conflated:
+  C says archive Glacier, not Instant; didn't say RTO 24 h passes with Standard
+  retrieval. Told: Flexible Retrieval also 90-day min, Deep Archive 180.
 - Unanswered checks: bank ledger
   08:00/08:30 shipping, crash 08:25 -> restore to ~08:00; RTO 24 h -> C OK?;
   7-year monthly compliance backup -> Glacier Deep Archive.
 
 next (resume here):
-- Pending question: RTO 24 h instead of 3 h -> is C OK? B vs C cost with
+- Pending question (narrowed): RTO 24 h, Glacier Standard 3-5 h -> RTO met?
+  (was: B vs C cost with
   Glacier Standard retrieval?
   (was: restore to latest or 09:59 -> answered 09:59,
   restores to a NEW instance; within ~5 min of now)
