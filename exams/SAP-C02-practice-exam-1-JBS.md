@@ -1,4 +1,4 @@
-# SAP-C02 – Practice Exam 1 (JBS) [67/75]
+# SAP-C02 – Practice Exam 1 (JBS) [68/75]
 
 
 ---
@@ -3549,7 +3549,7 @@ https://youtu.be/-1S-RdeAmMo
 
 ---
 
-## 68
+## 68 ✅
 
 A tech company will soon launch a new smartwatch that will collect statistics and usage information from its users. The solutions architect was tasked to design a data storage and retrieval solution for the receiving application. The application is expected to ingest millions of records per minute from its worldwide user base. For the storage requirements:
 - Each record is less than 4KB in size.
@@ -3565,11 +3565,47 @@ Which of the following options is the recommended storage solution while being t
 
 - [ ] **A.** Configure the application to receive the records and store the records to Amazon Aurora Serverless. Write an AWS Lambda function that runs a query to delete records older than 120 days. Schedule the function to run every night.
 
-- [ ] **B.** Configure the application to receive the records and set the storage to a DynamoDB table. Configure proper scaling on the DynamoDB table and enable the DynamoDB table Time to Live (TTL) setting to delete records after 120 days.
+- [x] ✅ **B.** Configure the application to receive the records and set the storage to a DynamoDB table. Configure proper scaling on the DynamoDB table and enable the DynamoDB table Time to Live (TTL) setting to delete records after 120 days.
 
 - [ ] **C.** Use Amazon Kinesis Data Stream to ingest and store the records. Set a custom data retention period of 120 days for the data stream. Send the streamed data to an Amazon S3 bucket for added durability.
 
 - [ ] **D.** Configure the application to ingest the records and store each record on a dedicated Amazon S3 bucket. Ensure that a unique filename is set for each object. Create an S3 bucket lifecycle policy to expire objects that are older than 120 days.
+
+
+**Explanation:**
+
+**Amazon DynamoDB Time to Live (TTL)** allows you to define a per-item timestamp to determine when an item is no longer needed. Shortly after the date and time of the specified timestamp, DynamoDB deletes the item from your table without consuming any write throughput. TTL is provided at no extra cost as a means to reduce stored data volumes by retaining only the items that remain current for your workload’s needs.
+TTL is useful if you store items that lose relevance after a specific time. The following are example TTL use cases:
+-Remove user or sensor data after one year of inactivity in an application.
+-Archive expired items to an Amazon S3 data lake via Amazon DynamoDB Streams and AWS Lambda.
+-Retain sensitive data for a certain amount of time according to contractual or regulatory obligations.
+When enabling TTL on a DynamoDB table, you must identify a specific attribute name that the service will look for when determining if an item is eligible for expiration. After you enable TTL on a table, a per-partition scanner background process automatically and continuously evaluates the expiry status of items in the table.
+The scanner background process compares the current time, in Unix epoch time format in seconds, to the value stored in the user-defined attribute of an item. If the attribute is a Number data type, the attribute’s value is a timestamp in Unix epoch time format in seconds, and the timestamp value is older than the current time but not five years older or more (in order to avoid a possible accidental deletion due to a malformed TTL value), then the item is set to expire.
+
+![Image: dynamodb ttl setting](https://media.tutorialsdojo.com/sap_dynamodb_ttl_setting.png)
+
+Therefore, the correct answer is: **Configure the application to receive the records and set the storage to a DynamoDB table. Configure proper scaling on the DynamoDB table and enable the DynamoDB table Time to Live (TTL) setting to delete records after 120 days.** DynamoDB has a feature to delete items after a defined timestamp. This is cost-effective because it does not consume any write throughput.
+The option that says: **Use Amazon Kinesis Data Stream to ingest and store the records. Set a custom data retention period of 120 days for the data stream. Send the streamed data to an Amazon S3 bucket for added durability** is incorrect. This may be possible; however, you don't need to store the records on Amazon S3. Amazon Kinesis already has durable storage which is backed by S3, so this solution is redundant. Additionally, each retrieval, write, and delete on the Kinesis stream will incur additional costs.
+The option that says: **Configure the application to receive the records and store the records to Amazon Aurora Serverless. Write an AWS Lambda function that runs a query to delete records older than 120 days. Schedule the function to run every night** is incorrect. Since the application will constantly receive records, you won't get the cost-effectiveness benefit of using Amazon Aurora Serverless. The DB will constantly be running anyway.
+The option that says: **Configure the application to ingest the records and store each record on a dedicated Amazon S3 bucket. Ensure that a unique filename is set for each object. Create an S3 bucket lifecycle policy to expire objects that are older than 120 days** is incorrect. This is possible; however, it does not meet the low-latency retrieval time for the records.
+
+**References:**
+https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/howitworks-ttl.html
+https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html
+https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/time-to-live-ttl-how-to.html
+
+**Check out these Amazon DynamoDB and Amazon Kinesis Cheat Sheets:**
+https://tutorialsdojo.com/amazon-dynamodb/
+https://tutorialsdojo.com/amazon-kinesis/
+
+
+**References:**
+
+- https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/howitworks-ttl.html
+- https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html
+- https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/time-to-live-ttl-how-to.html
+- https://tutorialsdojo.com/amazon-dynamodb/?src=udemy
+- https://tutorialsdojo.com/amazon-kinesis/?src=udemy
 
 
 ---
