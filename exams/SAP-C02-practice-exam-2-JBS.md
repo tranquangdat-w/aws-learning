@@ -1,4 +1,4 @@
-# SAP-C02 – Practice Exam 2 (JBS) [19/75]
+# SAP-C02 – Practice Exam 2 (JBS) [20/75]
 
 
 ---
@@ -675,7 +675,7 @@ https://tutorialsdojo.com/amazon-relational-database-service-amazon-rds/
 
 ---
 
-## 13
+## 13 ✅
 
 A startup is running a data processing application on AWS. The application is hosted on 25 Amazon EC2 On-Demand Instances, distributed across three Availability Zones, and registered with a target group for a Network Load Balancer (NLB).
 Reports indicate a sharp decline in performance during high-demand periods, with CPU utilization spiking to 90%-100%. During normal operations, utilization averages only 20%. The application is stateless and needs to ensure consistent response times even during peak traffic.
@@ -688,7 +688,42 @@ Which solution is the most cost-effective for addressing this issue?
 
 - [ ] **C.** Replace the On-Demand Instances with a Spot Fleet request type of request and with EBS-optimized enabled. Set the TotalTargetCapacity parameter to 25 and DefaultTargetCapacityType parameter to Spot. Attach the Spot Fleet to the NLB.
 
-- [ ] **D.** Configure an Auto Scaling group and attach it to the NLB. Set the minimum capacity to 5 instances and the maximum capacity to 30. Purchase Reserved Instances for 5 instances.
+- [x] ✅ **D.** Configure an Auto Scaling group and attach it to the NLB. Set the minimum capacity to 5 instances and the maximum capacity to 30. Purchase Reserved Instances for 5 instances.
+
+
+**Explanation:**
+
+An** Auto Scaling Group** is a feature of Amazon EC2 that automatically manages a collection of EC2 instances, adjusting the number of running instances based on defined conditions. It helps maintain application availability and allows you to automatically increase the number of instances during demand spikes to preserve performance, and decrease capacity during lulls to reduce costs.
+A **Network Load Balancer (NLB)** is a high-performance load-balancing service that operates at the transport layer (Layer 4) of the OSI model and is designed to handle millions of requests per second while maintaining ultra-low latencies. It's capable of processing TCP, UDP, and TLS traffic, and is ideal for applications requiring extreme performance, such as gaming, IoT, and streaming services, while also providing static IP addresses for each Availability Zone.
+
+![Image: td ASG min max capacity setup in console 12 20 24](https://media.tutorialsdojo.com/public/td-ASG-min-max-capacity-setup-in-console-12-20-24.png)
+
+The combination of Auto Scaling Groups and Network Load Balancer provides a robust and flexible infrastructure that can adapt to varying workloads while maintaining cost-efficiency. The Auto Scaling Group ensures that the application always has enough resources to handle incoming traffic, scaling up during high-demand periods and down during quieter times. This dynamic scaling addresses the reported performance issues during peak times when CPU utilization spikes to 90-100%.
+The Network Load Balancer, meanwhile, efficiently distributes the incoming traffic across the available instances, ensuring that no single instance becomes overwhelmed. This is particularly important for maintaining consistent response times, which is a key requirement for the application.
+The minimum capacity of 5 instances aligns well with the average 20% CPU utilization during normal operations. This baseline ensures that the application can handle typical loads without over-provisioning resources. The maximum capacity of 30 instances allows for significant scaling during high-demand periods, exceeding the current setup of 25 instances and providing room for future growth.
+Purchasing Reserved Instances for a minimum of five instances is a strategic cost-saving measure. Reserved Instances offer substantial discounts compared to On-Demand pricing, especially over three years. This approach locks in lower prices for the baseline capacity while still allowing for flexible scaling with On-Demand instances when needed.
+Hence, the correct answer is: **Configure an Auto Scaling group and attach it to the NLB. Set the minimum capacity to 5 instances and the maximum capacity to 30. Purchase Reserved Instances for 5 instances.**
+The option that says: **Replace the On-Demand Instances with a Spot Fleet request type of ****request**** and with EBS-optimized enabled. Set the ****TotalTargetCapacity**** parameter to 25 and ****DefaultTargetCapacityType**** parameter to Spot. Attach the Spot Fleet to the NLB** is incorrect. While Spot Instances can offer cost savings, they are unsuitable for applications requiring consistent performance. Spot Instances are primarily used for flexible workloads that can tolerate interruptions. They are ideal for batch processing jobs, big data analytics, and high-performance computing tasks that don't require continuous availability.
+The option that says: **Replace the On-Demand Instances with a Spot Fleet request type of ****request****. Configure the ****InstanceInterruptionBehavior**** to ****stop**** and ****TotalTargetCapacity**** parameter to 30. Attach the Spot Fleet to the NLB **is incorrect because, similar to the previous option, this solution relies entirely on Spot Instances, which are not suitable for applications requiring consistent performance. Additionally, the stop behavior doesn't prevent interruptions, and it only changes how instances are handled when interrupted.
+The option that says: **Configure an ASG (Auto Scaling Group) and attach it to the Network Load Balancer. Set the capacity to a minimum of 15 instances and a maximum of 25. Purchase Reserved Instances for 15 instances **is incorrect. While this option uses Auto Scaling and Reserved Instances, which are good practices, it doesn't allow scaling beyond the current maximum of 25 instances, which may not address the performance issues during peak demand.
+
+**References:**
+https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html
+https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-capacity-limits.html
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html
+
+**Check out these AWS Cheat Sheets:**
+https://tutorialsdojo.com/amazon-elastic-compute-cloud-amazon-ec2/
+https://tutorialsdojo.com/aws-auto-scaling/
+
+
+**References:**
+
+- https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html
+- https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-capacity-limits.html
+- https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html
+- https://tutorialsdojo.com/amazon-elastic-compute-cloud-amazon-ec2/?src=udemy
+- https://tutorialsdojo.com/aws-auto-scaling/?src=udemy
 
 
 ---
