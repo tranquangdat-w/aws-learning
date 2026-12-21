@@ -4,7 +4,7 @@ D=os.path.dirname(os.path.abspath(__file__))
 # exam mode (the site's "chế độ thi"): ✅/❌, explanations and the right answer stay hidden until `complete`.
 EXAMS={
  '1':('100069','0803f7c5-62a3-4f5b-ae23-6d995cb7d3d8','SAP-C02-practice-exam-1-JBS','SAP-C02 – Practice Exam 1 (JBS)',False),
- '2':('100070','c684589a-c234-4a6c-bc29-19e91ed33254','SAP-C02-practice-exam-2-JBS','SAP-C02 – Practice Exam 2 (JBS)',True),
+ '2':('100070','c684589a-c234-4a6c-bc29-19e91ed33254','SAP-C02-practice-exam-2-JBS','SAP-C02 – Practice Exam 2 (JBS)',False),
 }
 KEY=list(EXAMS)[-1]   # default: the newest exam; pick another with `exam.py -e 1 <cmd> ...`
 if len(sys.argv)>2 and sys.argv[1]=='-e': KEY=sys.argv[2]; del sys.argv[1:3]

@@ -3,22 +3,52 @@
 
 ---
 
-## 1
+## 1 ✅
 
 *(Select TWO.)*
 
 A leading media company is building a collaborative news website that is expected to have over 5 million readers per month globally. Each article contains a cover image and has at least 200 words. Based on the trend of their other websites, the new articles are highly browsed in the first 2 months and the authors tend to frequently update the articles on the first month after its publication. The readership is also expected to drop on the 3rd month and the articles are usually rarely accessed after a year. The readers are also leaving a lot of comments within the first 3 months of publishing.
 In this scenario, which of the following items can you use to build a durable, highly available, and scalable architecture for the news website? (Select TWO.)
 
-- [x] **A.** Use Amazon RDS Multi-AZ deployments with Read Replicas. Use S3 to store the static data such as the cover images and other media.
+- [x] ✅ **A.** Use Amazon RDS Multi-AZ deployments with Read Replicas. Use S3 to store the static data such as the cover images and other media.
 
 - [ ] **B.** Launch an RDS Oracle Real Application Clusters (RAC) with Read Replicas.
 
-- [x] **C.** Use CloudFront as a Content Delivery Network to load the articles much faster anywhere in the globe.
+- [x] ✅ **C.** Use CloudFront as a Content Delivery Network to load the articles much faster anywhere in the globe.
 
 - [ ] **D.** Use EBS Volumes in RAID 0 configuration to store the static data such as the cover images and other media.
 
 - [ ] **E.** Use Lambda with Auto-Healing enabled.
+
+
+**Explanation:**
+
+In this scenario, the main objective is to provide a durable, highly-available and scalable architecture for the website. You can use CloudFront as a CDN, then Amazon RDS with Multi-AZ deployments and Read Replicas to provide scalability and high-availability for the millions of incoming traffic every month. Lastly, you can use an S3 bucket to durably store the images and other static media content of the website.
+
+![Image: cloudfront ssl](https://media.tutorialsdojo.com/sap_cloudfront_ssl.jpg)
+
+Therefore, the correct answer is: **Use CloudFront as a Content Delivery Network to load the articles much faster anywhere in the globe **and **Use Amazon RDS Multi-AZ deployments with Read Replicas. Use S3 to store the static data such as the cover images and other media**.
+The option that says: **Launch an RDS Oracle Real Application Clusters (RAC) with Read Replicas** is incorrect because Oracle RAC is not supported in RDS.
+The option that says: **Use Lambda with Auto-Healing enabled **is incorrect. AWS Lambda is serverless and it does not have Auto-Healing option since functions are event-driven.
+The option that says: **Use EBS Volumes in RAID 0 configuration to store the static data such as the cover images and other media **is incorrect because EBS Volumes are not as durable and not as scalable compared with S3, even with a RAID 1 (mirroring) configuration.
+
+**References:**
+https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html
+https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+https://aws.amazon.com/s3/
+
+**Check out these Amazon RDS and Amazon S3 Cheat Sheets:**
+https://tutorialsdojo.com/amazon-relational-database-service-amazon-rds/
+https://tutorialsdojo.com/amazon-s3/
+
+
+**References:**
+
+- https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html
+- https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+- https://aws.amazon.com/s3/
+- https://tutorialsdojo.com/amazon-relational-database-service-amazon-rds/?src=udemy
+- https://tutorialsdojo.com/amazon-s3/?src=udemy
 
 
 ---
