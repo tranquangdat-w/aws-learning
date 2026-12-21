@@ -1,4 +1,4 @@
-# SAP-C02 – Practice Exam 2 (JBS) [0/75]
+# SAP-C02 – Practice Exam 2 (JBS) [1/75]
 
 
 ---
@@ -10,11 +10,11 @@
 A leading media company is building a collaborative news website that is expected to have over 5 million readers per month globally. Each article contains a cover image and has at least 200 words. Based on the trend of their other websites, the new articles are highly browsed in the first 2 months and the authors tend to frequently update the articles on the first month after its publication. The readership is also expected to drop on the 3rd month and the articles are usually rarely accessed after a year. The readers are also leaving a lot of comments within the first 3 months of publishing.
 In this scenario, which of the following items can you use to build a durable, highly available, and scalable architecture for the news website? (Select TWO.)
 
-- [ ] **A.** Use Amazon RDS Multi-AZ deployments with Read Replicas. Use S3 to store the static data such as the cover images and other media.
+- [x] **A.** Use Amazon RDS Multi-AZ deployments with Read Replicas. Use S3 to store the static data such as the cover images and other media.
 
 - [ ] **B.** Launch an RDS Oracle Real Application Clusters (RAC) with Read Replicas.
 
-- [ ] **C.** Use CloudFront as a Content Delivery Network to load the articles much faster anywhere in the globe.
+- [x] **C.** Use CloudFront as a Content Delivery Network to load the articles much faster anywhere in the globe.
 
 - [ ] **D.** Use EBS Volumes in RAID 0 configuration to store the static data such as the cover images and other media.
 

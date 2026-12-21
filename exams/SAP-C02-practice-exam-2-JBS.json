@@ -51,12 +51,15 @@
   "questionType": 1,
   "options": null,
   "questionIndex": 0,
-  "selectedAnswer": null,
-  "isCorrect": false,
+  "selectedAnswer": [
+   1,
+   3
+  ],
+  "isCorrect": true,
   "isBookmarked": false,
   "createdAt": "2026-12-21T10:28:16.275+00:00",
   "updatedAt": "2026-12-21T10:30:14.414+00:00",
-  "mySelection": "",
+  "mySelection": "AC",
   "officialExplanation": "<p>In this scenario, the main objective is to provide a durable, highly-available and scalable architecture for the website. You can use CloudFront as a CDN, then Amazon RDS with Multi-AZ deployments and Read Replicas to provide scalability and high-availability for the millions of incoming traffic every month. Lastly, you can use an S3 bucket to durably store the images and other static media content of the website.</p><p><img src=\"https://media.tutorialsdojo.com/sap_cloudfront_ssl.jpg\" style=\"display: none;\"><span class=\"ud-component--base-components--open-full-size-image\"></span></p><div class=\"open-full-size-image--wrapper--R4gIm\" data-purpose=\"open-full-size-image\"><img src=\"https://media.tutorialsdojo.com/sap_cloudfront_ssl.jpg\" alt=\"\" loading=\"eager\"><button type=\"button\" class=\"ud-btn ud-btn-medium ud-btn-link ud-heading-sm open-full-size-image--backdrop--Zor3j\"><svg aria-label=\"Hình ảnh lớn hơn\" role=\"img\" focusable=\"false\" class=\"ud-icon ud-icon-large ud-icon-color-neutral\"><use xlink:href=\"#icon-search\"></use></svg></button></div><p></p><p>Therefore, the correct answer is: <strong>Use CloudFront as a Content Delivery Network to load the articles much faster anywhere in the globe </strong>and <strong>Use Amazon RDS Multi-AZ deployments with Read Replicas. Use S3 to store the static data such as the cover images and other media</strong>.</p><p>The option that says: <strong>Launch an RDS Oracle Real Application Clusters (RAC) with Read Replicas</strong> is incorrect because Oracle RAC is not supported in RDS.</p><p>The option that says: <strong>Use Lambda with Auto-Healing enabled </strong>is incorrect. AWS Lambda is serverless and it does not have Auto-Healing option since functions are event-driven.</p><p>The option that says: <strong>Use EBS Volumes in RAID 0 configuration to store the static data such as the cover images and other media </strong>is incorrect because EBS Volumes are not as durable and not as scalable compared with S3, even with a RAID 1 (mirroring) configuration.</p><p><br></p><p><strong>References:</strong></p><p><a href=\"https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html\">https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html</a></p><p><a href=\"https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html\">https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html</a></p><p><a href=\"https://aws.amazon.com/s3/\">https://aws.amazon.com/s3/</a></p><p><br></p><p><strong>Check out these Amazon RDS and Amazon S3 Cheat Sheets:</strong></p><p><a href=\"https://tutorialsdojo.com/amazon-relational-database-service-amazon-rds/?src=udemy\">https://tutorialsdojo.com/amazon-relational-database-service-amazon-rds/</a></p><p><a href=\"https://tutorialsdojo.com/amazon-s3/?src=udemy\">https://tutorialsdojo.com/amazon-s3/</a></p>"
  },
  {
