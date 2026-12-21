@@ -1,4 +1,4 @@
-# SAP-C02 – Practice Exam 1 (JBS) [73/75]
+# SAP-C02 – Practice Exam 1 (JBS) [74/75]
 
 
 ---
@@ -3889,7 +3889,7 @@ https://tutorialsdojo.com/aws-codecommit/
 
 ---
 
-## 74
+## 74 ✅
 
 A graphics design startup is using multiple Amazon S3 buckets to store high-resolution media files for their various digital artworks. After securing a partnership deal with a leading media company, the two parties shall be sharing digital resources with one another as part of the contract. The media company frequently performs multiple object retrievals from the S3 buckets every day, which increased the startup's data transfer costs.
 As the Solutions Architect, what should you do to help the startup lower their operational costs?
@@ -3900,7 +3900,32 @@ As the Solutions Architect, what should you do to help the startup lower their o
 
 - [ ] **C.** Advise the media company to create their own S3 bucket. Then run the aws s3 sync s3://sourcebucket s3://destinationbucket command to copy the objects from their S3 bucket to the other party's S3 bucket. In this way, future retrievals can be made on the media company's S3 bucket instead.
 
-- [ ] **D.** Enable the Requester Pays feature in all of the startup's S3 buckets to make the media company pay the cost of the data transfer from the buckets.
+- [x] ✅ **D.** Enable the Requester Pays feature in all of the startup's S3 buckets to make the media company pay the cost of the data transfer from the buckets.
+
+
+**Explanation:**
+
+In general, bucket owners pay for all Amazon S3 storage and data transfer costs associated with their bucket. A bucket owner, however, can configure a bucket to be a **Requester Pays** bucket. With Requester Pays buckets, the requester instead of the bucket owner pays the cost of the request and the data download from the bucket. The bucket owner always pays the cost of storing data.
+
+![Image: S3 Requester Pays](https://media.tutorialsdojo.com/S3_Requester_Pays.png)
+
+You must authenticate all requests involving Requester Pays buckets. The request authentication enables Amazon S3 to identify and charge the requester for their use of the Requester Pays bucket. After you configure a bucket to be a Requester Pays bucket, requesters must include x-amz-request-payer in their requests either in the header, for POST, GET and HEAD requests, or as a parameter in a REST request to show that they understand that they will be charged for the request and the data download.
+Hence, the correct answer is to **enable the Requester Pays feature in all of the startup's S3 buckets to make the media company pay the cost of the data transfer from the buckets.**
+The option that says: **Advise the media company to create their own S3 bucket. Then run the ****aws s3 sync s3://sourcebucket s3://destinationbucket**** command to copy the objects from their S3 bucket to the other party's S3 bucket. In this way, future retrievals can be made on the media company's S3 bucket instead** is incorrect because sharing all the assets of the startup to the media entails a lot of costs considering that you will be charged for the data transfer charges made during the sync process.
+**Creating a new billing account for the social media company by using AWS Organizations, then applying SCPs on the organization to ensure that each account has access only to its own resources and each other's S3 buckets** is incorrect because AWS Organizations does not create a separate billing account for every account under it. Instead, what AWS Organizations has is consolidated billing. You can use the consolidated billing feature in AWS Organizations to consolidate billing and payment for multiple AWS accounts. Every organization in AWS Organizations has a master account that pays the charges of all the member accounts.
+The option that says: **Provide cross-account access for the media company, which has permissions to access contents in the S3 bucket. Cross-account retrieval of S3 objects is charged to the account that made the request** is incorrect because cross-account access does not shoulder the charges that are made during S3 object requests. Unless Requester Pays is enabled on the bucket, the bucket owner is still the one that is charged.
+
+**Reference:**
+https://docs.aws.amazon.com/AmazonS3/latest/dev/RequesterPaysBuckets.html
+
+**Check out this Amazon S3 Cheat Sheet:**
+https://tutorialsdojo.com/amazon-s3/
+
+
+**References:**
+
+- https://docs.aws.amazon.com/AmazonS3/latest/dev/RequesterPaysBuckets.html
+- https://tutorialsdojo.com/amazon-s3/?src=udemy
 
 
 ---
