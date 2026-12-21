@@ -1,4 +1,4 @@
-# SAP-C02 – Practice Exam 2 (JBS) [2/75]
+# SAP-C02 – Practice Exam 2 (JBS) [3/75]
 
 
 ---
@@ -129,24 +129,64 @@ https://docs.aws.amazon.com/cloudhsm/latest/userguide/ssl-offload-overview.html
 
 ---
 
-## 3
+## 3 ❌
 
 *(Select THREE.)*
 
 An insurance company collects contributions from its clients and invests them in the stock market. Using the on-premises data center, the company ingests raw data feeds from the stock market, transforms it, and sends it to the internal Apache Kafka cluster for processing. The management wants to send the cluster’s output to Amazon Web Services by building a scalable and near-real-time solution that will provide the stock market data to its web application. The application is a critical production component so the solution needs to have a consistent high-performance network.
 Which of the following actions should the solutions architect implement to fulfill the requirements? (Select THREE.)
 
-- [ ] **A.** Fetch the messages from the on-premises Apache Kafka cluster by using a fleet of EC2 instances in an Auto Scaling Group. Send the data into an Amazon Kinesis Data Stream by using Amazon Kinesis Consumer Library.
+- [x] ❌ **A.** Fetch the messages from the on-premises Apache Kafka cluster by using a fleet of EC2 instances in an Auto Scaling Group. Send the data into an Amazon Kinesis Data Stream by using Amazon Kinesis Consumer Library.
 
 - [ ] **B.** To have a consistent performance while being cost-effective, configure a Site-to-Site VPN from the on-premises data center to the AWS VPC.
 
-- [ ] **C.** Pull the messages from the on-premises Apache Kafka cluster by using a fleet of Amazon EC2 instances in an Auto Scaling Group. Send the data into an Amazon Kinesis Data Stream by using Amazon Kinesis Producer Library.
+- [ ] ✅ **C.** Pull the messages from the on-premises Apache Kafka cluster by using a fleet of Amazon EC2 instances in an Auto Scaling Group. Send the data into an Amazon Kinesis Data Stream by using Amazon Kinesis Producer Library.
 
-- [ ] **D.** To have consistent performance, request for an AWS Direct Connect connection from the on-premises data center to the AWS VPC.
+- [x] ✅ **D.** To have consistent performance, request for an AWS Direct Connect connection from the on-premises data center to the AWS VPC.
 
-- [ ] **E.** Write a Lambda function to process the Amazon Kinesis data stream and create a WebSocket API in Amazon API Gateway to invoke the function. Send the callback messages to connected clients by using the @connections command for the API.
+- [x] ✅ **E.** Write a Lambda function to process the Amazon Kinesis data stream and create a WebSocket API in Amazon API Gateway to invoke the function. Send the callback messages to connected clients by using the @connections command for the API.
 
 - [ ] **F.** Write a Lambda function to process the Amazon Kinesis data stream and write a GraphQL API in AWS AppSync to invoke the function. Send the callback messages to connected clients by using the @connections command for the API.
+
+
+**Explanation:**
+
+**AWS Direct Connect** makes it easy to establish a dedicated connection from an on-premises network to one or more VPCs in the same region. Using private VIF on AWS Direct Connect, you can establish private connectivity between AWS and your data center, office, or colocation environment, as shown in the following figure. Using AWS Direct Connect, you can establish private connectivity between AWS and your datacenter, office, or colocation environment, which in many cases can reduce your network costs, increase bandwidth throughput, and provide a more consistent network experience than Internet-based connections.
+
+![Image: awsDirectConnect](https://media.tutorialsdojo.com/sap_awsDirectConnect.jpg)
+
+A producer puts data records into Amazon Kinesis data streams. For example, a web server sending log data to a Kinesis data stream is a producer. A consumer processes the data records from a stream. To put data into the stream, you must specify the name of the stream, a partition key, and the data blob to be added to the stream. The partition key is used to determine which shard in the stream the data record is added to. All the data in the shard is sent to the same worker that is processing the shard.
+A **WebSocket API** in API Gateway is a collection of WebSocket routes that are integrated with backend HTTP endpoints, Lambda functions, or other AWS services. You can use API Gateway features to help you with all aspects of the API lifecycle, from creation through monitoring your production APIs.
+
+![Image: webSockets](https://media.tutorialsdojo.com/sap_webSockets.jpg)
+
+API Gateway WebSocket APIs are bidirectional. A client can send messages to a specific service, and services can independently send messages to clients. This bidirectional behavior enables richer client/service interactions because services can push data to clients without requiring clients to make an explicit request. WebSocket APIs are often used in real-time applications such as chat applications, collaboration platforms, multiplayer games, and financial trading platforms.
+You can use the @connections API from your backend service to send a callback message to a connected client, get connection information or disconnect from the client.
+Therefore, the correct answers are:
+**- To have consistent performance, request for an AWS Direct Connection from the on-premises data center to the AWS VPC.**
+**- Pull the messages from the on-premises Apache Kafka cluster by using a fleet of Amazon EC2 instances in an Auto Scaling Group. Send the data into an Amazon Kinesis Data Stream by using Amazon Kinesis Producer Library.**
+**- Write a Lambda function to process the Amazon Kinesis data stream and create a WebSocket API in Amazon API Gateway to invoke the function. Send the callback messages to connected clients by using the ****@connections**** command for the API.**
+The option that says: **Fetch the messages from the on-premises Apache Kafka cluster by using a fleet of EC2 instances in an Auto Scaling Group. Send the data into an Amazon Kinesis Data Stream by using Amazon Kinesis Consumer Library **is incorrect because you should use Amazon Kinesis Producer Library, not Consumer Library.
+The option that says: **Write a Lambda function to process the Amazon Kinesis data stream and write a GraphQL API in AWS AppSync to invoke the function. Send the callback messages to connected clients by using the ****@connections**** command for the API** is incorrect because using @connections to have the backend service connect back to the clients is not a feature of the GraphQL API when using AWS AppSync.
+The option that says: **To have a consistent performance while being cost-effective, configure a Site-to-Site VPN from the on-premises data center to the AWS VPC** is incorrect because a Site-to-Site VPN does not provide a reliable and high-performance network connection between the on-premises data center and Amazon VPC.
+
+**References:**
+https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-how-to-call-websocket-api-connections.html
+https://docs.aws.amazon.com/streams/latest/dev/amazon-kinesis-producers.html
+https://docs.aws.amazon.com/streams/latest/dev/amazon-kinesis-consumers.html
+
+**Check out these AWS Direct Connect and Amazon Kinesis Cheat Sheets:**
+https://tutorialsdojo.com/aws-direct-connect/
+https://tutorialsdojo.com/amazon-kinesis/
+
+
+**References:**
+
+- https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-how-to-call-websocket-api-connections.html
+- https://docs.aws.amazon.com/streams/latest/dev/amazon-kinesis-producers.html
+- https://docs.aws.amazon.com/streams/latest/dev/amazon-kinesis-consumers.html
+- https://tutorialsdojo.com/aws-direct-connect/?src=udemy
+- https://tutorialsdojo.com/amazon-kinesis/?src=udemy
 
 
 ---
