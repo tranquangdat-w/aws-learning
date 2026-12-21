@@ -1,4 +1,4 @@
-# SAP-C02 – Practice Exam 1 (JBS) [69/75]
+# SAP-C02 – Practice Exam 1 (JBS) [70/75]
 
 
 ---
@@ -3699,18 +3699,48 @@ https://youtu.be/yqNBkFMnsL8
 
 ---
 
-## 70
+## 70 ✅
 
 A company is hosting a multi-tier web application in AWS. It is composed of an Application Load Balancer and EC2 instances across three Availability Zones. During peak load, its stateless web servers operate at 95% utilization. The system is set up to use Reserved Instances to handle the steady-state load and On-Demand Instances to handle the peak load. Your manager instructed you to review the current architecture and do the necessary changes to improve the system.
 Which of the following provides the most cost-effective architecture to allow the application to recover quickly in the event that an Availability Zone is unavailable during peak load?
 
-- [ ] **A.** Launch a Spot Fleet using a diversified allocation strategy, with Auto Scaling enabled on each AZ to handle the peak load instead of On-Demand instances. Retain the current setup for handling the steady state load.
+- [x] ✅ **A.** Launch a Spot Fleet using a diversified allocation strategy, with Auto Scaling enabled on each AZ to handle the peak load instead of On-Demand instances. Retain the current setup for handling the steady state load.
 
 - [ ] **B.** Use a combination of Spot and On-Demand instances on each AZ to handle both the steady state and peak load.
 
 - [ ] **C.** Launch an Auto Scaling group of Reserved instances on each AZ to handle the peak load. Retain the current setup for handling the steady state load.
 
 - [ ] **D.** Use a combination of Reserved and On-Demand instances on each AZ to handle both the steady state and peak load.
+
+
+**Explanation:**
+
+The scenario requires a cost-effective architecture to allow the application to recover quickly, hence, using an **Auto Scaling group** is a must to handle the peak load and improve both the availability and scalability of the application.
+Setting up a diversified allocation strategy for your** Spot Fleet** is a best practice to increase the chances that a spot request can be fulfilled by EC2 capacity in the event of an outage in one of the Availability Zones. You can include each AZ available to you in the launch specification. And instead of using the same subnet each time, use three unique subnets (each mapping to a different AZ).
+
+![Image: asg spot ondemand](https://media.tutorialsdojo.com/sap_asg_spot_ondemand.png)
+
+Therefore the correct answer is: **Launch a Spot Fleet using a diversified allocation strategy, with Auto Scaling enabled on each AZ to handle the peak load instead of On-Demand instances. Retain the current setup for handling the steady state load. **The Spot instances are the most cost-effective for handling the temporary peak loads of the application.
+The option that says: **Launch an Auto Scaling group of Reserved instances on each AZ to handle the peak load. Retain the current setup for handling the steady state load** is incorrect. Even though it uses Auto Scaling, Reserved Instances cost more than Spot instances so it is more suitable to use the latter to handle the peak load.
+The following options are incorrect because they did not mention the use of Auto Scaling Groups, which is a requirement for this architecture:
+**- Use a combination of Spot and On-Demand instances on each AZ to handle both the steady state and peak load.**
+**- Use a combination of Reserved and On-Demand instances on each AZ to handle both the steady state and peak load.**
+
+**References:**
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-fleet-examples.html#fleet-config5
+https://d1.awsstatic.com/whitepapers/total-cost-of-operation-benefits-using-aws.pdf#page=11
+https://github.com/awsdocs/amazon-ec2-user-guide/pull/56
+
+**Check out this AWS Billing and Cost Management Cheat Sheet:**
+https://tutorialsdojo.com/aws-billing-and-cost-management/
+
+
+**References:**
+
+- https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-fleet-examples.html#fleet-config5
+- https://d1.awsstatic.com/whitepapers/total-cost-of-operation-benefits-using-aws.pdf#page=11
+- https://github.com/awsdocs/amazon-ec2-user-guide/pull/56
+- https://tutorialsdojo.com/aws-billing-and-cost-management/?src=udemy
 
 
 ---
