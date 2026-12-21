@@ -1,4 +1,4 @@
-# SAP-C02 – Practice Exam 1 (JBS) [68/75]
+# SAP-C02 – Practice Exam 1 (JBS) [69/75]
 
 
 ---
@@ -3610,12 +3610,12 @@ https://tutorialsdojo.com/amazon-kinesis/
 
 ---
 
-## 69
+## 69 ✅
 
 A company is migrating an interactive car registration web system hosted on its on-premises network to AWS Cloud. The current architecture of the system consists of a single NGINX web server and a MySQL database running on a Fedora server, which both reside in their on-premises data center. For the new cloud architecture, a load balancer must be used to evenly distribute the incoming traffic to the application servers. Route 53 must be used for both domain registration and domain management.
 In this scenario, what would be the most efficient way to transfer the web application to AWS?
 
-- [ ] **A.** 1. Launch two NGINX EC2 instances in two Availability Zones. 
+- [x] ✅ **A.** 1. Launch two NGINX EC2 instances in two Availability Zones. 
 2. Copy the web files from the on-premises web server to each Amazon EC2 web server, using Amazon S3 as the repository. 
 3. Migrate the database using the AWS Database Migration Service. 
 4. Create an ELB to front your web servers. 
@@ -3638,6 +3638,63 @@ In this scenario, what would be the most efficient way to transfer the web appli
 3. Launch a Multi-AZ MySQL Amazon Relational Database Service (RDS) instance in one Availability Zone only. 
 4. Import the data into Amazon RDS from the latest MySQL backup. 
 5. Use Amazon Route 53 to create a private hosted zone and point a non-alias A** **record to the ELB.
+
+
+**Explanation:**
+
+This is a trick question that contains a lot of information to confuse you, especially if you don’t know the fundamental concepts of AWS. All options seem to be correct except for their last steps in setting up Route 53. The options that have a step to launch a multi-AZ MySQL Amazon RDS instance in one availability zone only are wrong since a Multi-AZ deployment configuration uses multiple Availability Zones.
+To route domain traffic to an ELB load balancer, use Amazon Route 53 to create an alias record that points to your load balancer. An alias record is a Route 53 extension to DNS. It's similar to a CNAME record, but you can create an alias record both for the root domain, such as example.com, and for subdomains, such as www.example.com. (You can create CNAME records only for subdomains). For EC2 instances, always use a Type A Record without an Alias. For ELB, Cloudfront, and S3, always use a Type A Record with an Alias, and finally, for RDS, always use the CNAME Record with no Alias.
+Hence, the following option is the correct answer:
+**1. Launch two NGINX EC2 instances in two Availability Zones.**
+**2. Copy the web files from the on-premises web server to each Amazon EC2 web server, using Amazon S3 as the repository.**
+**3. Migrate the database using the AWS Database Migration Service.**
+**4. Create an ELB to front your web servers.**
+**5. Use Route 53 and create an alias A record pointing to the ELB.**
+
+![Image: db migration](https://media.tutorialsdojo.com/sap_db_migration.JPG)
+
+**AWS Database Migration Service** helps you migrate databases to AWS quickly and securely. The source database remains fully operational during the migration, minimizing downtime to applications that rely on the database. The AWS Database Migration Service can migrate your data to and from the most widely used commercial and open-source databases.
+The following sets of options are incorrect because they are just using an A record without an Alias:
+**1. Use the AWS Application Migration Service (MGN) to create an EC2 AMI of the NGINX web server.**
+**2. Configure auto-scaling to launch in two Availability Zones.**
+**3. Launch a multi-AZ MySQL Amazon RDS instance in one availability zone only.**
+**4. Import the data into Amazon RDS from the latest MySQL backup.**
+**5. Create an ELB to front your web servers.**
+**6. Use Amazon Route 53 and create an A record pointing to the elastic load balancer.**
+--
+**1. Use the AWS Application Discovery Service to migrate the NGINX web server.**
+**2. Configure Auto Scaling to launch two web servers in two Availability Zones.**
+**3. Launch a Multi-AZ MySQL Amazon Relational Database Service (RDS) instance in one Availability Zone only.**
+**4. Import the data into Amazon RDS from the latest MySQL backup.**
+**5. Use Amazon Route 53 to create a private hosted zone and point a non-alias A record to the ELB.**
+Take note as well that the AWS Application Migration Service (MGN) is primarily used to migrate virtual machines only, which can be from VMware vSphere and Windows Hyper-V to your AWS cloud. In addition, the AWS Application Discovery Service simply helps you to plan migration projects by gathering information about your on-premises data centers, but this service is not a suitable migration service.
+The following option is also incorrect because the web system that is being migrated is a non-static (dynamic) website, which cannot be hosted in S3:
+**1. Export web files to an Amazon S3 bucket in one Availability Zone using AWS Migration Hub.**
+**2. Run the website directly out of Amazon S3.**
+**3. Migrate the database using the AWS Database Migration Service and AWS Schema Conversion Tool (AWS SCT).**
+**4. Use Route 53 and create an alias record pointing to the ELB.**
+
+**References:**
+https://aws.amazon.com/cloud-migration/
+https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-to-elb-load-balancer.html
+
+**Check out this Amazon Route 53 Cheat Sheet:**
+https://tutorialsdojo.com/amazon-route-53/
+
+**Check out this AWS Database Migration Service Cheat Sheet:**
+https://tutorialsdojo.com/aws-database-migration-service/
+
+**AWS Migration Services Overview:**
+https://youtu.be/yqNBkFMnsL8
+
+
+**References:**
+
+- https://aws.amazon.com/cloud-migration/
+- https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-to-elb-load-balancer.html
+- https://tutorialsdojo.com/amazon-route-53/?src=udemy
+- https://tutorialsdojo.com/aws-database-migration-service/?src=udemy
+- https://youtu.be/yqNBkFMnsL8
 
 
 ---
