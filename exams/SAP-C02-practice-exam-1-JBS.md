@@ -3653,7 +3653,7 @@ Hence, the following option is the correct answer:
 
 ![Image: db migration](https://media.tutorialsdojo.com/sap_db_migration.JPG)
 
-**AWS Database Migration Service** helps you migrate databases to AWS quickly and securely. The source database remains fully operational during the migration, minimizing downtime to applications that rely on the database. The AWS Database Migration Service can migrate your data to and from the most widely used commercial and open-source databases.
+- **AWS Database Migration Service** helps you migrate databases to AWS quickly and securely. The source database remains fully operational during the migration, minimizing downtime to applications that rely on the database. The AWS Database Migration Service can migrate your data to and from the most widely used commercial and open-source databases.
 The following sets of options are incorrect because they are just using an A record without an Alias:
 **1. Use the AWS Application Migration Service (MGN) to create an EC2 AMI of the NGINX web server.**
 **2. Configure auto-scaling to launch in two Availability Zones.**
