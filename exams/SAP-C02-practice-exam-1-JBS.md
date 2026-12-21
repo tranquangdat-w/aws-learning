@@ -1,4 +1,4 @@
-# SAP-C02 – Practice Exam 1 (JBS) [74/75]
+# SAP-C02 – Practice Exam 1 (JBS) [75/75]
 
 
 ---
@@ -3930,7 +3930,7 @@ https://tutorialsdojo.com/amazon-s3/
 
 ---
 
-## 75
+## 75 ❌
 
 *(Select TWO.)*
 
@@ -3939,10 +3939,41 @@ Which of the following should you implement in order to improve the performance 
 
 - [ ] **A.** Set up multiple and geographically disperse VPCs to various AWS regions then create a transit VPC to connect all of your resources. Deploy the Lambda function in each region using AWS SAM, in order to handle the requests faster.
 
-- [ ] **B.** Set up an origin failover by creating an origin group with two origins. Specify one as the primary origin and the other as the second origin which CloudFront automatically switches to when the primary origin returns specific HTTP status code failure responses.
+- [ ] ✅ **B.** Set up an origin failover by creating an origin group with two origins. Specify one as the primary origin and the other as the second origin which CloudFront automatically switches to when the primary origin returns specific HTTP status code failure responses.
 
 - [ ] **C.** Increase the cache hit ratio of your CloudFront distribution by configuring your origin to add a Cache-Control max-age directive to your objects, and specify the longest practical value for max-age.
 
-- [ ] **D.** Deploy your application to multiple AWS regions to accommodate your users around the world. Set up a Route 53 record with latency routing policy to route incoming traffic to the region that provides the best latency to the user.
+- [x] ❌ **D.** Deploy your application to multiple AWS regions to accommodate your users around the world. Set up a Route 53 record with latency routing policy to route incoming traffic to the region that provides the best latency to the user.
 
-- [ ] **E.** Use Lambda@Edge to allow your Lambda functions to customize content that CloudFront delivers and to execute the authentication process in AWS locations closer to the users.
+- [x] ✅ **E.** Use Lambda@Edge to allow your Lambda functions to customize content that CloudFront delivers and to execute the authentication process in AWS locations closer to the users.
+
+
+**Explanation:**
+
+**Lambda@Edge** lets you run Lambda functions to customize the content that CloudFront delivers, executing the functions in AWS locations closer to the viewer. The functions run in response to CloudFront events, without provisioning or managing servers. You can use Lambda functions to change CloudFront requests and responses at the following points:
+- After CloudFront receives a request from a viewer (viewer request)
+- Before CloudFront forwards the request to the origin (origin request)
+- After CloudFront receives the response from the origin (origin response)
+- Before CloudFront forwards the response to the viewer (viewer response)
+
+![Image: cloudfront cache](https://media.tutorialsdojo.com/sap_cloudfront_cache.png)
+
+In the given scenario, you can **use Lambda@Edge to allow your Lambda functions to customize the content that CloudFront delivers and to execute the authentication process in AWS locations closer to the users. **In addition, you can** set up an origin failover by creating an origin group with two origins with one as the primary origin and the other as the second origin which CloudFront automatically switches to when the primary origin fails.** This will alleviate the occasional HTTP 504 errors that users are experiencing.
+The option that says: **Deploy your application to multiple AWS regions to accommodate your users around the world. Set up a Route 53 record with latency routing policy to route incoming traffic to the region that provides the best latency to the user** is incorrect. Although this may resolve the performance issue, this solution entails a significant implementation cost since you have to deploy your application to multiple AWS regions. Remember that the scenario asks for a solution that will improve the performance of the application with **minimal cost**.
+The option that says: **Increase the cache hit ratio of your CloudFront distribution by configuring your origin to add a ****Cache-Control max-age**** directive to your objects, and specify the longest practical value for ****max-age** is incorrect because improving the cache hit ratio for the CloudFront distribution is irrelevant in this scenario. You can improve your cache performance by increasing the proportion of your viewer requests that are served from CloudFront edge caches instead of going to your origin servers for content. However, take note that the problem in the scenario is the sluggish authentication process of your global users and not just the caching of the static objects.
+
+**References:**
+https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html
+https://docs.aws.amazon.com/lambda/latest/dg/lambda-edge.html
+
+**Check out these Amazon CloudFront and AWS Lambda Cheat Sheets:**
+https://tutorialsdojo.com/amazon-cloudfront/
+https://tutorialsdojo.com/aws-lambda/
+
+
+**References:**
+
+- https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html
+- https://docs.aws.amazon.com/lambda/latest/dg/lambda-edge.html
+- https://tutorialsdojo.com/amazon-cloudfront/?src=udemy
+- https://tutorialsdojo.com/aws-lambda/?src=udemy
