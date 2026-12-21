@@ -1,4 +1,4 @@
-# SAP-C02 – Practice Exam 1 (JBS) [72/75]
+# SAP-C02 – Practice Exam 1 (JBS) [73/75]
 
 
 ---
@@ -3838,18 +3838,53 @@ https://tutorialsdojo.com/amazon-cloudfront/
 
 ---
 
-## 73
+## 73 ✅
 
 A company has several development teams using AWS CodeCommit to store their source code. With the number of code updates every day, the management is having difficulty tracking if the developers are adhering to company security policies. On a recent audit, the security team found several IAM access keys and secret keys in the CodeCommit repository. This is a big security risk so the company wants to have an automated solution that will scan the CodeCommit repositories for committed IAM credentials and delete/disable the IAM keys for those users.
 Which of the following options will meet the company requirements?
 
-- [ ] **A.** Write a custom AWS Lambda function to search for credentials on new code submissions. Set the function trigger as AWS CodeCommit push events. If credentials are found, notify the user of the violation, and disable the IAM keys.
+- [x] ✅ **A.** Write a custom AWS Lambda function to search for credentials on new code submissions. Set the function trigger as AWS CodeCommit push events. If credentials are found, notify the user of the violation, and disable the IAM keys.
 
 - [ ] **B.** Using a development instance, use the AWS Systems Manager Run Command to scan the AWS CodeCommit repository for IAM credentials on a daily basis. If credentials are found, rotate them using AWS Secrets Manager. Notify the user of the violation.
 
 - [ ] **C.** Scan the CodeCommit repositories for IAM credentials using Amazon Macie. Using machine learning, Amazon Macie can scan your repository for security violations. If violations are found, invoke an AWS Lambda function to notify the user and delete the IAM keys.
 
 - [ ] **D.** Download and scan the source code from AWS CodeCommit using a custom AWS Lambda function. Schedule this Lambda function to run daily. If credentials are found, notify the user of the violation, generate new IAM credentials and store them in AWS KMS for encryption.
+
+
+**Explanation:**
+
+**AWS CodeCommit** is a version control service hosted by Amazon Web Services that you can use to privately store and manage assets (such as documents, source code, and binary files) in the cloud.
+You can configure a CodeCommit repository so that code pushes or other events trigger actions, such as sending a notification from Amazon Simple Notification Service (Amazon SNS) or invoking a function in AWS Lambda. You can create up to 10 triggers for each CodeCommit repository.
+Triggers are commonly configured to:
+- Send emails to subscribed users every time someone pushes to the repository.
+- Notify an external build system to start a build after someone pushes to the main branch of the repository.
+Scenarios like notifying an external build system require writing a Lambda function to interact with other applications. The email scenario simply requires creating an Amazon SNS topic. You can create a trigger for a CodeCommit repository so that events in that repository trigger notifications from an Amazon Simple Notification Service (Amazon SNS) topic.
+You can also create an AWS Lambda trigger for a CodeCommit repository so that events in the repository invoke a Lambda function. For example, you can create a Lambda function that will scan the CodeCommit code submissions for IAM credentials, and then send out notifications or perform corrective actions.
+When you use the Lambda console to create the function, you can create a CodeCommit trigger for the Lambda function. Here is an example of the trigger for all push events:
+
+![Image: codecommit lambda trigger](https://docs.aws.amazon.com/codecommit/latest/userguide/images/codecommit-lambda-trigger.png)
+
+Therefore, the correct answer is: **Write a custom AWS Lambda function to search for credentials on new code submissions. Set the function trigger as AWS CodeCommit push events. If credentials are found, notify the user of the violation, and disable the IAM keys.**
+The option that says: **Using a development instance, use the AWS Systems Manager Run Command to scan the AWS CodeCommit repository for IAM credentials on a daily basis. If credentials are found, rotate them using AWS Secrets Manager. Notify the user of the violation** is incorrect. You cannot rotate IAM keys on AWS Secrets Manager. Using the Run Command on a development instance just for scanning the repository is costly. It is cheaper to just write your own Lambda function to do the scanning.
+The option that says: **Download and scan the source code from AWS CodeCommit using a custom AWS Lambda function. Schedule this Lambda function to run daily. If credentials are found, notify the user of the violation, generate new IAM credentials and store them in AWS KMS for encryption** is incorrect. You store encryption keys on AWS KMS, not IAM keys.
+The option that says: **Scan the CodeCommit repositories for IAM credentials using Amazon Macie. Using machine learning, Amazon Macie can scan your repository for security violations. If violations are found, invoke an AWS Lambda function to notify the user and delete the IAM keys** is incorrect. Amazon Macie is designed to use machine learning and pattern matching to discover and protect your sensitive data in AWS. Macie primarily scans Amazon S3 buckets for data security and data privacy.
+
+**References:**
+https://docs.aws.amazon.com/codecommit/latest/userguide/how-to-notify-lambda.html
+https://docs.aws.amazon.com/codecommit/latest/userguide/how-to-notify-sns.html
+https://docs.aws.amazon.com/codecommit/latest/userguide/how-to-notify.html
+
+**Check out the AWS CodeCommit Cheat Sheet:**
+https://tutorialsdojo.com/aws-codecommit/
+
+
+**References:**
+
+- https://docs.aws.amazon.com/codecommit/latest/userguide/how-to-notify-lambda.html
+- https://docs.aws.amazon.com/codecommit/latest/userguide/how-to-notify-sns.html
+- https://docs.aws.amazon.com/codecommit/latest/userguide/how-to-notify.html
+- https://tutorialsdojo.com/aws-codecommit/?src=udemy
 
 
 ---
