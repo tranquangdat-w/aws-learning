@@ -1,4 +1,4 @@
-# SAP-C02 – Practice Exam 2 (JBS) [1/75]
+# SAP-C02 – Practice Exam 2 (JBS) [2/75]
 
 
 ---
@@ -53,13 +53,13 @@ https://tutorialsdojo.com/amazon-s3/
 
 ---
 
-## 2
+## 2 ✅
 
 A health insurance company has recently adopted a hybrid cloud architecture which connects their on-premises network and their cloud infrastructure in AWS. They have an ELB which has a set of EC2 instances behind them. As the cloud engineer of the company, your manager instructed you to ensure that the SSL key used to encrypt data is always kept secure at all times. In addition, the application logs should only be decrypted by a handful of key users. 
 
 In this scenario, which of the following meets all of the requirements?
 
-- [ ] **A.** 1. Use the ELB to distribute traffic to a set of EC2 instances.
+- [x] ✅ **A.** 1. Use the ELB to distribute traffic to a set of EC2 instances.
 
 2. Configure the ELB to perform TCP load balancing.
 
@@ -86,6 +86,45 @@ In this scenario, which of the following meets all of the requirements?
 3. Use an AWS CloudHSM instance to perform the SSL transactions.
 
 4. Persist your application server logs to an ephemeral volume that has been encrypted using a randomly generated AES key.
+
+
+**Explanation:**
+
+**AWS CloudHSM** is a cloud-based hardware security module (HSM) that enables you to easily generate and use your own encryption keys on the AWS Cloud. With CloudHSM, you can manage your own encryption keys using FIPS 140-2 Level 3 validated HSMs. CloudHSM offers you the flexibility to integrate with your applications using industry-standard APIs, such as PKCS#11, Java Cryptography Extensions (JCE), and Microsoft CryptoNG (CNG) libraries.
+You can use **AWS CloudHSM to offload SSL/TLS** processing for your web servers. Using CloudHSM for this processing reduces the burden on your web server and provides extra security by storing your web server's private key in CloudHSM. Secure Sockets Layer (SSL) and Transport Layer Security (TLS) are used to confirm the identity of web servers and establish secure HTTPS connections over the Internet.
+
+![Image: hsm ssl offload](https://media.tutorialsdojo.com/sap_hsm_ssl_offload.png)
+
+AWS CloudHSM automates time-consuming HSM administrative tasks for you, such as hardware provisioning, software patching, high availability, and backups. You can scale your HSM capacity quickly by adding and removing HSMs from your cluster on-demand. AWS CloudHSM automatically load balances requests and securely duplicates keys stored in any HSM to all of the other HSMs in the cluster.
+CloudHSM provides a better and more secure way of offloading the SSL processing for the web servers and ensures the application logs are durably and securely stored.
+In this scenario, the following option is the best choice because it uses CloudHSM and the application server logs are persisted in an S3 bucket with a Server Side Encryption (SSE):
+**1. Use the ELB to distribute traffic to a set of EC2 instances. **
+ **2. Configure the ELB to perform TCP load balancing. **
+ **3. Use an AWS CloudHSM instance to perform the SSL transactions. **
+ **4. Persist your application server logs to a private S3 bucket using SSE.**
+The following sets of options are incorrect because the ephemeral volume is just temporary storage and hence, not a suitable option for durable storage:
+**1. Use the ELB to distribute traffic to a set of EC2 instances. **
+ **2. Upload the private key to the EC2 instances and configure it to offload the SSL traffic. **
+ **3. Persist your application server logs to an ephemeral volume that has been encrypted using a randomly generated AES key.**
+as well as this option:
+**1. Use the ELB to distribute traffic to a set of EC2 instances. **
+ **2. Configure the ELB to perform TCP load balancing. **
+ **3. Use an AWS CloudHSM instance to perform the SSL transactions. **
+ **4. Persist your application server logs to an ephemeral volume that has been encrypted using a randomly generated AES key.**
+The following option is incorrect because you should never store sensitive private keys in S3:
+**1. Use the ELB to distribute traffic to a set of EC2 instances. **
+ **2. Use TCP load balancing on the ELB and configure your EC2 instances to retrieve the private key from a non-public S3 bucket on boot. **
+ **3. Persist your application server logs to a private S3 bucket using SSE.**
+
+**References:**
+https://aws.amazon.com/cloudhsm/
+https://docs.aws.amazon.com/cloudhsm/latest/userguide/ssl-offload-overview.html
+
+
+**References:**
+
+- https://aws.amazon.com/cloudhsm/
+- https://docs.aws.amazon.com/cloudhsm/latest/userguide/ssl-offload-overview.html
 
 
 ---
