@@ -1,7 +1,14 @@
 import json, sys, re, html, subprocess, os, base64, time
 D=os.path.dirname(os.path.abspath(__file__))
-EXAM='100069'; RID='0803f7c5-62a3-4f5b-ae23-6d995cb7d3d8'
-NAME='SAP-C02-practice-exam-1-JBS'; JS=f'{D}/{NAME}.json'; MD=f'{D}/{NAME}.md'
+# key: (exam id, result id from the practice URL's resultId, file name, md title, exam mode)
+# exam mode (the site's "chế độ thi"): ✅/❌, explanations and the right answer stay hidden until `complete`.
+EXAMS={
+ '1':('100069','0803f7c5-62a3-4f5b-ae23-6d995cb7d3d8','SAP-C02-practice-exam-1-JBS','SAP-C02 – Practice Exam 1 (JBS)',False),
+ '2':('100070','c684589a-c234-4a6c-bc29-19e91ed33254','SAP-C02-practice-exam-2-JBS','SAP-C02 – Practice Exam 2 (JBS)',True),
+}
+KEY=list(EXAMS)[-1]   # default: the newest exam; pick another with `exam.py -e 1 <cmd> ...`
+if len(sys.argv)>2 and sys.argv[1]=='-e': KEY=sys.argv[2]; del sys.argv[1:3]
+EXAM,RID,NAME,TITLE,EXAM_MODE=EXAMS[KEY]; JS=f'{D}/{NAME}.json'; MD=f'{D}/{NAME}.md'
 API=f'https://dccfapi.onigix.com/api/exams/{EXAM}/results/{RID}'
 L='ABCDEFGH'
 
@@ -54,12 +61,14 @@ def letters(q, sel):
     ids = sel if isinstance(sel,list) else [sel]
     return ''.join(sorted(L[i] for i,a in enumerate(q['answers']) if a['id'] in ids))
 def load(): return json.load(open(JS))
+def hidden(qs): return EXAM_MODE and not all(q.get('completed') for q in qs)
 def save(qs):
     json.dump(qs, open(JS,'w'), ensure_ascii=False, indent=1)
-    out=[f'# SAP-C02 – Practice Exam 1 (JBS) [{sum(1 for q in qs if q.get("mySelection"))}/{len(qs)}]\n']
+    out=[f'# {TITLE} [{sum(1 for q in qs if q.get("mySelection"))}/{len(qs)}]\n']
+    hide=hidden(qs)
     for q in qs:
         n=q['questionIndex']+1
-        icon=(' ✅' if q.get('isCorrect') else ' ❌') if q.get('mySelection') else ''
+        icon=(' ✅' if q.get('isCorrect') else ' ❌') if q.get('mySelection') and not hide else ''
         out.append(f'\n---\n\n## {n}{icon}\n')
         if q['multiple']:
             k=len(q['corrects']); w={2:'TWO',3:'THREE',4:'FOUR'}.get(k,str(k))
@@ -70,18 +79,22 @@ def save(qs):
         for i,a in enumerate(q['answers']):
             box='x' if L[i] in mine else ' '
             mark=''
-            if mine:
+            if mine and not hide:
                 if L[i] in corr: mark='✅ '
                 elif L[i] in mine: mark='❌ '
             out.append(f'- [{box}] {mark}**{L[i]}.** {text(a["answer"])}\n')
-        if mine:
+        if mine and not hide:
             if q.get('officialExplanation'): out.append('\n**Explanation:**\n\n'+text(q['officialExplanation'])+'\n')
             elif q.get('myExplanation'): out.append('\n**Explanation:**\n\n'+q['myExplanation']+'\n')
             if q.get('references'): out.append('\n**References:**\n\n'+'\n'.join('- '+r for r in q['references'])+'\n')
 
     open(MD,'w').write('\n'.join(out))
 cmd=sys.argv[1]
-if cmd=='init':   # pull current selections from site, build md
+if cmd=='build':   # create the json from the site (first time for a new exam), then the md
+    qs=sorted(call('GET')['data']['questions'], key=lambda q:q['questionIndex'])
+    for q in qs: q['mySelection']=letters(q, q['selectedAnswer'])
+    save(qs); print(len(qs),'questions ->',os.path.basename(MD))
+elif cmd=='init':   # pull current selections from site, build md
     remote={q['id']:q for q in call('GET')['data']['questions']}
     qs=load()
     for q in qs:
@@ -96,10 +109,12 @@ elif cmd=='submit':
     r=call('POST','/submit-answer',{'questionId':q['id'],'selectedAnswer':sel})
     print('submit:', r.get('success'), r.get('message'))
     remote={x['id']:x for x in call('GET')['data']['questions']}[q['id']]
-    print('site now has:', letters(q, remote['selectedAnswer']), 'isCorrect=', remote['isCorrect'])
     q['selectedAnswer']=sel; q['mySelection']=pick; q['isCorrect']=remote['isCorrect']
     save(qs)
-    print('CORRECT=' + ''.join(L[i] for i,a in enumerate(q['answers']) if a['id'] in q['corrects']))
+    if hidden(qs): print('site now has:', letters(q, remote['selectedAnswer']), '(exam mode: result hidden until complete)')
+    else:
+        print('site now has:', letters(q, remote['selectedAnswer']), 'isCorrect=', remote['isCorrect'])
+        print('CORRECT=' + ''.join(L[i] for i,a in enumerate(q['answers']) if a['id'] in q['corrects']))
 elif cmd=='pending':   # questions whose ticked boxes differ from what is saved
     md=open(MD).read(); qs=load()
     for part in re.split(r'\n## (?=\d)', md)[1:]:
@@ -120,7 +135,11 @@ elif cmd=='fetch-expl':
     save(qs); print(n,'explanations')
 elif cmd=='status':
     qs=load(); done=[q for q in qs if q.get('mySelection')]
-    print(len(done),'answered;', sum(1 for q in done if q['isCorrect']),'correct; next unanswered:',
+    right='hidden (exam mode)' if hidden(qs) else sum(1 for q in done if q['isCorrect'])
+    print(len(done),'answered;', right,'correct; next unanswered:',
           next((q['questionIndex']+1 for q in qs if not q.get('mySelection')),None))
 elif cmd=='complete':
     print(call('POST','/complete'))
+    qs=load()
+    for q in qs: q['completed']=True
+    save(qs)

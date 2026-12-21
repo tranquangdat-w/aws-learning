@@ -78,6 +78,6 @@ When the user says "submit" (often with `@exams/<file>.md#L<n>`):
 
 1. Find the question: last `^## [0-9]` header at or above line n.
 2. `python3 -I exams/exam.py pending` lists ticked-but-unsubmitted questions.
-3. `python3 -I exams/exam.py submit N LETTERS` sends the user's own choice, right or wrong, then `status`.
-4. Report the result and the running score, then commit and push (see Saving state). Run `pending` before `init`: `init` rebuilds the md from the site and drops unsubmitted ticks.
+3. `python3 -I exams/exam.py submit N LETTERS` (add `-e <key>` right after `exam.py` when the file is not the newest exam) sends the user's own choice, right or wrong, then `status`.
+4. Report the result and the running score (in exam mode, report only that it was submitted and the count answered: never the result or the right answer before `complete`), then commit and push (see Saving state). Run `pending` before `init`: `init` rebuilds the md from the site and drops unsubmitted ticks.
 5. After all questions are answered, `complete` submits the exam.

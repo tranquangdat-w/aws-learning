@@ -134,4 +134,8 @@ md file (tick [x]) ──pending──▶ exam.py ──submit──▶ dccfapi.
 
 ## Another exam
 
-`exam.py` hard-codes `EXAM`, `RID` and `NAME` for exam 100069. The json was built once by reading the data in the `practice` page (the Next.js payload); there is no command for that step yet. For another exam, ask Claude to build the json for it, then change those three constants.
+Exams are listed in `EXAMS` at the top of `exam.py`: exam id, result id (the `resultId` in the practice URL, e.g. `.../exams/100070/practice?resultId=c684...`), file name, md title, and whether it is in exam mode. To add one, start it on the web, add a line to `EXAMS`, then run `python3 -I exams/exam.py -e <key> build` (creates the json and md) and `fetch-expl` (explanations).
+
+Commands act on the newest exam by default; add `-e <key>` for another, e.g. `python3 -I exams/exam.py -e 1 status`.
+
+**Exam mode** (the site's "chế độ thi"): ✅/❌, the right answer and explanations stay hidden in the md and in `submit`/`status` output until `complete`, which then reveals them.
